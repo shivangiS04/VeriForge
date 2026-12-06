@@ -17,7 +17,7 @@ worked, and do the same thing twice.
 A challenge that cannot produce that evidence is rejected. **No task is marked valid
 because a language model said so.**
 
-![VeriForge dashboard](docs/screenshots/dashboard.png)
+![VeriForge dashboard](screenshots/dashboard.png)
 
 ---
 
@@ -40,7 +40,7 @@ generator is an offline, analyzer-grounded engine. No Docker, no database, no bu
 
 From a clean run of `python3 -m veriforge generate` over the bundled demo repository
 (`fixtures/shopcart`, a 829-LOC Flask commerce API with 30 of its own tests). The full
-machine-generated version is committed at [`runs/<run_id>/REPORT.md`](runs).
+machine-generated version is committed at [`runs/<run_id>/REPORT.md`](../runs).
 
 | Metric | Measured |
 | --- | --- |
@@ -106,7 +106,7 @@ repository (path | git URL | archive)
      evaluation runner  — run a candidate's patch against the hidden suite
 ```
 
-See [docs/architecture.md](docs/architecture.md) for the design in detail.
+See [docs/architecture.md](architecture.md) for the design in detail.
 
 ---
 
@@ -205,7 +205,7 @@ denylist applied to a real environment, not an allowlist inside a sandbox.
 
 **No live model call was exercised in the committed evidence**: no API key was available,
 so every stored artefact was produced by the offline deterministic provider and says so
-in its `prose_source` field. See [docs/audit.md](docs/audit.md) §4 for the full trace of
+in its `prose_source` field. See [docs/audit.md](audit.md) §4 for the full trace of
 which pipeline steps can and cannot involve a model.
 
 ---
@@ -312,8 +312,8 @@ These are stated plainly because the alternative is overclaiming.
 | 4 | Reference implementations | `…/reference/patch.json`, `patch.diff` | all 6 apply and pass: `make demo` |
 | 5 | Automated tests | `…/reference/tests/*.py` | 95 functions / 109 cases; 73 fail on baseline, 109 pass on reference |
 | 6 | Validation evidence | `runs/<run_id>/REPORT.md`, `validation.json` | `make prove` prints the raw pytest output |
-| 7 | Technical explanation | [docs/architecture.md](docs/architecture.md), [docs/audit.md](docs/audit.md) | — |
-| 8 | Live demonstration instructions | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (90-second and 5-minute) | — |
+| 7 | Technical explanation | [docs/architecture.md](architecture.md), [docs/audit.md](audit.md) | — |
+| 8 | Live demonstration instructions | [offline_demo_script.md](offline_demo_script.md) (90-second and 5-minute) | — |
 
 What is **implemented and executed in this repository**: the full pipeline, all five
 validation steps, deterministic replay, candidate evaluation, the dashboard, and the
@@ -322,13 +322,13 @@ What is **optional**: the live Anthropic prose provider (needs `ANTHROPIC_API_KE
 **not exercised** in the committed evidence).
 What is **not present**: any organiser-supplied starter repository or task-interface
 specification — none was found in this workspace, so none was integrated against; see
-[docs/audit.md](docs/audit.md) §5 and [docs/challenge_package.md](docs/challenge_package.md).
+[docs/audit.md](audit.md) §5 and [docs/challenge_package.md](challenge_package.md).
 
 ## Documentation
 
-- [docs/architecture.md](docs/architecture.md) — design, data model, decisions
-- [docs/audit.md](docs/audit.md) — independent reproduction, six defects found and fixed,
+- [docs/architecture.md](architecture.md) — design, data model, decisions
+- [docs/audit.md](audit.md) — independent reproduction, six defects found and fixed,
   the measured generalisation boundary, and exactly what is model-generated
-- [docs/challenge_package.md](docs/challenge_package.md) — the challenge package schema
-- [OFFLINE_DEMO_SCRIPT.md](OFFLINE_DEMO_SCRIPT.md) — a five-minute walkthrough
-- [HACKATHON_submission.md](HACKATHON_submission.md) — problem, solution, differentiation
+- [docs/challenge_package.md](challenge_package.md) — the challenge package schema
+- [offline_demo_script.md](offline_demo_script.md) — a five-minute walkthrough
+- [submission.md](../submission.md) — problem, solution, differentiation

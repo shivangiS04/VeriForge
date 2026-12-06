@@ -2,7 +2,7 @@
 
 Every generated challenge is a self-contained directory. The format is documented here so
 it can be mapped onto an external task schema or submission interface — no organiser
-schema was supplied with this project (see [AUDIT.md](AUDIT.md) §5), so VeriForge defines
+schema was supplied with this project (see [audit.md](audit.md) §5), so VeriForge defines
 its own and keeps it explicit rather than implicit.
 
 ```

@@ -309,7 +309,7 @@ baseline and fails on the reference is a regression; a test that was already fai
 not held against the challenge. A baseline-passing test that is **absent** from the
 reference run is also a regression — deleting or renaming an inconvenient test must never
 be a way to satisfy "no regressions" (this was a real hole, found and fixed during the
-release audit; see [AUDIT.md](AUDIT.md) D3).
+release audit; see [audit.md](audit.md) D3).
 
 **Environment failures are a third verdict.** Timeouts, collection errors, a missing
 pytest, or a generated suite that requires an unavailable fixture produce

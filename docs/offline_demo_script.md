@@ -1,5 +1,5 @@
 > **Note:** the original demo script for the offline ShopCart engine, kept for reference.
-> The competition demo is [DEMO_SCRIPT.md](../DEMO_SCRIPT.md).
+> The competition demo is in [submission.md](../submission.md).
 
 # VeriForge — demo script
 
@@ -164,7 +164,7 @@ python3 -m pytest tests/test_validate.py -v
 That "deletes inconvenient tests" case was a **real hole** we found auditing ourselves
 before submitting — a reference patch that implemented the feature and silently dropped
 two of three passing tests used to be marked VALIDATED. It is fixed, and five more
-defects are written up in [docs/audit.md](docs/audit.md).
+defects are written up in [docs/audit.md](audit.md).
 
 ---
 

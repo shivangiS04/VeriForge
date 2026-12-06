@@ -331,5 +331,5 @@ entry point, so an organiser repository can be supplied at demo time with
 Git URL, or a `.zip`/`.tar.gz` archive). `python3 -m veriforge recipes /path/to/their/repo`
 reports in advance which recipes bind and exactly what is missing if they do not. The
 challenge package format VeriForge emits is documented in
-[CHALLENGE_PACKAGE.md](CHALLENGE_PACKAGE.md) so it can be mapped onto a required schema
+[challenge_package.md](challenge_package.md) so it can be mapped onto a required schema
 if one is published.

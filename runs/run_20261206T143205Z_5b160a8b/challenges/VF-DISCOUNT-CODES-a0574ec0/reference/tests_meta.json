@@ -1,0 +1,33 @@
+{
+  "install_path": "tests/test_vf_discount_codes.py",
+  "test_names": [
+    "test_percentage_discount_applied_to_subtotal",
+    "test_fixed_discount_applied_to_subtotal",
+    "test_tax_is_charged_on_the_discounted_base",
+    "test_total_equals_discounted_subtotal_plus_shipping_and_tax",
+    "test_free_shipping_threshold_uses_the_discounted_subtotal",
+    "test_discount_is_capped_at_the_subtotal",
+    "test_minimum_subtotal_boundary_is_inclusive",
+    "test_code_is_case_and_whitespace_insensitive",
+    "test_unknown_code_is_rejected",
+    "test_expired_code_is_rejected",
+    "test_code_below_minimum_subtotal_is_rejected",
+    "test_blank_code_is_rejected",
+    "test_breakdown_without_a_code_is_unchanged",
+    "test_quote_endpoint_accepts_a_discount_code",
+    "test_quote_endpoint_rejects_invalid_code_with_422",
+    "test_checkout_records_the_discount_on_the_order",
+    "test_persisted_order_retains_the_discount",
+    "test_checkout_with_invalid_code_does_not_create_an_order",
+    "test_quote_is_repeatable"
+  ],
+  "scenario_kinds": [
+    "happy_path",
+    "boundary",
+    "invalid_input",
+    "regression",
+    "http_contract",
+    "persistence",
+    "determinism"
+  ]
+}

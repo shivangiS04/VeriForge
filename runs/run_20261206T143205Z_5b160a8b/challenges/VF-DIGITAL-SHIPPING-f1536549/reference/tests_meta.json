@@ -1,0 +1,29 @@
+{
+  "install_path": "tests/test_vf_digital_shipping.py",
+  "test_names": [
+    "test_digital_only_cart_pays_no_shipping",
+    "test_digital_only_total_excludes_shipping",
+    "test_several_digital_lines_still_ship_free",
+    "test_digital_only_unit_level",
+    "test_mixed_cart_pays_shipping_for_the_physical_part",
+    "test_threshold_is_assessed_on_the_physical_subtotal",
+    "test_mixed_cart_with_a_large_physical_part_ships_free",
+    "test_physical_subtotal_exactly_at_the_threshold_ships_free",
+    "test_physical_subtotal_one_cent_below_the_threshold_pays_shipping",
+    "test_empty_cart_pays_no_shipping",
+    "test_cheap_physical_item_still_pays_shipping",
+    "test_digital_only_order_is_persisted_without_shipping",
+    "test_physical_only_cart_is_unchanged",
+    "test_shipping_cents_single_argument_contract_is_preserved",
+    "test_cart_item_defaults_to_physical",
+    "test_cart_line_response_shape_is_unchanged"
+  ],
+  "scenario_kinds": [
+    "edge_case",
+    "boundary",
+    "mixed_input",
+    "persistence",
+    "backward_compatibility",
+    "regression"
+  ]
+}

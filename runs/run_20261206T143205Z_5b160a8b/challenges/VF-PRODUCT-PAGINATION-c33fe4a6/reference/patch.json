@@ -1,0 +1,30 @@
+[
+  {
+    "op": "replace_once",
+    "path": "shopcart/catalog.py",
+    "old": "from typing import Dict, List, Optional",
+    "new": "from typing import Dict, List, Optional, Tuple",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/catalog.py",
+    "old": "    def categories(self) -> List[str]:\n",
+    "new": "    DEFAULT_PER_PAGE = 20\n    MAX_PER_PAGE = 100\n\n    def page_products(\n        self,\n        category: Optional[str] = None,\n        page: int = 1,\n        per_page: int = DEFAULT_PER_PAGE,\n    ) -> Tuple[List[Product], int]:\n        \"\"\"Return one page of products plus the total number of matches.\n\n        Ordering is the same stable sku ordering used by `list_products`, so paging\n        through the catalog never repeats or skips an item.\n        \"\"\"\n        items = self.list_products(category=category)\n        total = len(items)\n        start = (page - 1) * per_page\n        return items[start:start + per_page], total\n\n    def categories(self) -> List[str]:\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/api.py",
+    "old": "from __future__ import annotations\n",
+    "new": "from __future__ import annotations\n\nfrom typing import Optional\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/api.py",
+    "old": "@api.get(\"/api/products\")\ndef list_products():\n    \"\"\"Return catalog products, optionally filtered by category.\"\"\"\n    svc = services()\n    category = request.args.get(\"category\")\n    products = svc[\"catalog\"].list_products(category=category)\n    return jsonify({\"products\": [p.to_dict() for p in products]})\n",
+    "new": "def _positive_int_arg(name: str, default: int, maximum: Optional[int] = None) -> int:\n    \"\"\"Parse a positive integer query argument, clamping at `maximum`.\"\"\"\n    raw = request.args.get(name)\n    if raw is None or raw == \"\":\n        return default\n    try:\n        value = int(raw)\n    except (TypeError, ValueError):\n        raise ValidationError(\n            f\"query parameter {name!r} must be an integer\",\n            field=name, reason=\"not_an_integer\", received=raw,\n        )\n    if value < 1:\n        raise ValidationError(\n            f\"query parameter {name!r} must be at least 1\",\n            field=name, reason=\"below_minimum\", received=value,\n        )\n    if maximum is not None:\n        value = min(value, maximum)\n    return value\n\n\n@api.get(\"/api/products\")\ndef list_products():\n    \"\"\"Return one page of catalog products, optionally filtered by category.\"\"\"\n    svc = services()\n    catalog = svc[\"catalog\"]\n    category = request.args.get(\"category\")\n    page = _positive_int_arg(\"page\", 1)\n    per_page = _positive_int_arg(\"per_page\", catalog.DEFAULT_PER_PAGE, catalog.MAX_PER_PAGE)\n    products, total = catalog.page_products(category=category, page=page, per_page=per_page)\n    total_pages = (total + per_page - 1) // per_page\n    return jsonify({\n        \"products\": [p.to_dict() for p in products],\n        \"pagination\": {\n            \"page\": page,\n            \"per_page\": per_page,\n            \"total\": total,\n            \"total_pages\": total_pages,\n            \"has_next\": page < total_pages,\n            \"has_prev\": page > 1 and total > 0,\n        },\n    })\n",
+    "content": ""
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "op": "replace_once",
+    "path": "shopcart/models.py",
+    "old": "    total_cents: int\n    status: str = \"CONFIRMED\"\n",
+    "new": "    total_cents: int\n    status: str = \"CONFIRMED\"\n    idempotency_key: Optional[str] = None\n",
+    "content": ""
+  },
+  {
+    "op": "append",
+    "path": "shopcart/models.py",
+    "old": "",
+    "new": "\n\nclass ConflictError(ShopCartError):\n    status_code = 409\n    code = \"idempotency_conflict\"\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/db.py",
+    "old": "    status         TEXT NOT NULL DEFAULT 'CONFIRMED',\n    created_at     TEXT NOT NULL DEFAULT (datetime('now'))\n);\n\"\"\"\n",
+    "new": "    status         TEXT NOT NULL DEFAULT 'CONFIRMED',\n    idempotency_key TEXT,\n    created_at     TEXT NOT NULL DEFAULT (datetime('now'))\n);\nCREATE UNIQUE INDEX IF NOT EXISTS idx_orders_idempotency_key\n    ON orders (idempotency_key) WHERE idempotency_key IS NOT NULL;\n\"\"\"\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/db.py",
+    "old": "        self._conn.execute(\n            \"INSERT INTO orders (order_id, cart_id, lines_json, subtotal_cents,\"\n            \" shipping_cents, tax_cents, total_cents, status)\"\n            \" VALUES (?, ?, ?, ?, ?, ?, ?, ?)\",\n            (\n                order.order_id,\n                order.cart_id,\n                json.dumps(order.lines),\n                order.subtotal_cents,\n                order.shipping_cents,\n                order.tax_cents,\n                order.total_cents,\n                order.status,\n            ),\n        )\n        self._conn.commit()\n",
+    "new": "        self._conn.execute(\n            \"INSERT INTO orders (order_id, cart_id, lines_json, subtotal_cents,\"\n            \" shipping_cents, tax_cents, total_cents, status, idempotency_key)\"\n            \" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)\",\n            (\n                order.order_id,\n                order.cart_id,\n                json.dumps(order.lines),\n                order.subtotal_cents,\n                order.shipping_cents,\n                order.tax_cents,\n                order.total_cents,\n                order.status,\n                order.idempotency_key,\n            ),\n        )\n        self._conn.commit()\n\n    def get_by_idempotency_key(self, key: str) -> Optional[Dict]:\n        \"\"\"Return the order previously stored under `key`, if any.\"\"\"\n        row = self._conn.execute(\n            \"SELECT * FROM orders WHERE idempotency_key = ?\", (key,)\n        ).fetchone()\n        return self._row_to_dict(row) if row else None\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/checkout.py",
+    "old": "from .models import Order, ValidationError",
+    "new": "from .models import ConflictError, Order, ValidationError",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/checkout.py",
+    "old": "    def place_order(self, cart_id: str) -> Order:\n        \"\"\"Price the cart, commit stock and persist an order.\n\n        Every call creates a brand new order for the cart.\n        \"\"\"\n        cart = self.cart_service.get_cart(cart_id)\n        if not cart.items:\n            raise ValidationError(\"cannot place an order for an empty cart\", cart_id=cart_id)\n\n        breakdown = price_cart(cart.items)\n        order = Order(\n            order_id=f\"ord_{uuid.uuid4().hex[:12]}\",\n            cart_id=cart_id,\n            lines=[item.to_dict() for item in cart.items],\n            subtotal_cents=breakdown[\"subtotal_cents\"],\n            shipping_cents=breakdown[\"shipping_cents\"],\n            tax_cents=breakdown[\"tax_cents\"],\n            total_cents=breakdown[\"total_cents\"],\n        )\n        for item in cart.items:\n            self.inventory.commit(item.sku, item.quantity)\n        self.store.save(order)\n        cart.items = []\n        return order\n",
+    "new": "    @staticmethod\n    def _normalize_key(idempotency_key) -> str:\n        key = str(idempotency_key).strip()\n        if not key:\n            raise ValidationError(\n                \"idempotency key must not be blank\",\n                field=\"Idempotency-Key\",\n                reason=\"blank_idempotency_key\",\n            )\n        return key\n\n    def place_or_replay_order(self, cart_id: str, idempotency_key=None):\n        \"\"\"Place an order, or replay the one already stored under `idempotency_key`.\n\n        Returns `(order_payload, created)` where `created` is False for a replay.\n        \"\"\"\n        if idempotency_key is None:\n            return self.place_order(cart_id).to_dict(), True\n\n        key = self._normalize_key(idempotency_key)\n        existing = self.store.get_by_idempotency_key(key)\n        if existing is not None:\n            if existing[\"cart_id\"] != cart_id:\n                raise ConflictError(\n                    f\"idempotency key {key!r} was already used for a different cart\",\n                    key=key,\n                    existing_cart_id=existing[\"cart_id\"],\n                    requested_cart_id=cart_id,\n                )\n            return existing, False\n        return self.place_order(cart_id, idempotency_key=key).to_dict(), True\n\n    def place_order(self, cart_id: str, idempotency_key: Optional[str] = None) -> Order:\n        \"\"\"Price the cart, commit stock and persist an order.\n\n        Every call creates a brand new order for the cart unless an idempotency key\n        is replayed via `place_or_replay_order`.\n        \"\"\"\n        cart = self.cart_service.get_cart(cart_id)\n        if not cart.items:\n            raise ValidationError(\"cannot place an order for an empty cart\", cart_id=cart_id)\n\n        breakdown = price_cart(cart.items)\n        order = Order(\n            order_id=f\"ord_{uuid.uuid4().hex[:12]}\",\n            cart_id=cart_id,\n            lines=[item.to_dict() for item in cart.items],\n            subtotal_cents=breakdown[\"subtotal_cents\"],\n            shipping_cents=breakdown[\"shipping_cents\"],\n            tax_cents=breakdown[\"tax_cents\"],\n            total_cents=breakdown[\"total_cents\"],\n            idempotency_key=idempotency_key,\n        )\n        for item in cart.items:\n            self.inventory.commit(item.sku, item.quantity)\n        self.store.save(order)\n        cart.items = []\n        return order\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/api.py",
+    "old": "@api.post(\"/api/carts/<cart_id>/checkout\")\ndef checkout(cart_id: str):\n    \"\"\"Place an order for the cart.\"\"\"\n    order = services()[\"checkout\"].place_order(cart_id)\n    return jsonify(order.to_dict()), 201\n",
+    "new": "@api.post(\"/api/carts/<cart_id>/checkout\")\ndef checkout(cart_id: str):\n    \"\"\"Place an order for the cart, honouring the Idempotency-Key header.\"\"\"\n    key = request.headers.get(\"Idempotency-Key\")\n    payload, created = services()[\"checkout\"].place_or_replay_order(cart_id, idempotency_key=key)\n    return jsonify(payload), 201 if created else 200\n",
+    "content": ""
+  }
+]

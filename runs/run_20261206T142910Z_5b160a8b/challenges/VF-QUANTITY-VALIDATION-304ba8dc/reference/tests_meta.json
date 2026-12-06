@@ -1,0 +1,28 @@
+{
+  "install_path": "tests/test_vf_quantity_validation.py",
+  "test_names": [
+    "test_non_positive_quantity_rejected",
+    "test_non_integer_quantity_rejected",
+    "test_quantity_above_line_maximum_rejected",
+    "test_quantity_of_one_is_accepted",
+    "test_line_maximum_is_accepted",
+    "test_merged_quantity_beyond_maximum_rejected",
+    "test_cart_unchanged_after_rejected_merge",
+    "test_rejected_quantity_reserves_no_inventory",
+    "test_rejected_string_quantity_reserves_no_inventory",
+    "test_rejected_request_leaves_cart_empty",
+    "test_service_raises_validation_error",
+    "test_validation_precedes_sku_lookup",
+    "test_default_quantity_is_one",
+    "test_valid_merge_still_accumulates",
+    "test_missing_sku_still_422"
+  ],
+  "scenario_kinds": [
+    "invalid_input",
+    "boundary",
+    "side_effects",
+    "ordering",
+    "regression",
+    "http_contract"
+  ]
+}

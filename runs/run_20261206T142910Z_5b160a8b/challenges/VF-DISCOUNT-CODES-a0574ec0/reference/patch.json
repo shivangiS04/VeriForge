@@ -1,0 +1,79 @@
+[
+  {
+    "op": "create",
+    "path": "shopcart/discounts.py",
+    "old": "",
+    "new": "",
+    "content": "\"\"\"Discount code registry and resolution.\"\"\"\n\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom datetime import date\nfrom typing import Dict, Optional\n\nfrom .models import ValidationError\n\n\n@dataclass(frozen=True)\nclass DiscountRule:\n    code: str\n    kind: str                 # \"percentage\" | \"fixed\"\n    value: int                # basis points for percentage, cents for fixed\n    min_subtotal_cents: int = 0\n    valid_until: Optional[str] = None   # ISO date, inclusive\n\n    def expired(self, today: Optional[date] = None) -> bool:\n        if not self.valid_until:\n            return False\n        return (today or date.today()) > date.fromisoformat(self.valid_until)\n\n\nDISCOUNT_RULES: Dict[str, DiscountRule] = {\n    \"WELCOME10\": DiscountRule(\"WELCOME10\", \"percentage\", 1000, min_subtotal_cents=2000),\n    \"SAVE5\": DiscountRule(\"SAVE5\", \"fixed\", 500, min_subtotal_cents=1000),\n    \"TENOFF\": DiscountRule(\"TENOFF\", \"fixed\", 1000, min_subtotal_cents=0),\n    \"BLACKFRIDAY20\": DiscountRule(\"BLACKFRIDAY20\", \"percentage\", 2000, min_subtotal_cents=5000),\n    \"LEGACY2020\": DiscountRule(\"LEGACY2020\", \"percentage\", 1500, valid_until=\"2020-12-31\"),\n}\n\n\ndef normalize_code(code: str) -> str:\n    return str(code).strip().upper()\n\n\ndef resolve_discount(code: str, subtotal_cents: int) -> DiscountRule:\n    \"\"\"Resolve a user-supplied code, or raise ValidationError with a machine reason.\"\"\"\n    if code is None or not str(code).strip():\n        raise ValidationError(\"discount code must not be blank\", reason=\"unknown_code\")\n    rule = DISCOUNT_RULES.get(normalize_code(code))\n    if rule is None:\n        raise ValidationError(\n            f\"unknown discount code {normalize_code(code)!r}\", reason=\"unknown_code\"\n        )\n    if rule.expired():\n        raise ValidationError(\n            f\"discount code {rule.code} has expired\", reason=\"expired\", code=rule.code\n        )\n    if subtotal_cents < rule.min_subtotal_cents:\n        raise ValidationError(\n            f\"discount code {rule.code} requires a subtotal of at least \"\n            f\"{rule.min_subtotal_cents} cents\",\n            reason=\"minimum_subtotal_not_met\",\n            code=rule.code,\n            min_subtotal_cents=rule.min_subtotal_cents,\n        )\n    return rule\n\n\ndef discount_amount_cents(rule: DiscountRule, subtotal_cents: int) -> int:\n    \"\"\"Discount for `rule`, rounded half-up and capped at the subtotal.\"\"\"\n    if subtotal_cents <= 0:\n        return 0\n    if rule.kind == \"percentage\":\n        amount = (subtotal_cents * rule.value + 5000) // 10000\n    else:\n        amount = rule.value\n    return max(0, min(amount, subtotal_cents))\n"
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/models.py",
+    "old": "@dataclass\nclass Order:\n    order_id: str\n    cart_id: str\n    lines: List[Dict]\n    subtotal_cents: int\n    shipping_cents: int\n    tax_cents: int\n    total_cents: int\n    status: str = \"CONFIRMED\"\n",
+    "new": "@dataclass\nclass Order:\n    order_id: str\n    cart_id: str\n    lines: List[Dict]\n    subtotal_cents: int\n    shipping_cents: int\n    tax_cents: int\n    total_cents: int\n    status: str = \"CONFIRMED\"\n    discount_cents: int = 0\n    discount_code: Optional[str] = None\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/pricing.py",
+    "old": "from typing import Dict, List\n\nfrom .models import CartItem\n",
+    "new": "from typing import Dict, List, Optional\n\nfrom .discounts import discount_amount_cents, resolve_discount\nfrom .models import CartItem\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/pricing.py",
+    "old": "def price_cart(items: List[CartItem]) -> Dict[str, int]:\n    \"\"\"Produce the full price breakdown for a list of cart items.\"\"\"\n    subtotal = subtotal_cents(items)\n    shipping = shipping_cents(subtotal)\n    tax = tax_cents(subtotal)\n    return {\n        \"subtotal_cents\": subtotal,\n        \"shipping_cents\": shipping,\n        \"tax_cents\": tax,\n        \"total_cents\": subtotal + shipping + tax,\n    }\n",
+    "new": "def price_cart(items: List[CartItem], discount_code: Optional[str] = None) -> Dict[str, int]:\n    \"\"\"Produce the full price breakdown for a list of cart items.\n\n    When `discount_code` is supplied it is resolved against the discount registry and\n    deducted from the subtotal *before* shipping and tax are derived. Omitting the code\n    leaves the breakdown byte-identical to the pre-discount behaviour.\n    \"\"\"\n    subtotal = subtotal_cents(items)\n    if discount_code is None:\n        shipping = shipping_cents(subtotal)\n        tax = tax_cents(subtotal)\n        return {\n            \"subtotal_cents\": subtotal,\n            \"shipping_cents\": shipping,\n            \"tax_cents\": tax,\n            \"total_cents\": subtotal + shipping + tax,\n        }\n\n    rule = resolve_discount(discount_code, subtotal)\n    discount = discount_amount_cents(rule, subtotal)\n    discounted = subtotal - discount\n    shipping = shipping_cents(discounted)\n    tax = tax_cents(discounted)\n    return {\n        \"subtotal_cents\": subtotal,\n        \"discount_cents\": discount,\n        \"discount_code\": rule.code,\n        \"shipping_cents\": shipping,\n        \"tax_cents\": tax,\n        \"total_cents\": discounted + shipping + tax,\n    }\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/cart.py",
+    "old": "    def quote(self, cart_id: str) -> Dict[str, int]:\n        \"\"\"Price breakdown for the cart without placing an order.\"\"\"\n        cart = self.get_cart(cart_id)\n        return price_cart(cart.items)\n",
+    "new": "    def quote(self, cart_id: str, discount_code: Optional[str] = None) -> Dict[str, int]:\n        \"\"\"Price breakdown for the cart without placing an order.\"\"\"\n        cart = self.get_cart(cart_id)\n        return price_cart(cart.items, discount_code=discount_code)\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/checkout.py",
+    "old": "    def place_order(self, cart_id: str) -> Order:\n        \"\"\"Price the cart, commit stock and persist an order.\n\n        Every call creates a brand new order for the cart.\n        \"\"\"\n        cart = self.cart_service.get_cart(cart_id)\n        if not cart.items:\n            raise ValidationError(\"cannot place an order for an empty cart\", cart_id=cart_id)\n\n        breakdown = price_cart(cart.items)\n        order = Order(\n            order_id=f\"ord_{uuid.uuid4().hex[:12]}\",\n            cart_id=cart_id,\n            lines=[item.to_dict() for item in cart.items],\n            subtotal_cents=breakdown[\"subtotal_cents\"],\n            shipping_cents=breakdown[\"shipping_cents\"],\n            tax_cents=breakdown[\"tax_cents\"],\n            total_cents=breakdown[\"total_cents\"],\n        )\n",
+    "new": "    def place_order(self, cart_id: str, discount_code: Optional[str] = None) -> Order:\n        \"\"\"Price the cart, commit stock and persist an order.\n\n        Every call creates a brand new order for the cart. A supplied `discount_code`\n        is validated and recorded on the order.\n        \"\"\"\n        cart = self.cart_service.get_cart(cart_id)\n        if not cart.items:\n            raise ValidationError(\"cannot place an order for an empty cart\", cart_id=cart_id)\n\n        breakdown = price_cart(cart.items, discount_code=discount_code)\n        order = Order(\n            order_id=f\"ord_{uuid.uuid4().hex[:12]}\",\n            cart_id=cart_id,\n            lines=[item.to_dict() for item in cart.items],\n            subtotal_cents=breakdown[\"subtotal_cents\"],\n            shipping_cents=breakdown[\"shipping_cents\"],\n            tax_cents=breakdown[\"tax_cents\"],\n            total_cents=breakdown[\"total_cents\"],\n            discount_cents=breakdown.get(\"discount_cents\", 0),\n            discount_code=breakdown.get(\"discount_code\"),\n        )\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/api.py",
+    "old": "@api.get(\"/api/carts/<cart_id>/quote\")\ndef quote(cart_id: str):\n    return jsonify(services()[\"carts\"].quote(cart_id))",
+    "new": "@api.get(\"/api/carts/<cart_id>/quote\")\ndef quote(cart_id: str):\n    return jsonify(\n        services()[\"carts\"].quote(cart_id, discount_code=request.args.get(\"discount_code\"))\n    )",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/api.py",
+    "old": "    \"\"\"Place an order for the cart.\"\"\"\n    order = services()[\"checkout\"].place_order(cart_id)",
+    "new": "    \"\"\"Place an order for the cart.\"\"\"\n    payload = request.get_json(silent=True) or {}\n    order = services()[\"checkout\"].place_order(\n        cart_id, discount_code=payload.get(\"discount_code\")\n    )",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/db.py",
+    "old": "    total_cents    INTEGER NOT NULL,\n    status         TEXT NOT NULL DEFAULT 'CONFIRMED',",
+    "new": "    total_cents    INTEGER NOT NULL,\n    discount_cents INTEGER NOT NULL DEFAULT 0,\n    discount_code  TEXT,\n    status         TEXT NOT NULL DEFAULT 'CONFIRMED',",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/db.py",
+    "old": "            \"INSERT INTO orders (order_id, cart_id, lines_json, subtotal_cents,\"\n            \" shipping_cents, tax_cents, total_cents, status)\"\n            \" VALUES (?, ?, ?, ?, ?, ?, ?, ?)\",",
+    "new": "            \"INSERT INTO orders (order_id, cart_id, lines_json, subtotal_cents,\"\n            \" shipping_cents, tax_cents, total_cents, discount_cents, discount_code, status)\"\n            \" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\",",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/db.py",
+    "old": "                order.total_cents,\n                order.status,",
+    "new": "                order.total_cents,\n                order.discount_cents,\n                order.discount_code,\n                order.status,",
+    "content": ""
+  }
+]

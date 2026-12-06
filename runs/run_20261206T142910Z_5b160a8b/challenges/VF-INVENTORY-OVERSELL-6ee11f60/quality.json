@@ -1,0 +1,63 @@
+{
+  "task_id": "VF-INVENTORY-OVERSELL-6ee11f60",
+  "total": 95.35,
+  "components": {
+    "requirement_completeness": {
+      "score": 1.0,
+      "reason": "12/12 specification sections are substantive",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "repository_relevance": {
+      "score": 1.0,
+      "reason": "1/1 cited modules exist, 2/2 cited symbols are defined in them, 1/1 patch targets are existing files (the rest are new files)",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "acceptance_criteria_clarity": {
+      "score": 0.85,
+      "reason": "11 acceptance criteria, 8 contain a concrete, checkable assertion",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 12.75
+    },
+    "test_quality": {
+      "score": 1.0,
+      "reason": "14 tests, 24 assertions (1.7 per test), 6 distinct scenario classes, 57% of tests discriminate baseline from reference",
+      "source": "artifact+execution",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "edge_case_coverage": {
+      "score": 0.8,
+      "reason": "edge-case scenario classes: boundary, error_payload, invariant; test signals present: exception expectations, boundary values, empty/zero input",
+      "source": "artifact",
+      "weight": 0.12,
+      "weighted": 9.6
+    },
+    "difficulty_appropriateness": {
+      "score": 1.0,
+      "reason": "declared medium; reference patch changes 11 lines across 1 file(s), within the 10-220 line budget for that difficulty",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 10.0
+    },
+    "scope_feasibility": {
+      "score": 1.0,
+      "reason": "1 file(s) touched (0 new), 8+/3- lines, no new third-party imports",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 10.0
+    },
+    "regression_safety": {
+      "score": 1.0,
+      "reason": "1 existing file(s) modified, all within the declared blast radius; 30 pre-existing tests re-run against the reference",
+      "source": "artifact+execution",
+      "weight": 0.08,
+      "weighted": 8.0
+    }
+  },
+  "band": "excellent"
+}

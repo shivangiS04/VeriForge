@@ -1,0 +1,29 @@
+{
+  "install_path": "tests/test_vf_product_pagination.py",
+  "test_names": [
+    "test_default_page_metadata",
+    "test_products_key_is_preserved",
+    "test_per_page_limits_the_payload",
+    "test_total_pages_is_ceiling_division",
+    "test_has_next_on_first_of_several_pages",
+    "test_second_page_is_disjoint_from_the_first",
+    "test_last_page_is_partial_and_has_no_next",
+    "test_all_pages_reassemble_the_catalog_without_duplicates",
+    "test_page_beyond_the_last_is_empty",
+    "test_invalid_pagination_arguments_rejected",
+    "test_per_page_above_the_cap_is_clamped",
+    "test_category_filter_composes_with_pagination",
+    "test_unknown_category_yields_an_empty_page",
+    "test_catalog_exposes_a_paging_helper",
+    "test_pagination_is_repeatable"
+  ],
+  "scenario_kinds": [
+    "happy_path",
+    "boundary",
+    "invalid_input",
+    "clamping",
+    "composition",
+    "determinism",
+    "backward_compatibility"
+  ]
+}

@@ -1,0 +1,150 @@
+diff --git a/shopcart/models.py b/shopcart/models.py
+--- a/shopcart/models.py
++++ b/shopcart/models.py
+@@ -75,6 +75,7 @@
+     tax_cents: int
+     total_cents: int
+     status: str = "CONFIRMED"
++    idempotency_key: Optional[str] = None
+ 
+     def to_dict(self) -> Dict:
+         return asdict(self)
+@@ -111,3 +112,8 @@
+ class OutOfStockError(ShopCartError):
+     status_code = 409
+     code = "out_of_stock"
++
++
++class ConflictError(ShopCartError):
++    status_code = 409
++    code = "idempotency_conflict"
+
+diff --git a/shopcart/db.py b/shopcart/db.py
+--- a/shopcart/db.py
++++ b/shopcart/db.py
+@@ -16,8 +16,11 @@
+     tax_cents      INTEGER NOT NULL,
+     total_cents    INTEGER NOT NULL,
+     status         TEXT NOT NULL DEFAULT 'CONFIRMED',
++    idempotency_key TEXT,
+     created_at     TEXT NOT NULL DEFAULT (datetime('now'))
+ );
++CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_idempotency_key
++    ON orders (idempotency_key) WHERE idempotency_key IS NOT NULL;
+ """
+ 
+ 
+@@ -34,8 +37,8 @@
+     def save(self, order) -> None:
+         self._conn.execute(
+             "INSERT INTO orders (order_id, cart_id, lines_json, subtotal_cents,"
+-            " shipping_cents, tax_cents, total_cents, status)"
+-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
++            " shipping_cents, tax_cents, total_cents, status, idempotency_key)"
++            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+             (
+                 order.order_id,
+                 order.cart_id,
+@@ -45,9 +48,17 @@
+                 order.tax_cents,
+                 order.total_cents,
+                 order.status,
++                order.idempotency_key,
+             ),
+         )
+         self._conn.commit()
++
++    def get_by_idempotency_key(self, key: str) -> Optional[Dict]:
++        """Return the order previously stored under `key`, if any."""
++        row = self._conn.execute(
++            "SELECT * FROM orders WHERE idempotency_key = ?", (key,)
++        ).fetchone()
++        return self._row_to_dict(row) if row else None
+ 
+     def get(self, order_id: str) -> Optional[Dict]:
+         row = self._conn.execute(
+
+diff --git a/shopcart/checkout.py b/shopcart/checkout.py
+--- a/shopcart/checkout.py
++++ b/shopcart/checkout.py
+@@ -8,7 +8,7 @@
+ from .cart import CartService
+ from .db import OrderStore
+ from .inventory import Inventory
+-from .models import Order, ValidationError
++from .models import ConflictError, Order, ValidationError
+ from .pricing import price_cart
+ 
+ 
+@@ -20,10 +20,43 @@
+         self.inventory = inventory
+         self.store = store
+ 
+-    def place_order(self, cart_id: str) -> Order:
++    @staticmethod
++    def _normalize_key(idempotency_key) -> str:
++        key = str(idempotency_key).strip()
++        if not key:
++            raise ValidationError(
++                "idempotency key must not be blank",
++                field="Idempotency-Key",
++                reason="blank_idempotency_key",
++            )
++        return key
++
++    def place_or_replay_order(self, cart_id: str, idempotency_key=None):
++        """Place an order, or replay the one already stored under `idempotency_key`.
++
++        Returns `(order_payload, created)` where `created` is False for a replay.
++        """
++        if idempotency_key is None:
++            return self.place_order(cart_id).to_dict(), True
++
++        key = self._normalize_key(idempotency_key)
++        existing = self.store.get_by_idempotency_key(key)
++        if existing is not None:
++            if existing["cart_id"] != cart_id:
++                raise ConflictError(
++                    f"idempotency key {key!r} was already used for a different cart",
++                    key=key,
++                    existing_cart_id=existing["cart_id"],
++                    requested_cart_id=cart_id,
++                )
++            return existing, False
++        return self.place_order(cart_id, idempotency_key=key).to_dict(), True
++
++    def place_order(self, cart_id: str, idempotency_key: Optional[str] = None) -> Order:
+         """Price the cart, commit stock and persist an order.
+ 
+-        Every call creates a brand new order for the cart.
++        Every call creates a brand new order for the cart unless an idempotency key
++        is replayed via `place_or_replay_order`.
+         """
+         cart = self.cart_service.get_cart(cart_id)
+         if not cart.items:
+@@ -38,6 +71,7 @@
+             shipping_cents=breakdown["shipping_cents"],
+             tax_cents=breakdown["tax_cents"],
+             total_cents=breakdown["total_cents"],
++            idempotency_key=idempotency_key,
+         )
+         for item in cart.items:
+             self.inventory.commit(item.sku, item.quantity)
+
+diff --git a/shopcart/api.py b/shopcart/api.py
+--- a/shopcart/api.py
++++ b/shopcart/api.py
+@@ -77,9 +77,10 @@
+ 
+ @api.post("/api/carts/<cart_id>/checkout")
+ def checkout(cart_id: str):
+-    """Place an order for the cart."""
+-    order = services()["checkout"].place_order(cart_id)
+-    return jsonify(order.to_dict()), 201
++    """Place an order for the cart, honouring the Idempotency-Key header."""
++    key = request.headers.get("Idempotency-Key")
++    payload, created = services()["checkout"].place_or_replay_order(cart_id, idempotency_key=key)
++    return jsonify(payload), 201 if created else 200
+ 
+ 
+ @api.get("/api/orders/<order_id>")

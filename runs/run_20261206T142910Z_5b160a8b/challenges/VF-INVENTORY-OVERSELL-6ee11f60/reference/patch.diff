@@ -1,0 +1,28 @@
+diff --git a/shopcart/inventory.py b/shopcart/inventory.py
+--- a/shopcart/inventory.py
++++ b/shopcart/inventory.py
+@@ -41,16 +41,21 @@
+     def reserve(self, sku: str, quantity: int) -> None:
+         """Reserve `quantity` units of `sku`.
+ 
+-        The check compares the requested quantity against on-hand stock.
++        The check compares the requested quantity against *available* stock, i.e.
++        on-hand minus units already reserved by other in-flight carts, so concurrent
++        reservations can never oversell the same units.
+         """
+         if quantity <= 0:
+             raise ValidationError("reservation quantity must be positive", sku=sku)
+-        if quantity > self.on_hand(sku):
++        available = self.available(sku)
++        if quantity > available:
+             raise OutOfStockError(
+-                f"only {self.on_hand(sku)} units of {sku} on hand",
++                f"only {available} units of {sku} available",
+                 sku=sku,
+                 requested=quantity,
+                 on_hand=self.on_hand(sku),
++                reserved=self.reserved(sku),
++                available=available,
+             )
+         self._reserved[sku] = self.reserved(sku) + quantity
+ 

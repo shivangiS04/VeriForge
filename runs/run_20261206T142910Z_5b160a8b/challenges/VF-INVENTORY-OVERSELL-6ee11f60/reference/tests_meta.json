@@ -1,0 +1,27 @@
+{
+  "install_path": "tests/test_vf_inventory_oversell.py",
+  "test_names": [
+    "test_second_reservation_cannot_exceed_remaining_stock",
+    "test_available_never_goes_negative",
+    "test_repeated_small_reservations_stop_at_stock",
+    "test_reserved_total_never_exceeds_on_hand",
+    "test_reserving_exactly_the_remaining_units_succeeds",
+    "test_releasing_frees_the_units_again",
+    "test_committing_then_reserving_respects_new_on_hand",
+    "test_unknown_sku_has_no_stock_to_reserve",
+    "test_out_of_stock_error_reports_available_units",
+    "test_two_carts_cannot_oversell_the_same_units",
+    "test_inventory_endpoint_never_reports_negative_availability",
+    "test_oversold_checkout_cannot_drive_stock_negative",
+    "test_single_reservation_within_stock_still_works",
+    "test_release_is_still_floored_at_zero"
+  ],
+  "scenario_kinds": [
+    "bug_reproduction",
+    "invariant",
+    "boundary",
+    "error_payload",
+    "integration",
+    "regression"
+  ]
+}

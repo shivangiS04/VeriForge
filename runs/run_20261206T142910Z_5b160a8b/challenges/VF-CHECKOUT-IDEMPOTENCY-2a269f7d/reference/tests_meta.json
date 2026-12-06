@@ -1,0 +1,30 @@
+{
+  "install_path": "tests/test_vf_checkout_idempotency.py",
+  "test_names": [
+    "test_retry_returns_the_same_order",
+    "test_retry_creates_no_second_order",
+    "test_retry_commits_stock_only_once",
+    "test_replay_survives_the_emptied_cart",
+    "test_third_retry_is_still_a_replay",
+    "test_replayed_payload_matches_the_original_totals",
+    "test_key_is_whitespace_insensitive",
+    "test_a_different_key_creates_a_new_order",
+    "test_reusing_a_key_for_another_cart_conflicts",
+    "test_conflicting_retry_creates_no_order",
+    "test_blank_key_is_rejected",
+    "test_key_is_persisted_with_the_order",
+    "test_store_can_look_an_order_up_by_key",
+    "test_unused_key_resolves_to_nothing",
+    "test_without_a_key_each_request_creates_an_order",
+    "test_empty_cart_still_rejected"
+  ],
+  "scenario_kinds": [
+    "replay",
+    "side_effects",
+    "conflict",
+    "invalid_input",
+    "persistence",
+    "schema",
+    "regression"
+  ]
+}

@@ -1,0 +1,250 @@
+diff --git a/shopcart/discounts.py b/shopcart/discounts.py
+new file mode 100644
+--- /dev/null
++++ b/shopcart/discounts.py
+@@ -0,0 +1,71 @@
++"""Discount code registry and resolution."""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++from datetime import date
++from typing import Dict, Optional
++
++from .models import ValidationError
++
++
++@dataclass(frozen=True)
++class DiscountRule:
++    code: str
++    kind: str                 # "percentage" | "fixed"
++    value: int                # basis points for percentage, cents for fixed
++    min_subtotal_cents: int = 0
++    valid_until: Optional[str] = None   # ISO date, inclusive
++
++    def expired(self, today: Optional[date] = None) -> bool:
++        if not self.valid_until:
++            return False
++        return (today or date.today()) > date.fromisoformat(self.valid_until)
++
++
++DISCOUNT_RULES: Dict[str, DiscountRule] = {
++    "WELCOME10": DiscountRule("WELCOME10", "percentage", 1000, min_subtotal_cents=2000),
++    "SAVE5": DiscountRule("SAVE5", "fixed", 500, min_subtotal_cents=1000),
++    "TENOFF": DiscountRule("TENOFF", "fixed", 1000, min_subtotal_cents=0),
++    "BLACKFRIDAY20": DiscountRule("BLACKFRIDAY20", "percentage", 2000, min_subtotal_cents=5000),
++    "LEGACY2020": DiscountRule("LEGACY2020", "percentage", 1500, valid_until="2020-12-31"),
++}
++
++
++def normalize_code(code: str) -> str:
++    return str(code).strip().upper()
++
++
++def resolve_discount(code: str, subtotal_cents: int) -> DiscountRule:
++    """Resolve a user-supplied code, or raise ValidationError with a machine reason."""
++    if code is None or not str(code).strip():
++        raise ValidationError("discount code must not be blank", reason="unknown_code")
++    rule = DISCOUNT_RULES.get(normalize_code(code))
++    if rule is None:
++        raise ValidationError(
++            f"unknown discount code {normalize_code(code)!r}", reason="unknown_code"
++        )
++    if rule.expired():
++        raise ValidationError(
++            f"discount code {rule.code} has expired", reason="expired", code=rule.code
++        )
++    if subtotal_cents < rule.min_subtotal_cents:
++        raise ValidationError(
++            f"discount code {rule.code} requires a subtotal of at least "
++            f"{rule.min_subtotal_cents} cents",
++            reason="minimum_subtotal_not_met",
++            code=rule.code,
++            min_subtotal_cents=rule.min_subtotal_cents,
++        )
++    return rule
++
++
++def discount_amount_cents(rule: DiscountRule, subtotal_cents: int) -> int:
++    """Discount for `rule`, rounded half-up and capped at the subtotal."""
++    if subtotal_cents <= 0:
++        return 0
++    if rule.kind == "percentage":
++        amount = (subtotal_cents * rule.value + 5000) // 10000
++    else:
++        amount = rule.value
++    return max(0, min(amount, subtotal_cents))
+
+diff --git a/shopcart/models.py b/shopcart/models.py
+--- a/shopcart/models.py
++++ b/shopcart/models.py
+@@ -75,6 +75,8 @@
+     tax_cents: int
+     total_cents: int
+     status: str = "CONFIRMED"
++    discount_cents: int = 0
++    discount_code: Optional[str] = None
+ 
+     def to_dict(self) -> Dict:
+         return asdict(self)
+
+diff --git a/shopcart/pricing.py b/shopcart/pricing.py
+--- a/shopcart/pricing.py
++++ b/shopcart/pricing.py
+@@ -2,8 +2,9 @@
+ 
+ from __future__ import annotations
+ 
+-from typing import Dict, List
++from typing import Dict, List, Optional
+ 
++from .discounts import discount_amount_cents, resolve_discount
+ from .models import CartItem
+ 
+ TAX_RATE_BPS = 850          # 8.50% sales tax, in basis points
+@@ -35,14 +36,34 @@
+     return FLAT_SHIPPING_CENTS
+ 
+ 
+-def price_cart(items: List[CartItem]) -> Dict[str, int]:
+-    """Produce the full price breakdown for a list of cart items."""
++def price_cart(items: List[CartItem], discount_code: Optional[str] = None) -> Dict[str, int]:
++    """Produce the full price breakdown for a list of cart items.
++
++    When `discount_code` is supplied it is resolved against the discount registry and
++    deducted from the subtotal *before* shipping and tax are derived. Omitting the code
++    leaves the breakdown byte-identical to the pre-discount behaviour.
++    """
+     subtotal = subtotal_cents(items)
+-    shipping = shipping_cents(subtotal)
+-    tax = tax_cents(subtotal)
++    if discount_code is None:
++        shipping = shipping_cents(subtotal)
++        tax = tax_cents(subtotal)
++        return {
++            "subtotal_cents": subtotal,
++            "shipping_cents": shipping,
++            "tax_cents": tax,
++            "total_cents": subtotal + shipping + tax,
++        }
++
++    rule = resolve_discount(discount_code, subtotal)
++    discount = discount_amount_cents(rule, subtotal)
++    discounted = subtotal - discount
++    shipping = shipping_cents(discounted)
++    tax = tax_cents(discounted)
+     return {
+         "subtotal_cents": subtotal,
++        "discount_cents": discount,
++        "discount_code": rule.code,
+         "shipping_cents": shipping,
+         "tax_cents": tax,
+-        "total_cents": subtotal + shipping + tax,
++        "total_cents": discounted + shipping + tax,
+     }
+
+diff --git a/shopcart/cart.py b/shopcart/cart.py
+--- a/shopcart/cart.py
++++ b/shopcart/cart.py
+@@ -64,7 +64,7 @@
+         cart.items = []
+         return cart
+ 
+-    def quote(self, cart_id: str) -> Dict[str, int]:
++    def quote(self, cart_id: str, discount_code: Optional[str] = None) -> Dict[str, int]:
+         """Price breakdown for the cart without placing an order."""
+         cart = self.get_cart(cart_id)
+-        return price_cart(cart.items)
++        return price_cart(cart.items, discount_code=discount_code)
+
+diff --git a/shopcart/checkout.py b/shopcart/checkout.py
+--- a/shopcart/checkout.py
++++ b/shopcart/checkout.py
+@@ -20,16 +20,17 @@
+         self.inventory = inventory
+         self.store = store
+ 
+-    def place_order(self, cart_id: str) -> Order:
++    def place_order(self, cart_id: str, discount_code: Optional[str] = None) -> Order:
+         """Price the cart, commit stock and persist an order.
+ 
+-        Every call creates a brand new order for the cart.
++        Every call creates a brand new order for the cart. A supplied `discount_code`
++        is validated and recorded on the order.
+         """
+         cart = self.cart_service.get_cart(cart_id)
+         if not cart.items:
+             raise ValidationError("cannot place an order for an empty cart", cart_id=cart_id)
+ 
+-        breakdown = price_cart(cart.items)
++        breakdown = price_cart(cart.items, discount_code=discount_code)
+         order = Order(
+             order_id=f"ord_{uuid.uuid4().hex[:12]}",
+             cart_id=cart_id,
+@@ -38,6 +39,8 @@
+             shipping_cents=breakdown["shipping_cents"],
+             tax_cents=breakdown["tax_cents"],
+             total_cents=breakdown["total_cents"],
++            discount_cents=breakdown.get("discount_cents", 0),
++            discount_code=breakdown.get("discount_code"),
+         )
+         for item in cart.items:
+             self.inventory.commit(item.sku, item.quantity)
+
+diff --git a/shopcart/api.py b/shopcart/api.py
+--- a/shopcart/api.py
++++ b/shopcart/api.py
+@@ -72,13 +72,18 @@
+ 
+ @api.get("/api/carts/<cart_id>/quote")
+ def quote(cart_id: str):
+-    return jsonify(services()["carts"].quote(cart_id))
++    return jsonify(
++        services()["carts"].quote(cart_id, discount_code=request.args.get("discount_code"))
++    )
+ 
+ 
+ @api.post("/api/carts/<cart_id>/checkout")
+ def checkout(cart_id: str):
+     """Place an order for the cart."""
+-    order = services()["checkout"].place_order(cart_id)
++    payload = request.get_json(silent=True) or {}
++    order = services()["checkout"].place_order(
++        cart_id, discount_code=payload.get("discount_code")
++    )
+     return jsonify(order.to_dict()), 201
+ 
+ 
+
+diff --git a/shopcart/db.py b/shopcart/db.py
+--- a/shopcart/db.py
++++ b/shopcart/db.py
+@@ -15,6 +15,8 @@
+     shipping_cents INTEGER NOT NULL,
+     tax_cents      INTEGER NOT NULL,
+     total_cents    INTEGER NOT NULL,
++    discount_cents INTEGER NOT NULL DEFAULT 0,
++    discount_code  TEXT,
+     status         TEXT NOT NULL DEFAULT 'CONFIRMED',
+     created_at     TEXT NOT NULL DEFAULT (datetime('now'))
+ );
+@@ -34,8 +36,8 @@
+     def save(self, order) -> None:
+         self._conn.execute(
+             "INSERT INTO orders (order_id, cart_id, lines_json, subtotal_cents,"
+-            " shipping_cents, tax_cents, total_cents, status)"
+-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
++            " shipping_cents, tax_cents, total_cents, discount_cents, discount_code, status)"
++            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+             (
+                 order.order_id,
+                 order.cart_id,
+@@ -44,6 +46,8 @@
+                 order.shipping_cents,
+                 order.tax_cents,
+                 order.total_cents,
++                order.discount_cents,
++                order.discount_code,
+                 order.status,
+             ),
+         )

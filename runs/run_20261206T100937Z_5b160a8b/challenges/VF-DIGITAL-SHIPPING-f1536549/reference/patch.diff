@@ -1,0 +1,79 @@
+diff --git a/shopcart/models.py b/shopcart/models.py
+--- a/shopcart/models.py
++++ b/shopcart/models.py
+@@ -24,6 +24,7 @@
+     sku: str
+     quantity: int
+     unit_price_cents: int
++    digital: bool = False
+ 
+     @property
+     def line_total_cents(self) -> int:
+
+diff --git a/shopcart/pricing.py b/shopcart/pricing.py
+--- a/shopcart/pricing.py
++++ b/shopcart/pricing.py
+@@ -2,7 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-from typing import Dict, List
++from typing import Dict, List, Optional
+ 
+ from .models import CartItem
+ 
+@@ -23,14 +23,23 @@
+     return (taxable_base_cents * TAX_RATE_BPS + 5000) // 10000
+ 
+ 
+-def shipping_cents(subtotal: int) -> int:
++def physical_subtotal_cents(items: List[CartItem]) -> int:
++    """Sum of line totals for items that have to be physically shipped."""
++    return sum(item.line_total_cents for item in items if not item.digital)
++
++
++def shipping_cents(subtotal: int, physical_subtotal: Optional[int] = None) -> int:
+     """Flat-rate shipping, waived above the free-shipping threshold.
+ 
+-    Shipping is derived from order value only.
++    Shipping is charged against the *physical* portion of the order: an order with
++    nothing to ship costs nothing to ship, and the free-shipping threshold is assessed
++    on the physical subtotal rather than the order value. When `physical_subtotal` is
++    omitted the whole subtotal is treated as physical, preserving the historic contract.
+     """
+-    if subtotal <= 0:
++    basis = subtotal if physical_subtotal is None else physical_subtotal
++    if basis <= 0:
+         return 0
+-    if subtotal >= FREE_SHIPPING_THRESHOLD_CENTS:
++    if basis >= FREE_SHIPPING_THRESHOLD_CENTS:
+         return 0
+     return FLAT_SHIPPING_CENTS
+ 
+@@ -38,7 +47,7 @@
+ def price_cart(items: List[CartItem]) -> Dict[str, int]:
+     """Produce the full price breakdown for a list of cart items."""
+     subtotal = subtotal_cents(items)
+-    shipping = shipping_cents(subtotal)
++    shipping = shipping_cents(subtotal, physical_subtotal=physical_subtotal_cents(items))
+     tax = tax_cents(subtotal)
+     return {
+         "subtotal_cents": subtotal,
+
+diff --git a/shopcart/cart.py b/shopcart/cart.py
+--- a/shopcart/cart.py
++++ b/shopcart/cart.py
+@@ -44,7 +44,12 @@
+             existing.quantity = existing.quantity + quantity
+         else:
+             cart.items.append(
+-                CartItem(sku=sku, quantity=quantity, unit_price_cents=product.unit_price_cents)
++                CartItem(
++                    sku=sku,
++                    quantity=quantity,
++                    unit_price_cents=product.unit_price_cents,
++                    digital=product.digital,
++                )
+             )
+         return cart
+ 

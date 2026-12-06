@@ -1,0 +1,47 @@
+diff --git a/shopcart/models.py b/shopcart/models.py
+--- a/shopcart/models.py
++++ b/shopcart/models.py
+@@ -24,6 +24,7 @@
+     sku: str
+     quantity: int
+     unit_price_cents: int
++    digital: bool = False
+ 
+     @property
+     def line_total_cents(self) -> int:
+
+diff --git a/shopcart/cart.py b/shopcart/cart.py
+--- a/shopcart/cart.py
++++ b/shopcart/cart.py
+@@ -44,7 +44,12 @@
+             existing.quantity = existing.quantity + quantity
+         else:
+             cart.items.append(
+-                CartItem(sku=sku, quantity=quantity, unit_price_cents=product.unit_price_cents)
++                CartItem(
++                    sku=sku,
++                    quantity=quantity,
++                    unit_price_cents=product.unit_price_cents,
++                    digital=product.digital,
++                )
+             )
+         return cart
+ 
+
+diff --git a/shopcart/pricing.py b/shopcart/pricing.py
+--- a/shopcart/pricing.py
++++ b/shopcart/pricing.py
+@@ -38,7 +38,12 @@
+ def price_cart(items: List[CartItem]) -> Dict[str, int]:
+     """Produce the full price breakdown for a list of cart items."""
+     subtotal = subtotal_cents(items)
+-    shipping = shipping_cents(subtotal)
++    # Naive attempt: waive shipping only when every line is digital, but keep deriving
++    # the free-shipping threshold from the full order value.
++    if items and all(item.digital for item in items):
++        shipping = 0
++    else:
++        shipping = shipping_cents(subtotal)
+     tax = tax_cents(subtotal)
+     return {
+         "subtotal_cents": subtotal,

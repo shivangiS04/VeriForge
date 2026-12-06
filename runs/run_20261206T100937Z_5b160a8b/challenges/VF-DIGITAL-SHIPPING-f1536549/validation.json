@@ -1,0 +1,844 @@
+{
+  "task_id": "VF-DIGITAL-SHIPPING-f1536549",
+  "verdict": "VALIDATED",
+  "reasons": [
+    "7 of 16 acceptance tests fail on the baseline and all pass on the reference; 30 pre-existing tests still pass"
+  ],
+  "checks": {
+    "baseline_suite_green": true,
+    "baseline_fails_as_expected": true,
+    "baseline_not_already_satisfied": true,
+    "reference_patch_applies": true,
+    "no_regressions": true,
+    "reference_passes_acceptance": true,
+    "deterministic_repeat": true,
+    "tests_have_meaningful_assertions": true
+  },
+  "baseline_suite": {
+    "label": "baseline_existing_suite",
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.568,
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_cart::test_add_item_returns_line",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_cart::test_add_item_merges_same_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_item_requires_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_unknown_sku_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_remove_item",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_unknown_cart_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_quote_matches_pricing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_catalog::test_catalog_is_seeded",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_known_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_unknown_sku_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_filter_by_category",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_products_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_catalog::test_product_endpoint_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_creates_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_checkout_empty_cart_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_commits_stock",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_order_is_persisted_and_retrievable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_unknown_order_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_health",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_inventory::test_reserve_reduces_available",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_rejects_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_beyond_on_hand_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_release_is_floored_at_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_commit_decrements_on_hand",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_inventory_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_pricing::test_subtotal_adds_line_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_tax_rounds_half_up",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_is_flat_below_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_free_at_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_price_cart_breakdown",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      }
+    ],
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-e10944rq/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "baseline_acceptance": {
+    "label": "baseline_acceptance_tests",
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_digital_shipping.py"
+    ],
+    "exit_code": 1,
+    "duration_s": 0.573,
+    "passed": 9,
+    "failed": 7,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_cart_pays_no_shipping",
+        "status": "failed",
+        "message": "assert 599 == 0",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_total_excludes_shipping",
+        "status": "failed",
+        "message": "assert 2552 == (1800 + 153)",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_several_digital_lines_still_ship_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_unit_level",
+        "status": "failed",
+        "message": "TypeError: CartItem.__init__() got an unexpected keyword argument 'digital'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_mixed_cart_pays_shipping_for_the_physical_part",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_threshold_is_assessed_on_the_physical_subtotal",
+        "status": "failed",
+        "message": "assert 0 == 599",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_vf_digital_shipping::test_mixed_cart_with_a_large_physical_part_ships_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_subtotal_exactly_at_the_threshold_ships_free",
+        "status": "failed",
+        "message": "TypeError: CartItem.__init__() got an unexpected keyword argument 'digital'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_subtotal_one_cent_below_the_threshold_pays_shipping",
+        "status": "failed",
+        "message": "TypeError: CartItem.__init__() got an unexpected keyword argument 'digital'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_empty_cart_pays_no_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cheap_physical_item_still_pays_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_order_is_persisted_without_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_only_cart_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_shipping_cents_single_argument_contract_is_preserved",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cart_item_defaults_to_physical",
+        "status": "failed",
+        "message": "AttributeError: 'CartItem' object has no attribute 'digital'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cart_line_response_shape_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      }
+    ],
+    "stdout_tail": "\n=================================== FAILURES ===================================\n___________________ test_digital_only_cart_pays_no_shipping ____________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_1782804d8ec8'\n\n    def test_digital_only_cart_pays_no_shipping(client, cart_id):\n        _add(client, cart_id, \"SKU-EBOOK\", 1)\n>       assert _quote(client, cart_id)[\"shipping_cents\"] == 0\nE       assert 599 == 0\n\ntests/test_vf_digital_shipping.py:26: AssertionError\n__________________ test_digital_only_total_excludes_shipping ___________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_7c065334da18'\n\n    def test_digital_only_total_excludes_shipping(client, cart_id):\n        _add(client, cart_id, \"SKU-EBOOK\", 1)\n        body = _quote(client, cart_id)\n>       assert body[\"total_cents\"] == body[\"subtotal_cents\"] + body[\"tax_cents\"]\nE       assert 2552 == (1800 + 153)\n\ntests/test_vf_digital_shipping.py:32: AssertionError\n_________________________ test_digital_only_unit_level _________________________\n\n    def test_digital_only_unit_level():\n>       items = [CartItem(\"SKU-EBOOK\", 1, 1800, digital=True)]\nE       TypeError: CartItem.__init__() got an unexpected keyword argument 'digital'\n\ntests/test_vf_digital_shipping.py:42: TypeError\n_____________ test_threshold_is_assessed_on_the_physical_subtotal ______________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_a16d546082a4'\n\n    def test_threshold_is_assessed_on_the_physical_subtotal(client, cart_id):\n        \"\"\"Order value clears the free-shipping threshold, the physical part does not.\"\"\"\n        _add(client, cart_id, \"SKU-COURSE\", 1)   # 7900, digital\n        _add(client, cart_id, \"SKU-MUG\", 1)      # 1299, physical\n        body = _quote(client, cart_id)\n        assert body[\"subtotal_cents\"] >= FREE_SHIPPING_THRESHOLD_CENTS\n>       assert body[\"shipping_cents\"] == 599\nE       assert 0 == 599\n\ntests/test_vf_digital_shipping.py:59: AssertionError\n__________ test_physical_subtotal_exactly_at_the_threshold_ships_free __________\n\n    def test_physical_subtotal_exactly_at_the_threshold_ships_free():\n        items = [\n>           CartItem(\"SKU-EBOOK\", 1, 1800, digital=True),\n            CartItem(\"SKU-PHYS\", 1, FREE_SHIPPING_THRESHOLD_CENTS),\n        ]\nE       TypeError: CartItem.__init__() got an unexpected keyword argument 'digital'\n\ntests/test_vf_digital_shipping.py:71: TypeError\n______ test_physical_subtotal_one_cent_below_the_threshold_pays_shipping _______\n\n    def test_physical_subtotal_one_cent_below_the_threshold_pays_shipping():\n        items = [\n>           CartItem(\"SKU-EBOOK\", 1, 1800, digital=True),\n            CartItem(\"SKU-PHYS\", 1, FREE_SHIPPING_THRESHOLD_CENTS - 1),\n        ]\nE       TypeError: CartItem.__init__() got an unexpected keyword argument 'digital'\n\ntests/test_vf_digital_shipping.py:79: TypeError\n_____________________ test_cart_item_defaults_to_physical ______________________\n\n    def test_cart_item_defaults_to_physical():\n>       assert CartItem(\"SKU-X\", 1, 100).digital is False\nE       AttributeError: 'CartItem' object has no attribute 'digital'\n\ntests/test_vf_digital_shipping.py:120: AttributeError\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-dgm3m3cu/report.xml -\n=========================== short test summary info ============================\nFAILED tests/test_vf_digital_shipping.py::test_digital_only_cart_pays_no_shipping\nFAILED tests/test_vf_digital_shipping.py::test_digital_only_total_excludes_shipping\nFAILED tests/test_vf_digital_shipping.py::test_digital_only_unit_level - Type...\nFAILED tests/test_vf_digital_shipping.py::test_threshold_is_assessed_on_the_physical_subtotal\nFAILED tests/test_vf_digital_shipping.py::test_physical_subtotal_exactly_at_the_threshold_ships_free\nFAILED tests/test_vf_digital_shipping.py::test_physical_subtotal_one_cent_below_the_threshold_pays_shipping\nFAILED tests/test_vf_digital_shipping.py::test_cart_item_defaults_to_physical\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "reference_acceptance": {
+    "label": "reference_acceptance_tests",
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_digital_shipping.py"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.531,
+    "passed": 16,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_cart_pays_no_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.009
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_total_excludes_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_several_digital_lines_still_ship_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_unit_level",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_mixed_cart_pays_shipping_for_the_physical_part",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_threshold_is_assessed_on_the_physical_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_mixed_cart_with_a_large_physical_part_ships_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_subtotal_exactly_at_the_threshold_ships_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_subtotal_one_cent_below_the_threshold_pays_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_empty_cart_pays_no_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cheap_physical_item_still_pays_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_order_is_persisted_without_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_only_cart_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_vf_digital_shipping::test_shipping_cents_single_argument_contract_is_preserved",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cart_item_defaults_to_physical",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cart_line_response_shape_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      }
+    ],
+    "stdout_tail": "................                                                         [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-dvxs03sx/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "reference_regression": {
+    "label": "reference_existing_suite",
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.57,
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_cart::test_add_item_returns_line",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_cart::test_add_item_merges_same_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_item_requires_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_add_unknown_sku_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_remove_item",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_unknown_cart_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_quote_matches_pricing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_catalog::test_catalog_is_seeded",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_known_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_unknown_sku_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_filter_by_category",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_products_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_catalog::test_product_endpoint_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_creates_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_empty_cart_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_commits_stock",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_order_is_persisted_and_retrievable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_unknown_order_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_health",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_inventory::test_reserve_reduces_available",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_rejects_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_beyond_on_hand_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_release_is_floored_at_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_commit_decrements_on_hand",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_inventory_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_pricing::test_subtotal_adds_line_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_tax_rounds_half_up",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_is_flat_below_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_free_at_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_price_cart_breakdown",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      }
+    ],
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-da3x5wa1/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "repeat_acceptance": {
+    "label": "reference_acceptance_tests_repeat",
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_digital_shipping.py"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.536,
+    "passed": 16,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_cart_pays_no_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_total_excludes_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_several_digital_lines_still_ship_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_unit_level",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_mixed_cart_pays_shipping_for_the_physical_part",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_digital_shipping::test_threshold_is_assessed_on_the_physical_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_mixed_cart_with_a_large_physical_part_ships_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_subtotal_exactly_at_the_threshold_ships_free",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_subtotal_one_cent_below_the_threshold_pays_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_empty_cart_pays_no_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cheap_physical_item_still_pays_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_digital_only_order_is_persisted_without_shipping",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_digital_shipping::test_physical_only_cart_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_vf_digital_shipping::test_shipping_cents_single_argument_contract_is_preserved",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cart_item_defaults_to_physical",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_digital_shipping::test_cart_line_response_shape_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      }
+    ],
+    "stdout_tail": "................                                                         [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-vdzxlame/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "failing_on_baseline": [
+    "test_vf_digital_shipping::test_digital_only_cart_pays_no_shipping",
+    "test_vf_digital_shipping::test_digital_only_total_excludes_shipping",
+    "test_vf_digital_shipping::test_digital_only_unit_level",
+    "test_vf_digital_shipping::test_threshold_is_assessed_on_the_physical_subtotal",
+    "test_vf_digital_shipping::test_physical_subtotal_exactly_at_the_threshold_ships_free",
+    "test_vf_digital_shipping::test_physical_subtotal_one_cent_below_the_threshold_pays_shipping",
+    "test_vf_digital_shipping::test_cart_item_defaults_to_physical"
+  ],
+  "deterministic": true,
+  "duration_s": 2.799,
+  "commands": [
+    [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_digital_shipping.py"
+    ],
+    [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_digital_shipping.py"
+    ],
+    [
+      "python3",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_digital_shipping.py"
+    ]
+  ]
+}

@@ -1,0 +1,105 @@
+"""Recipe library: grounding, applicability and artefact well-formedness."""
+import ast
+
+import pytest
+
+from veriforge.generate import _spec_quality_gate, task_markdown
+from veriforge.models import CATEGORIES, DIFFICULTIES
+from veriforge.patching import dry_run
+
+
+def _built(ctx, recipes):
+    out = []
+    for r in recipes:
+        b = r.bind(ctx)
+        if b:
+            out.append((r, r.build(ctx, b)))
+    return out
+
+
+def test_every_recipe_binds_to_the_fixture(ctx, recipes):
+    unbound = [r.recipe_id for r in recipes if r.bind(ctx) is None]
+    assert unbound == []
+
+
+def test_recipes_do_not_bind_to_an_unrelated_repository(tmp_path, recipes):
+    from veriforge.ingest import ingest
+    (tmp_path / "solo.py").write_text("def hello():\n    return 'hi'\n")
+    (tmp_path / "requirements.txt").write_text("rich\n")
+    other = ingest(str(tmp_path))
+    assert [r.recipe_id for r in recipes if r.bind(other)] == []
+
+
+def test_every_reference_patch_applies_cleanly(ctx, recipes):
+    for r, ch in _built(ctx, recipes):
+        assert dry_run(ctx.root, ch.patch) == [], r.recipe_id
+
+
+def test_generated_tests_are_valid_python(ctx, recipes):
+    for r, ch in _built(ctx, recipes):
+        ast.parse(ch.tests.source)
+
+
+def test_generated_tests_declare_the_functions_they_list(ctx, recipes):
+    for r, ch in _built(ctx, recipes):
+        tree = ast.parse(ch.tests.source)
+        defined = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
+        assert set(ch.tests.test_names) <= defined, r.recipe_id
+        assert len(ch.tests.test_names) >= 10, r.recipe_id
+
+
+def test_specs_pass_the_quality_gate(ctx, recipes):
+    for r, ch in _built(ctx, recipes):
+        assert _spec_quality_gate(ch) == [], r.recipe_id
+
+
+def test_categories_and_difficulties_are_from_the_taxonomy(ctx, recipes):
+    for r, ch in _built(ctx, recipes):
+        assert ch.spec.category in CATEGORIES
+        assert ch.spec.difficulty in DIFFICULTIES
+
+
+def test_task_ids_are_unique_and_deterministic(ctx, recipes):
+    first = [r.task_id(ctx) for r in recipes]
+    assert len(set(first)) == len(first)
+    assert first == [r.task_id(ctx) for r in recipes]
+
+
+def test_specs_cite_only_files_that_exist(ctx, recipes):
+    from pathlib import Path
+    for r, ch in _built(ctx, recipes):
+        for module in ch.spec.relevant_modules:
+            assert (Path(ctx.root) / module).exists(), f"{r.recipe_id}: {module}"
+
+
+def test_grounded_symbols_exist_in_the_repository(ctx, recipes):
+    import re
+    from pathlib import Path
+    for r, ch in _built(ctx, recipes):
+        for ref in ch.spec.grounded_symbols:
+            path, _, sym = ref.partition("::")
+            text = (Path(ctx.root) / path).read_text()
+            leaf = sym.split(".")[-1]
+            assert re.search(rf"\b(def|class)\s+{re.escape(leaf)}\b", text), ref
+
+
+def test_candidate_task_never_leaks_the_reference_solution(ctx, recipes):
+    for r, ch in _built(ctx, recipes):
+        md = task_markdown(ch)
+        for op in ch.patch:
+            body = op.content or op.new
+            for line in body.splitlines():
+                line = line.strip()
+                if len(line) > 45 and not line.startswith("#"):
+                    assert line not in md, f"{r.recipe_id} leaks: {line[:60]}"
+
+
+def test_recipes_cover_several_categories_and_difficulties(ctx, recipes):
+    built = _built(ctx, recipes)
+    assert len({ch.spec.category for _, ch in built}) >= 5
+    assert len({ch.spec.difficulty for _, ch in built}) >= 3
+
+
+def test_each_recipe_touches_a_distinct_entry_point(ctx, recipes):
+    keys = [r.bind(ctx).key for r in recipes if r.bind(ctx)]
+    assert len(set(keys)) >= 5

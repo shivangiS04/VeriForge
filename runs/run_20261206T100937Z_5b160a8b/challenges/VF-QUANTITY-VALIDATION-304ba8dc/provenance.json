@@ -1,0 +1,24 @@
+{
+  "binding": {
+    "key": "cart.add_item",
+    "paths": {
+      "cart": "shopcart/cart.py"
+    },
+    "symbols": {
+      "add_item": "CartService.add_item"
+    }
+  },
+  "repo_content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
+  "repo_git_commit": null,
+  "provider": {
+    "provider": "deterministic-analyzer",
+    "live_model_calls": false
+  },
+  "prompt_template_version": "vf-templates/2026.12.1",
+  "generated_at": "2026-12-06T10:09:37Z",
+  "patch_stats": {
+    "files": 1,
+    "lines_added": 48,
+    "lines_removed": 2
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task_id": "VF-DISCOUNT-CODES-a0574ec0",
+  "total": 87.97,
+  "components": {
+    "requirement_completeness": {
+      "score": 1.0,
+      "reason": "12/12 specification sections are substantive",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "repository_relevance": {
+      "score": 0.9524,
+      "reason": "5/5 cited modules exist, 4/4 cited symbols are defined in them, 6/7 patch targets are existing files (the rest are new files)",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 14.29
+    },
+    "acceptance_criteria_clarity": {
+      "score": 0.9,
+      "reason": "11 acceptance criteria, 9 contain a concrete, checkable assertion",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 13.5
+    },
+    "test_quality": {
+      "score": 0.9,
+      "reason": "19 tests, 33 assertions (1.7 per test), 7 distinct scenario classes, 89% of tests discriminate baseline from reference",
+      "source": "artifact+execution",
+      "weight": 0.15,
+      "weighted": 13.5
+    },
+    "edge_case_coverage": {
+      "score": 0.6333,
+      "reason": "edge-case scenario classes: boundary, invalid_input; test signals present: exception expectations, boundary values, empty/zero input",
+      "source": "artifact",
+      "weight": 0.12,
+      "weighted": 7.6
+    },
+    "difficulty_appropriateness": {
+      "score": 1.0,
+      "reason": "declared medium; reference patch changes 136 lines across 7 file(s), within the 10-220 line budget for that difficulty",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 10.0
+    },
+    "scope_feasibility": {
+      "score": 0.8,
+      "reason": "7 file(s) touched (1 new), 121+/15- lines, no new third-party imports",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 8.0
+    },
+    "regression_safety": {
+      "score": 0.76,
+      "reason": "6 existing file(s) modified, undeclared: shopcart/db.py; 30 pre-existing tests re-run against the reference",
+      "source": "artifact+execution",
+      "weight": 0.08,
+      "weighted": 6.08
+    }
+  },
+  "band": "excellent"
+}

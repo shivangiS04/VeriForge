@@ -1,0 +1,37 @@
+[
+  {
+    "op": "replace_once",
+    "path": "shopcart/models.py",
+    "old": "@dataclass\nclass CartItem:\n    sku: str\n    quantity: int\n    unit_price_cents: int\n\n    @property\n    def line_total_cents(self) -> int:\n        return self.quantity * self.unit_price_cents\n",
+    "new": "@dataclass\nclass CartItem:\n    sku: str\n    quantity: int\n    unit_price_cents: int\n    digital: bool = False\n\n    @property\n    def line_total_cents(self) -> int:\n        return self.quantity * self.unit_price_cents\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/pricing.py",
+    "old": "from typing import Dict, List\n",
+    "new": "from typing import Dict, List, Optional\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/pricing.py",
+    "old": "def shipping_cents(subtotal: int) -> int:\n    \"\"\"Flat-rate shipping, waived above the free-shipping threshold.\n\n    Shipping is derived from order value only.\n    \"\"\"\n    if subtotal <= 0:\n        return 0\n    if subtotal >= FREE_SHIPPING_THRESHOLD_CENTS:\n        return 0\n    return FLAT_SHIPPING_CENTS\n",
+    "new": "def physical_subtotal_cents(items: List[CartItem]) -> int:\n    \"\"\"Sum of line totals for items that have to be physically shipped.\"\"\"\n    return sum(item.line_total_cents for item in items if not item.digital)\n\n\ndef shipping_cents(subtotal: int, physical_subtotal: Optional[int] = None) -> int:\n    \"\"\"Flat-rate shipping, waived above the free-shipping threshold.\n\n    Shipping is charged against the *physical* portion of the order: an order with\n    nothing to ship costs nothing to ship, and the free-shipping threshold is assessed\n    on the physical subtotal rather than the order value. When `physical_subtotal` is\n    omitted the whole subtotal is treated as physical, preserving the historic contract.\n    \"\"\"\n    basis = subtotal if physical_subtotal is None else physical_subtotal\n    if basis <= 0:\n        return 0\n    if basis >= FREE_SHIPPING_THRESHOLD_CENTS:\n        return 0\n    return FLAT_SHIPPING_CENTS\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/pricing.py",
+    "old": "    subtotal = subtotal_cents(items)\n    shipping = shipping_cents(subtotal)\n    tax = tax_cents(subtotal)\n",
+    "new": "    subtotal = subtotal_cents(items)\n    shipping = shipping_cents(subtotal, physical_subtotal=physical_subtotal_cents(items))\n    tax = tax_cents(subtotal)\n",
+    "content": ""
+  },
+  {
+    "op": "replace_once",
+    "path": "shopcart/cart.py",
+    "old": "            cart.items.append(\n                CartItem(sku=sku, quantity=quantity, unit_price_cents=product.unit_price_cents)\n            )\n",
+    "new": "            cart.items.append(\n                CartItem(\n                    sku=sku,\n                    quantity=quantity,\n                    unit_price_cents=product.unit_price_cents,\n                    digital=product.digital,\n                )\n            )\n",
+    "content": ""
+  }
+]

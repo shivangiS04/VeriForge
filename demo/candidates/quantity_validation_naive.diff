@@ -1,0 +1,22 @@
+diff --git a/shopcart/cart.py b/shopcart/cart.py
+--- a/shopcart/cart.py
++++ b/shopcart/cart.py
+@@ -7,7 +7,7 @@
+ 
+ from .catalog import Catalog
+ from .inventory import Inventory
+-from .models import Cart, CartItem, NotFoundError
++from .models import Cart, CartItem, NotFoundError, ValidationError
+ from .pricing import price_cart
+ 
+ 
+@@ -39,6 +39,9 @@
+         cart = self.get_cart(cart_id)
+         product = self.catalog.get(sku)
+         self.inventory.reserve(sku, quantity)
++        # Naive attempt: positivity only, checked after the reservation was taken.
++        if quantity <= 0:
++            raise ValidationError("quantity must be positive", field="quantity")
+         existing = cart.find(sku)
+         if existing is not None:
+             existing.quantity = existing.quantity + quantity

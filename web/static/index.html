@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeriForge - Verified Coding Challenge Factory</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>VeriForge</h1>
+    <span class="tag">From existing codebases to <em>execution-verified</em> engineering challenges</span>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge" id="providerBadge"><span class="dot"></span>provider</span>
+  <span class="badge" id="versionBadge">v-</span>
+</header>
+
+<main>
+  <aside>
+    <h2 class="sec">Pipeline</h2>
+    <ul class="rail" id="rail"></ul>
+
+    <h2 class="sec" style="margin-top:22px">Target repository</h2>
+    <label class="field"><span>Local path, Git URL or archive</span>
+      <input type="text" id="source" spellcheck="false"></label>
+    <div class="row">
+      <button class="ghost" id="btnIngest">Analyse</button>
+      <button id="btnGenerate">Generate</button>
+    </div>
+
+    <h2 class="sec" style="margin-top:22px">Options</h2>
+    <label class="field"><span>Prose provider</span>
+      <select id="provider"></select></label>
+    <label class="field"><span>Acceptance runs per task</span>
+      <select id="repeats"><option value="2" selected>2 (determinism check)</option><option value="1">1</option><option value="3">3</option></select></label>
+
+    <h2 class="sec" style="margin-top:22px">Runs</h2>
+    <label class="field"><select id="runSelect"></select></label>
+  </aside>
+
+  <div class="content">
+    <div class="panel" id="repoPanel">
+      <h3>Repository intelligence</h3>
+      <div id="repoBody" class="empty">Click <b>Analyse</b> to ingest the target repository.</div>
+    </div>
+
+    <div class="panel" id="jobPanel" style="display:none">
+      <h3>Generation progress</h3>
+      <div class="log" id="jobLog"></div>
+    </div>
+
+    <div class="panel" id="evidencePanel" style="display:none">
+      <h3>Run evidence <span class="badge" id="runBadge"></span></h3>
+      <div class="tiles" id="tiles"></div>
+      <div class="note" style="margin-top:12px" id="evidenceNote"></div>
+    </div>
+
+    <div id="challengeSection" style="display:none">
+      <h2 class="sec">Generated challenges</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <div class="grid cols-2" id="analysisSection" style="display:none">
+      <div class="panel">
+        <h3>Variation across the challenge set</h3>
+        <div id="variationBody"></div>
+      </div>
+      <div class="panel">
+        <h3>Pairwise similarity</h3>
+        <div class="legend">
+          <span><i style="background:var(--seq-100)"></i>0.0</span>
+          <span><i style="background:var(--seq-250)"></i>0.25</span>
+          <span><i style="background:var(--seq-400)"></i>0.5</span>
+          <span><i style="background:var(--seq-550)"></i>0.75</span>
+          <span><i style="background:var(--seq-700)"></i>1.0</span>
+          <span style="color:var(--text-3)">combined text + file + category similarity</span>
+        </div>
+        <div id="heatBody" style="overflow:auto"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="evalPanel" style="display:none">
+      <h3>Evaluation runner <span class="badge">candidate patch &rarr; hidden suite</span></h3>
+      <div class="grid cols-2">
+        <div>
+          <label class="field"><span>Challenge</span><select id="evalTask"></select></label>
+          <label class="field"><span>Candidate solution</span><select id="evalCandidate"></select></label>
+          <div class="row">
+            <button id="btnEvaluate">Run evaluation</button>
+            <button class="ghost" id="btnReplay">Replay stored evidence</button>
+          </div>
+          <p class="note" style="margin-top:10px">The runner applies the candidate diff to an
+            isolated snapshot, runs the repository's own suite, then the challenge's hidden
+            acceptance suite. Process isolation with a timeout - not a security sandbox.</p>
+        </div>
+        <div id="evalResult" class="empty">No evaluation run yet.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <header>
+    <h3 id="dTitle">Challenge</h3>
+    <span class="verdict" id="dVerdict"></span>
+    <button class="ghost" id="dClose">Close</button>
+  </header>
+  <div class="tabs" id="dTabs"></div>
+  <div class="body" id="dBody"></div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

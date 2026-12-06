@@ -1,0 +1,314 @@
+{
+  "run_id": "run_20261206T100937Z_5b160a8b",
+  "created_at": "2026-12-06T10:09:54Z",
+  "veriforge_version": "1.0.0",
+  "source": {
+    "requested": "/Users/shivangisingh/VeriForge/fixtures/shopcart",
+    "resolved_root": "/Users/shivangisingh/VeriForge/fixtures/shopcart",
+    "name": "shopcart",
+    "content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
+    "git_commit": null,
+    "git_dirty": false
+  },
+  "configuration": {
+    "provider": {
+      "provider": "deterministic-analyzer",
+      "live_model_calls": false
+    },
+    "provider_status": {
+      "deterministic": {
+        "available": true,
+        "live_model_calls": false
+      },
+      "anthropic": {
+        "available": false,
+        "live_model_calls": true,
+        "reason": "ANTHROPIC_API_KEY not set"
+      }
+    },
+    "recipes_requested": "all",
+    "repeats": 2,
+    "timeout_s": 180,
+    "validation_enabled": true,
+    "limit": null
+  },
+  "environment": {
+    "python": "3.11.4",
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "pytest": "pytest 7.4.3",
+    "veriforge": "1.0.0",
+    "prompt_template_version": "vf-templates/2026.12.1"
+  },
+  "repository": {
+    "name": "shopcart",
+    "content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
+    "git_commit": null,
+    "languages": {
+      "Python": 829
+    },
+    "frameworks": [
+      "Flask",
+      "pytest"
+    ],
+    "entrypoints": [
+      "shopcart/app.py"
+    ],
+    "test_framework": "pytest",
+    "test_command": [
+      "python3",
+      "-m",
+      "pytest"
+    ],
+    "file_count": 19,
+    "total_loc": 829,
+    "module_count": 10,
+    "symbol_count": 72,
+    "route_count": 12,
+    "conventions": [
+      "pytest configuration present at repository root",
+      "modules use `from __future__ import annotations`",
+      "domain types live in models.py",
+      "dataclasses used for domain objects",
+      "HTTP layer separated from services"
+    ]
+  },
+  "totals": {
+    "recipes_available": 6,
+    "tasks_generated": 6,
+    "tasks_validated": 6,
+    "tasks_rejected": 0,
+    "acceptance_test_functions": 95,
+    "acceptance_test_cases": 109,
+    "baseline_failures_confirmed": 73,
+    "regression_tests_rerun": 180,
+    "deterministic_repeats_matching": 6
+  },
+  "challenges": [
+    {
+      "task_id": "VF-DISCOUNT-CODES-a0574ec0",
+      "title": "Support discount codes during pricing and checkout",
+      "recipe": "discount_codes",
+      "category": "feature_implementation",
+      "difficulty": "medium",
+      "modules": [
+        "shopcart/pricing.py",
+        "shopcart/cart.py",
+        "shopcart/checkout.py",
+        "shopcart/models.py",
+        "shopcart/api.py"
+      ],
+      "test_count": 19,
+      "patch": {
+        "files": 7,
+        "lines_added": 121,
+        "lines_removed": 15
+      },
+      "verdict": "VALIDATED",
+      "baseline_failures": 17,
+      "acceptance_passed": 19,
+      "acceptance_total": 19,
+      "regression_passed": 30,
+      "deterministic": true,
+      "quality_score": 87.97,
+      "quality_band": "excellent",
+      "duration_s": 2.792
+    },
+    {
+      "task_id": "VF-QUANTITY-VALIDATION-304ba8dc",
+      "title": "Validate cart item quantities before reserving inventory",
+      "recipe": "quantity_validation",
+      "category": "data_validation",
+      "difficulty": "easy",
+      "modules": [
+        "shopcart/cart.py"
+      ],
+      "test_count": 15,
+      "patch": {
+        "files": 1,
+        "lines_added": 48,
+        "lines_removed": 2
+      },
+      "verdict": "VALIDATED",
+      "baseline_failures": 10,
+      "acceptance_passed": 22,
+      "acceptance_total": 22,
+      "regression_passed": 30,
+      "deterministic": true,
+      "quality_score": 96.32,
+      "quality_band": "excellent",
+      "duration_s": 2.967
+    },
+    {
+      "task_id": "VF-INVENTORY-OVERSELL-6ee11f60",
+      "title": "Fix oversell: reservations ignore units already reserved",
+      "recipe": "inventory_oversell",
+      "category": "bug_fix",
+      "difficulty": "medium",
+      "modules": [
+        "shopcart/inventory.py"
+      ],
+      "test_count": 14,
+      "patch": {
+        "files": 1,
+        "lines_added": 8,
+        "lines_removed": 3
+      },
+      "verdict": "VALIDATED",
+      "baseline_failures": 8,
+      "acceptance_passed": 14,
+      "acceptance_total": 14,
+      "regression_passed": 30,
+      "deterministic": true,
+      "quality_score": 95.35,
+      "quality_band": "excellent",
+      "duration_s": 2.743
+    },
+    {
+      "task_id": "VF-PRODUCT-PAGINATION-c33fe4a6",
+      "title": "Paginate the product listing endpoint",
+      "recipe": "product_pagination",
+      "category": "api_enhancement",
+      "difficulty": "medium",
+      "modules": [
+        "shopcart/catalog.py",
+        "shopcart/api.py"
+      ],
+      "test_count": 15,
+      "patch": {
+        "files": 2,
+        "lines_added": 61,
+        "lines_removed": 4
+      },
+      "verdict": "VALIDATED",
+      "baseline_failures": 19,
+      "acceptance_passed": 21,
+      "acceptance_total": 21,
+      "regression_passed": 30,
+      "deterministic": true,
+      "quality_score": 96.42,
+      "quality_band": "excellent",
+      "duration_s": 2.951
+    },
+    {
+      "task_id": "VF-CHECKOUT-IDEMPOTENCY-2a269f7d",
+      "title": "Make order placement idempotent under client retries",
+      "recipe": "checkout_idempotency",
+      "category": "integration",
+      "difficulty": "hard",
+      "modules": [
+        "shopcart/checkout.py",
+        "shopcart/db.py",
+        "shopcart/models.py",
+        "shopcart/api.py"
+      ],
+      "test_count": 16,
+      "patch": {
+        "files": 4,
+        "lines_added": 60,
+        "lines_removed": 8
+      },
+      "verdict": "VALIDATED",
+      "baseline_failures": 12,
+      "acceptance_passed": 17,
+      "acceptance_total": 17,
+      "regression_passed": 30,
+      "deterministic": true,
+      "quality_score": 93.92,
+      "quality_band": "excellent",
+      "duration_s": 2.929
+    },
+    {
+      "task_id": "VF-DIGITAL-SHIPPING-f1536549",
+      "title": "Stop charging shipping on digital-only orders",
+      "recipe": "digital_shipping",
+      "category": "edge_case_handling",
+      "difficulty": "medium",
+      "modules": [
+        "shopcart/pricing.py",
+        "shopcart/models.py",
+        "shopcart/cart.py"
+      ],
+      "test_count": 16,
+      "patch": {
+        "files": 3,
+        "lines_added": 22,
+        "lines_removed": 7
+      },
+      "verdict": "VALIDATED",
+      "baseline_failures": 7,
+      "acceptance_passed": 16,
+      "acceptance_total": 16,
+      "regression_passed": 30,
+      "deterministic": true,
+      "quality_score": 93.8,
+      "quality_band": "excellent",
+      "duration_s": 2.799
+    }
+  ],
+  "rejected": [],
+  "variation": {
+    "challenge_count": 6,
+    "pair_count": 15,
+    "mean_similarity": 0.0511,
+    "max_similarity": 0.1875,
+    "min_similarity": 0.0065,
+    "near_duplicate_pairs": [],
+    "near_duplicate_threshold": 0.55,
+    "distinct_categories": 6,
+    "category_distribution": {
+      "feature_implementation": 1,
+      "data_validation": 1,
+      "bug_fix": 1,
+      "api_enhancement": 1,
+      "integration": 1,
+      "edge_case_handling": 1
+    },
+    "category_entropy": 1.0,
+    "distinct_difficulties": 3,
+    "difficulty_distribution": {
+      "medium": 4,
+      "easy": 1,
+      "hard": 1
+    },
+    "difficulty_entropy": 0.7897,
+    "modules_touched": 9,
+    "module_distribution": {
+      "shopcart/api.py": 3,
+      "shopcart/cart.py": 3,
+      "shopcart/models.py": 3,
+      "shopcart/pricing.py": 2,
+      "shopcart/db.py": 2,
+      "shopcart/checkout.py": 2,
+      "shopcart/discounts.py": 1,
+      "shopcart/inventory.py": 1,
+      "shopcart/catalog.py": 1
+    },
+    "distinct_scenario_kinds": 21,
+    "scenario_kinds": [
+      "backward_compatibility",
+      "boundary",
+      "bug_reproduction",
+      "clamping",
+      "composition",
+      "conflict",
+      "determinism",
+      "edge_case",
+      "error_payload",
+      "happy_path",
+      "http_contract",
+      "integration",
+      "invalid_input",
+      "invariant",
+      "mixed_input",
+      "ordering",
+      "persistence",
+      "regression",
+      "replay",
+      "schema",
+      "side_effects"
+    ],
+    "verdict": "no near-duplicates; 6 engineering categories across 9 repository files",
+    "dropped_as_duplicates": []
+  },
+  "duration_s": 17.59
+}

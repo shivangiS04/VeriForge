@@ -1,0 +1,9 @@
+[
+  {
+    "op": "replace_once",
+    "path": "shopcart/inventory.py",
+    "old": "    def reserve(self, sku: str, quantity: int) -> None:\n        \"\"\"Reserve `quantity` units of `sku`.\n\n        The check compares the requested quantity against on-hand stock.\n        \"\"\"\n        if quantity <= 0:\n            raise ValidationError(\"reservation quantity must be positive\", sku=sku)\n        if quantity > self.on_hand(sku):\n            raise OutOfStockError(\n                f\"only {self.on_hand(sku)} units of {sku} on hand\",\n                sku=sku,\n                requested=quantity,\n                on_hand=self.on_hand(sku),\n            )\n        self._reserved[sku] = self.reserved(sku) + quantity\n",
+    "new": "    def reserve(self, sku: str, quantity: int) -> None:\n        \"\"\"Reserve `quantity` units of `sku`.\n\n        The check compares the requested quantity against *available* stock, i.e.\n        on-hand minus units already reserved by other in-flight carts, so concurrent\n        reservations can never oversell the same units.\n        \"\"\"\n        if quantity <= 0:\n            raise ValidationError(\"reservation quantity must be positive\", sku=sku)\n        available = self.available(sku)\n        if quantity > available:\n            raise OutOfStockError(\n                f\"only {available} units of {sku} available\",\n                sku=sku,\n                requested=quantity,\n                on_hand=self.on_hand(sku),\n                reserved=self.reserved(sku),\n                available=available,\n            )\n        self._reserved[sku] = self.reserved(sku) + quantity\n",
+    "content": ""
+  }
+]

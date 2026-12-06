@@ -1,0 +1,103 @@
+diff --git a/shopcart/catalog.py b/shopcart/catalog.py
+--- a/shopcart/catalog.py
++++ b/shopcart/catalog.py
+@@ -2,7 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-from typing import Dict, List, Optional
++from typing import Dict, List, Optional, Tuple
+ 
+ from .models import NotFoundError, Product
+ 
+@@ -49,5 +49,24 @@
+             items = [p for p in items if p.category == category]
+         return sorted(items, key=lambda p: p.sku)
+ 
++    DEFAULT_PER_PAGE = 20
++    MAX_PER_PAGE = 100
++
++    def page_products(
++        self,
++        category: Optional[str] = None,
++        page: int = 1,
++        per_page: int = DEFAULT_PER_PAGE,
++    ) -> Tuple[List[Product], int]:
++        """Return one page of products plus the total number of matches.
++
++        Ordering is the same stable sku ordering used by `list_products`, so paging
++        through the catalog never repeats or skips an item.
++        """
++        items = self.list_products(category=category)
++        total = len(items)
++        start = (page - 1) * per_page
++        return items[start:start + per_page], total
++
+     def categories(self) -> List[str]:
+         return sorted({p.category for p in self._products.values()})
+
+diff --git a/shopcart/api.py b/shopcart/api.py
+--- a/shopcart/api.py
++++ b/shopcart/api.py
+@@ -1,6 +1,8 @@
+ """HTTP API for ShopCart (Flask blueprint)."""
+ 
+ from __future__ import annotations
++
++from typing import Optional
+ 
+ from flask import Blueprint, current_app, jsonify, request
+ 
+@@ -23,13 +25,49 @@
+     return jsonify({"status": "ok", "version": current_app.config.get("SHOPCART_VERSION")})
+ 
+ 
++def _positive_int_arg(name: str, default: int, maximum: Optional[int] = None) -> int:
++    """Parse a positive integer query argument, clamping at `maximum`."""
++    raw = request.args.get(name)
++    if raw is None or raw == "":
++        return default
++    try:
++        value = int(raw)
++    except (TypeError, ValueError):
++        raise ValidationError(
++            f"query parameter {name!r} must be an integer",
++            field=name, reason="not_an_integer", received=raw,
++        )
++    if value < 1:
++        raise ValidationError(
++            f"query parameter {name!r} must be at least 1",
++            field=name, reason="below_minimum", received=value,
++        )
++    if maximum is not None:
++        value = min(value, maximum)
++    return value
++
++
+ @api.get("/api/products")
+ def list_products():
+-    """Return catalog products, optionally filtered by category."""
++    """Return one page of catalog products, optionally filtered by category."""
+     svc = services()
++    catalog = svc["catalog"]
+     category = request.args.get("category")
+-    products = svc["catalog"].list_products(category=category)
+-    return jsonify({"products": [p.to_dict() for p in products]})
++    page = _positive_int_arg("page", 1)
++    per_page = _positive_int_arg("per_page", catalog.DEFAULT_PER_PAGE, catalog.MAX_PER_PAGE)
++    products, total = catalog.page_products(category=category, page=page, per_page=per_page)
++    total_pages = (total + per_page - 1) // per_page
++    return jsonify({
++        "products": [p.to_dict() for p in products],
++        "pagination": {
++            "page": page,
++            "per_page": per_page,
++            "total": total,
++            "total_pages": total_pages,
++            "has_next": page < total_pages,
++            "has_prev": page > 1 and total > 0,
++        },
++    })
+ 
+ 
+ @api.get("/api/products/<sku>")

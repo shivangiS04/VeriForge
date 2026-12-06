@@ -1,0 +1,63 @@
+{
+  "task_id": "VF-DIGITAL-SHIPPING-f1536549",
+  "total": 93.8,
+  "components": {
+    "requirement_completeness": {
+      "score": 1.0,
+      "reason": "12/12 specification sections are substantive",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "repository_relevance": {
+      "score": 1.0,
+      "reason": "3/3 cited modules exist, 4/4 cited symbols are defined in them, 3/3 patch targets are existing files (the rest are new files)",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "acceptance_criteria_clarity": {
+      "score": 0.9267,
+      "reason": "15 acceptance criteria, 13 contain a concrete, checkable assertion",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 13.9
+    },
+    "test_quality": {
+      "score": 0.8203,
+      "reason": "16 tests, 20 assertions (1.2 per test), 6 distinct scenario classes, 44% of tests discriminate baseline from reference",
+      "source": "artifact+execution",
+      "weight": 0.15,
+      "weighted": 12.3
+    },
+    "edge_case_coverage": {
+      "score": 0.8,
+      "reason": "edge-case scenario classes: boundary, edge_case, mixed_input; test signals present: boundary values, empty/zero input, invalid types",
+      "source": "artifact",
+      "weight": 0.12,
+      "weighted": 9.6
+    },
+    "difficulty_appropriateness": {
+      "score": 1.0,
+      "reason": "declared medium; reference patch changes 29 lines across 3 file(s), within the 10-220 line budget for that difficulty",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 10.0
+    },
+    "scope_feasibility": {
+      "score": 1.0,
+      "reason": "3 file(s) touched (0 new), 22+/7- lines, no new third-party imports",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 10.0
+    },
+    "regression_safety": {
+      "score": 1.0,
+      "reason": "3 existing file(s) modified, all within the declared blast radius; 30 pre-existing tests re-run against the reference",
+      "source": "artifact+execution",
+      "weight": 0.08,
+      "weighted": 8.0
+    }
+  },
+  "band": "excellent"
+}

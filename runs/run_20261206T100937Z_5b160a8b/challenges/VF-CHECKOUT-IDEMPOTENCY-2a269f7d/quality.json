@@ -1,0 +1,63 @@
+{
+  "task_id": "VF-CHECKOUT-IDEMPOTENCY-2a269f7d",
+  "total": 93.92,
+  "components": {
+    "requirement_completeness": {
+      "score": 1.0,
+      "reason": "12/12 specification sections are substantive",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "repository_relevance": {
+      "score": 1.0,
+      "reason": "4/4 cited modules exist, 4/4 cited symbols are defined in them, 4/4 patch targets are existing files (the rest are new files)",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 15.0
+    },
+    "acceptance_criteria_clarity": {
+      "score": 0.78,
+      "reason": "15 acceptance criteria, 9 contain a concrete, checkable assertion",
+      "source": "artifact",
+      "weight": 0.15,
+      "weighted": 11.7
+    },
+    "test_quality": {
+      "score": 0.9746,
+      "reason": "16 tests, 23 assertions (1.4 per test), 7 distinct scenario classes, 71% of tests discriminate baseline from reference",
+      "source": "artifact+execution",
+      "weight": 0.15,
+      "weighted": 14.62
+    },
+    "edge_case_coverage": {
+      "score": 0.8,
+      "reason": "edge-case scenario classes: conflict, invalid_input, side_effects; test signals present: parameterised negatives, empty/zero input, invalid types",
+      "source": "artifact",
+      "weight": 0.12,
+      "weighted": 9.6
+    },
+    "difficulty_appropriateness": {
+      "score": 1.0,
+      "reason": "declared hard; reference patch changes 68 lines across 4 file(s), within the 25-400 line budget for that difficulty",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 10.0
+    },
+    "scope_feasibility": {
+      "score": 1.0,
+      "reason": "4 file(s) touched (0 new), 60+/8- lines, no new third-party imports",
+      "source": "artifact",
+      "weight": 0.1,
+      "weighted": 10.0
+    },
+    "regression_safety": {
+      "score": 1.0,
+      "reason": "4 existing file(s) modified, all within the declared blast radius; 30 pre-existing tests re-run against the reference",
+      "source": "artifact+execution",
+      "weight": 0.08,
+      "weighted": 8.0
+    }
+  },
+  "band": "excellent"
+}

@@ -1,0 +1,12 @@
+# VeriForge runtime. Python 3.9+ (developed and measured on 3.11).
+# The factory core (ingest, analyse, generate, validate, score, package, evaluate)
+# needs only the standard library plus pytest to execute generated suites.
+pytest>=7.0
+
+# Dashboard (optional - the CLI works without it)
+fastapi>=0.100
+uvicorn>=0.23
+pydantic>=2.0
+
+# Demo target repository (fixtures/shopcart) - only needed to run its tests
+Flask>=2.3

@@ -1,0 +1,2398 @@
+{
+  "summary": {
+    "name": "shopcart",
+    "content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
+    "git_commit": null,
+    "languages": {
+      "Python": 829
+    },
+    "frameworks": [
+      "Flask",
+      "pytest"
+    ],
+    "entrypoints": [
+      "shopcart/app.py"
+    ],
+    "test_framework": "pytest",
+    "test_command": [
+      "python3",
+      "-m",
+      "pytest"
+    ],
+    "file_count": 19,
+    "total_loc": 829,
+    "module_count": 10,
+    "symbol_count": 72,
+    "route_count": 12,
+    "conventions": [
+      "pytest configuration present at repository root",
+      "modules use `from __future__ import annotations`",
+      "domain types live in models.py",
+      "dataclasses used for domain objects",
+      "HTTP layer separated from services"
+    ]
+  },
+  "modules": [
+    {
+      "path": "shopcart/__init__.py",
+      "language": "Python",
+      "loc": 4,
+      "imports": [],
+      "symbols": [],
+      "sha256": "da88c26de26cce7ff43848056027151e5d8b371f0a90e6beba59fb196832c4f4",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/api.py",
+      "language": "Python",
+      "loc": 96,
+      "imports": [
+        ".models.ShopCartError",
+        ".models.ValidationError",
+        "__future__.annotations",
+        "flask.Blueprint",
+        "flask.current_app",
+        "flask.jsonify",
+        "flask.request"
+      ],
+      "symbols": [
+        {
+          "name": "services",
+          "kind": "function",
+          "path": "shopcart/api.py",
+          "lineno": 12,
+          "end_lineno": 13,
+          "signature": "services()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "handle_domain_error",
+          "kind": "function",
+          "path": "shopcart/api.py",
+          "lineno": 17,
+          "end_lineno": 18,
+          "signature": "handle_domain_error(exc: ShopCartError)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.errorhandler(ShopCartError)"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "api.errorhandler",
+            "exc.to_dict",
+            "jsonify"
+          ]
+        },
+        {
+          "name": "health",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 22,
+          "end_lineno": 23,
+          "signature": "health()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.get('/health')"
+          ],
+          "http_method": "GET",
+          "http_path": "/health",
+          "calls": [
+            "api.get",
+            "current_app.config.get",
+            "jsonify"
+          ]
+        },
+        {
+          "name": "list_products",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 27,
+          "end_lineno": 32,
+          "signature": "list_products()",
+          "docstring": "Return catalog products, optionally filtered by category.",
+          "parent": null,
+          "decorators": [
+            "api.get('/api/products')"
+          ],
+          "http_method": "GET",
+          "http_path": "/api/products",
+          "calls": [
+            "api.get",
+            "jsonify",
+            "p.to_dict",
+            "request.args.get",
+            "services",
+            "svc['catalog'].list_products"
+          ]
+        },
+        {
+          "name": "get_product",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 36,
+          "end_lineno": 38,
+          "signature": "get_product(sku: str)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.get('/api/products/<sku>')"
+          ],
+          "http_method": "GET",
+          "http_path": "/api/products/<sku>",
+          "calls": [
+            "api.get",
+            "jsonify",
+            "services",
+            "svc['catalog'].get",
+            "svc['catalog'].get(sku).to_dict"
+          ]
+        },
+        {
+          "name": "inventory_snapshot",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 42,
+          "end_lineno": 43,
+          "signature": "inventory_snapshot()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.get('/api/inventory')"
+          ],
+          "http_method": "GET",
+          "http_path": "/api/inventory",
+          "calls": [
+            "api.get",
+            "jsonify",
+            "services",
+            "services()['inventory'].snapshot"
+          ]
+        },
+        {
+          "name": "create_cart",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 47,
+          "end_lineno": 49,
+          "signature": "create_cart()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.post('/api/carts')"
+          ],
+          "http_method": "POST",
+          "http_path": "/api/carts",
+          "calls": [
+            "api.post",
+            "cart.to_dict",
+            "jsonify",
+            "services",
+            "services()['carts'].create_cart"
+          ]
+        },
+        {
+          "name": "get_cart",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 53,
+          "end_lineno": 54,
+          "signature": "get_cart(cart_id: str)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.get('/api/carts/<cart_id>')"
+          ],
+          "http_method": "GET",
+          "http_path": "/api/carts/<cart_id>",
+          "calls": [
+            "api.get",
+            "jsonify",
+            "services",
+            "services()['carts'].get_cart",
+            "services()['carts'].get_cart(cart_id).to_dict"
+          ]
+        },
+        {
+          "name": "add_item",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 58,
+          "end_lineno": 65,
+          "signature": "add_item(cart_id: str)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.post('/api/carts/<cart_id>/items')"
+          ],
+          "http_method": "POST",
+          "http_path": "/api/carts/<cart_id>/items",
+          "calls": [
+            "ValidationError",
+            "api.post",
+            "cart.to_dict",
+            "jsonify",
+            "payload.get",
+            "request.get_json",
+            "services",
+            "services()['carts'].add_item"
+          ]
+        },
+        {
+          "name": "remove_item",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 69,
+          "end_lineno": 70,
+          "signature": "remove_item(cart_id: str, sku: str)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.delete('/api/carts/<cart_id>/items/<sku>')"
+          ],
+          "http_method": "DELETE",
+          "http_path": "/api/carts/<cart_id>/items/<sku>",
+          "calls": [
+            "api.delete",
+            "jsonify",
+            "services",
+            "services()['carts'].remove_item",
+            "services()['carts'].remove_item(cart_id, sku).to_dict"
+          ]
+        },
+        {
+          "name": "quote",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 74,
+          "end_lineno": 75,
+          "signature": "quote(cart_id: str)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.get('/api/carts/<cart_id>/quote')"
+          ],
+          "http_method": "GET",
+          "http_path": "/api/carts/<cart_id>/quote",
+          "calls": [
+            "api.get",
+            "jsonify",
+            "services",
+            "services()['carts'].quote"
+          ]
+        },
+        {
+          "name": "checkout",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 79,
+          "end_lineno": 82,
+          "signature": "checkout(cart_id: str)",
+          "docstring": "Place an order for the cart.",
+          "parent": null,
+          "decorators": [
+            "api.post('/api/carts/<cart_id>/checkout')"
+          ],
+          "http_method": "POST",
+          "http_path": "/api/carts/<cart_id>/checkout",
+          "calls": [
+            "api.post",
+            "jsonify",
+            "order.to_dict",
+            "services",
+            "services()['checkout'].place_order"
+          ]
+        },
+        {
+          "name": "get_order",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 86,
+          "end_lineno": 90,
+          "signature": "get_order(order_id: str)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.get('/api/orders/<order_id>')"
+          ],
+          "http_method": "GET",
+          "http_path": "/api/orders/<order_id>",
+          "calls": [
+            "api.get",
+            "jsonify",
+            "services",
+            "services()['checkout'].get_order"
+          ]
+        },
+        {
+          "name": "list_orders",
+          "kind": "route",
+          "path": "shopcart/api.py",
+          "lineno": 94,
+          "end_lineno": 95,
+          "signature": "list_orders()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "api.get('/api/orders')"
+          ],
+          "http_method": "GET",
+          "http_path": "/api/orders",
+          "calls": [
+            "api.get",
+            "jsonify",
+            "services",
+            "services()['checkout'].store.list_orders"
+          ]
+        }
+      ],
+      "sha256": "c3c5fdd02d2a16a30b0605f5f4834171af758cbf10eda4a63e659cc9a08ef431",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/app.py",
+      "language": "Python",
+      "loc": 47,
+      "imports": [
+        "..__version__",
+        ".api.api",
+        ".cart.CartService",
+        ".catalog.Catalog",
+        ".checkout.CheckoutService",
+        ".db.OrderStore",
+        ".inventory.Inventory",
+        ".models.ShopCartError",
+        "__future__.annotations",
+        "flask.Flask",
+        "flask.jsonify",
+        "typing.Optional"
+      ],
+      "symbols": [
+        {
+          "name": "create_app",
+          "kind": "function",
+          "path": "shopcart/app.py",
+          "lineno": 19,
+          "end_lineno": 42,
+          "signature": "create_app(db_path: str=':memory:', stock: Optional[dict]=None)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "CartService",
+            "Catalog",
+            "CheckoutService",
+            "Flask",
+            "Inventory",
+            "OrderStore",
+            "app.errorhandler",
+            "app.register_blueprint",
+            "exc.to_dict",
+            "jsonify"
+          ]
+        },
+        {
+          "name": "_domain_error",
+          "kind": "function",
+          "path": "shopcart/app.py",
+          "lineno": 39,
+          "end_lineno": 40,
+          "signature": "_domain_error(exc: ShopCartError)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "app.errorhandler(ShopCartError)"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "app.errorhandler",
+            "exc.to_dict",
+            "jsonify"
+          ]
+        }
+      ],
+      "sha256": "fc41f5436a1a6c47e3be65a5a26c03532284088d5d53f6a59bce65c7a492da6c",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/cart.py",
+      "language": "Python",
+      "loc": 71,
+      "imports": [
+        ".catalog.Catalog",
+        ".inventory.Inventory",
+        ".models.Cart",
+        ".models.CartItem",
+        ".models.NotFoundError",
+        ".pricing.price_cart",
+        "__future__.annotations",
+        "typing.Dict",
+        "typing.Optional",
+        "uuid"
+      ],
+      "symbols": [
+        {
+          "name": "CartService",
+          "kind": "class",
+          "path": "shopcart/cart.py",
+          "lineno": 14,
+          "end_lineno": 70,
+          "signature": "class CartService()",
+          "docstring": "In-memory cart store.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "__init__",
+          "kind": "method",
+          "path": "shopcart/cart.py",
+          "lineno": 17,
+          "end_lineno": 20,
+          "signature": "__init__(self, catalog: Catalog, inventory: Inventory)",
+          "docstring": "",
+          "parent": "CartService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "create_cart",
+          "kind": "method",
+          "path": "shopcart/cart.py",
+          "lineno": 22,
+          "end_lineno": 26,
+          "signature": "create_cart(self, cart_id: Optional[str]=None)",
+          "docstring": "",
+          "parent": "CartService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Cart",
+            "uuid.uuid4"
+          ]
+        },
+        {
+          "name": "get_cart",
+          "kind": "method",
+          "path": "shopcart/cart.py",
+          "lineno": 28,
+          "end_lineno": 32,
+          "signature": "get_cart(self, cart_id: str)",
+          "docstring": "",
+          "parent": "CartService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "NotFoundError",
+            "self._carts.get"
+          ]
+        },
+        {
+          "name": "add_item",
+          "kind": "method",
+          "path": "shopcart/cart.py",
+          "lineno": 34,
+          "end_lineno": 49,
+          "signature": "add_item(self, cart_id: str, sku: str, quantity: int=1)",
+          "docstring": "Add `quantity` units of `sku` to the cart.\n\nQuantity is taken as supplied by the caller.",
+          "parent": "CartService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "CartItem",
+            "cart.find",
+            "cart.items.append",
+            "self.catalog.get",
+            "self.get_cart",
+            "self.inventory.reserve"
+          ]
+        },
+        {
+          "name": "remove_item",
+          "kind": "method",
+          "path": "shopcart/cart.py",
+          "lineno": 51,
+          "end_lineno": 58,
+          "signature": "remove_item(self, cart_id: str, sku: str)",
+          "docstring": "",
+          "parent": "CartService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "NotFoundError",
+            "cart.find",
+            "self.get_cart",
+            "self.inventory.release"
+          ]
+        },
+        {
+          "name": "clear",
+          "kind": "method",
+          "path": "shopcart/cart.py",
+          "lineno": 60,
+          "end_lineno": 65,
+          "signature": "clear(self, cart_id: str)",
+          "docstring": "",
+          "parent": "CartService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "list",
+            "self.get_cart",
+            "self.inventory.release"
+          ]
+        },
+        {
+          "name": "quote",
+          "kind": "method",
+          "path": "shopcart/cart.py",
+          "lineno": 67,
+          "end_lineno": 70,
+          "signature": "quote(self, cart_id: str)",
+          "docstring": "Price breakdown for the cart without placing an order.",
+          "parent": "CartService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "price_cart",
+            "self.get_cart"
+          ]
+        }
+      ],
+      "sha256": "25385f610ef8ee4e1eae8fc654fc8d6ceb6964d00b841285d1dfcf2537bbb69c",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/catalog.py",
+      "language": "Python",
+      "loc": 54,
+      "imports": [
+        ".models.NotFoundError",
+        ".models.Product",
+        "__future__.annotations",
+        "typing.Dict",
+        "typing.List",
+        "typing.Optional"
+      ],
+      "symbols": [
+        {
+          "name": "Catalog",
+          "kind": "class",
+          "path": "shopcart/catalog.py",
+          "lineno": 25,
+          "end_lineno": 53,
+          "signature": "class Catalog()",
+          "docstring": "Read-only product catalog.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "__init__",
+          "kind": "method",
+          "path": "shopcart/catalog.py",
+          "lineno": 28,
+          "end_lineno": 31,
+          "signature": "__init__(self, products: Optional[List[Product]]=None)",
+          "docstring": "",
+          "parent": "Catalog",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "path": "shopcart/catalog.py",
+          "lineno": 33,
+          "end_lineno": 37,
+          "signature": "get(self, sku: str)",
+          "docstring": "",
+          "parent": "Catalog",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "NotFoundError",
+            "self._products.get"
+          ]
+        },
+        {
+          "name": "exists",
+          "kind": "method",
+          "path": "shopcart/catalog.py",
+          "lineno": 39,
+          "end_lineno": 40,
+          "signature": "exists(self, sku: str)",
+          "docstring": "",
+          "parent": "Catalog",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "list_products",
+          "kind": "method",
+          "path": "shopcart/catalog.py",
+          "lineno": 42,
+          "end_lineno": 50,
+          "signature": "list_products(self, category: Optional[str]=None)",
+          "docstring": "Return every product, optionally filtered by category.\n\nNote: this returns the whole catalog in one response.",
+          "parent": "Catalog",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "list",
+            "self._products.values",
+            "sorted"
+          ]
+        },
+        {
+          "name": "categories",
+          "kind": "method",
+          "path": "shopcart/catalog.py",
+          "lineno": 52,
+          "end_lineno": 53,
+          "signature": "categories(self)",
+          "docstring": "",
+          "parent": "Catalog",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self._products.values",
+            "sorted"
+          ]
+        }
+      ],
+      "sha256": "76518c3aeaaf3b7783d31b5dfdfee3dba8b2ebbb6cb11e24d8aa414c156455d8",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/checkout.py",
+      "language": "Python",
+      "loc": 50,
+      "imports": [
+        ".cart.CartService",
+        ".db.OrderStore",
+        ".inventory.Inventory",
+        ".models.Order",
+        ".models.ValidationError",
+        ".pricing.price_cart",
+        "__future__.annotations",
+        "typing.Optional",
+        "uuid"
+      ],
+      "symbols": [
+        {
+          "name": "CheckoutService",
+          "kind": "class",
+          "path": "shopcart/checkout.py",
+          "lineno": 15,
+          "end_lineno": 49,
+          "signature": "class CheckoutService()",
+          "docstring": "Places orders for carts.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "__init__",
+          "kind": "method",
+          "path": "shopcart/checkout.py",
+          "lineno": 18,
+          "end_lineno": 21,
+          "signature": "__init__(self, cart_service: CartService, inventory: Inventory, store: OrderStore)",
+          "docstring": "",
+          "parent": "CheckoutService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "place_order",
+          "kind": "method",
+          "path": "shopcart/checkout.py",
+          "lineno": 23,
+          "end_lineno": 46,
+          "signature": "place_order(self, cart_id: str)",
+          "docstring": "Price the cart, commit stock and persist an order.\n\nEvery call creates a brand new order for the cart.",
+          "parent": "CheckoutService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Order",
+            "ValidationError",
+            "item.to_dict",
+            "price_cart",
+            "self.cart_service.get_cart",
+            "self.inventory.commit",
+            "self.store.save",
+            "uuid.uuid4"
+          ]
+        },
+        {
+          "name": "get_order",
+          "kind": "method",
+          "path": "shopcart/checkout.py",
+          "lineno": 48,
+          "end_lineno": 49,
+          "signature": "get_order(self, order_id: str)",
+          "docstring": "",
+          "parent": "CheckoutService",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self.store.get"
+          ]
+        }
+      ],
+      "sha256": "8afdcb14ea6a73bf7b28d9a4aa99c9dba1b12e2697bf27b09dce04c40221794f",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/db.py",
+      "language": "Python",
+      "loc": 75,
+      "imports": [
+        "__future__.annotations",
+        "json",
+        "sqlite3",
+        "typing.Dict",
+        "typing.List",
+        "typing.Optional"
+      ],
+      "symbols": [
+        {
+          "name": "OrderStore",
+          "kind": "class",
+          "path": "shopcart/db.py",
+          "lineno": 24,
+          "end_lineno": 74,
+          "signature": "class OrderStore()",
+          "docstring": "Thin persistence layer for orders.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "__init__",
+          "kind": "method",
+          "path": "shopcart/db.py",
+          "lineno": 27,
+          "end_lineno": 32,
+          "signature": "__init__(self, path: str=':memory:')",
+          "docstring": "",
+          "parent": "OrderStore",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self._conn.commit",
+            "self._conn.executescript",
+            "sqlite3.connect"
+          ]
+        },
+        {
+          "name": "save",
+          "kind": "method",
+          "path": "shopcart/db.py",
+          "lineno": 34,
+          "end_lineno": 50,
+          "signature": "save(self, order)",
+          "docstring": "",
+          "parent": "OrderStore",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "json.dumps",
+            "self._conn.commit",
+            "self._conn.execute"
+          ]
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "path": "shopcart/db.py",
+          "lineno": 52,
+          "end_lineno": 56,
+          "signature": "get(self, order_id: str)",
+          "docstring": "",
+          "parent": "OrderStore",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self._conn.execute",
+            "self._conn.execute('SELECT * FROM orders WHERE order_id = ?', (order_id,)).fetchone",
+            "self._row_to_dict"
+          ]
+        },
+        {
+          "name": "list_orders",
+          "kind": "method",
+          "path": "shopcart/db.py",
+          "lineno": 58,
+          "end_lineno": 65,
+          "signature": "list_orders(self, cart_id: Optional[str]=None)",
+          "docstring": "",
+          "parent": "OrderStore",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self._conn.execute",
+            "self._conn.execute('SELECT * FROM orders ORDER BY created_at').fetchall",
+            "self._conn.execute('SELECT * FROM orders WHERE cart_id = ? ORDER BY created_at', (cart_id,)).fetchall",
+            "self._row_to_dict"
+          ]
+        },
+        {
+          "name": "count",
+          "kind": "method",
+          "path": "shopcart/db.py",
+          "lineno": 67,
+          "end_lineno": 68,
+          "signature": "count(self)",
+          "docstring": "",
+          "parent": "OrderStore",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self._conn.execute",
+            "self._conn.execute('SELECT COUNT(*) AS c FROM orders').fetchone"
+          ]
+        },
+        {
+          "name": "_row_to_dict",
+          "kind": "method",
+          "path": "shopcart/db.py",
+          "lineno": 71,
+          "end_lineno": 74,
+          "signature": "_row_to_dict(row: sqlite3.Row)",
+          "docstring": "",
+          "parent": "OrderStore",
+          "decorators": [
+            "staticmethod"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "data.pop",
+            "dict",
+            "json.loads"
+          ]
+        }
+      ],
+      "sha256": "29625786009c8d25f62e89877032aa0e276d68e223d14338b8f19e5b86b6b2ec",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/inventory.py",
+      "language": "Python",
+      "loc": 75,
+      "imports": [
+        ".models.OutOfStockError",
+        ".models.ValidationError",
+        "__future__.annotations",
+        "typing.Dict",
+        "typing.Optional"
+      ],
+      "symbols": [
+        {
+          "name": "Inventory",
+          "kind": "class",
+          "path": "shopcart/inventory.py",
+          "lineno": 25,
+          "end_lineno": 74,
+          "signature": "class Inventory()",
+          "docstring": "Tracks on-hand units and units reserved by in-flight carts.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "__init__",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 28,
+          "end_lineno": 30,
+          "signature": "__init__(self, stock: Optional[Dict[str, int]]=None)",
+          "docstring": "",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "dict"
+          ]
+        },
+        {
+          "name": "on_hand",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 32,
+          "end_lineno": 33,
+          "signature": "on_hand(self, sku: str)",
+          "docstring": "",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self._on_hand.get"
+          ]
+        },
+        {
+          "name": "reserved",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 35,
+          "end_lineno": 36,
+          "signature": "reserved(self, sku: str)",
+          "docstring": "",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self._reserved.get"
+          ]
+        },
+        {
+          "name": "available",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 38,
+          "end_lineno": 39,
+          "signature": "available(self, sku: str)",
+          "docstring": "",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self.on_hand",
+            "self.reserved"
+          ]
+        },
+        {
+          "name": "reserve",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 41,
+          "end_lineno": 55,
+          "signature": "reserve(self, sku: str, quantity: int)",
+          "docstring": "Reserve `quantity` units of `sku`.\n\nThe check compares the requested quantity against on-hand stock.",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "OutOfStockError",
+            "ValidationError",
+            "self.on_hand",
+            "self.reserved"
+          ]
+        },
+        {
+          "name": "release",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 57,
+          "end_lineno": 58,
+          "signature": "release(self, sku: str, quantity: int)",
+          "docstring": "",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "max",
+            "self.reserved"
+          ]
+        },
+        {
+          "name": "commit",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 60,
+          "end_lineno": 63,
+          "signature": "commit(self, sku: str, quantity: int)",
+          "docstring": "Convert a reservation into a real stock decrement.",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "max",
+            "self.on_hand",
+            "self.reserved"
+          ]
+        },
+        {
+          "name": "snapshot",
+          "kind": "method",
+          "path": "shopcart/inventory.py",
+          "lineno": 65,
+          "end_lineno": 74,
+          "signature": "snapshot(self)",
+          "docstring": "",
+          "parent": "Inventory",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "self.available",
+            "self.on_hand",
+            "self.reserved",
+            "set",
+            "sorted"
+          ]
+        }
+      ],
+      "sha256": "9ef8a58f8ce67679dd7cda6bd5c312b633efce05dbb3380b23fab2b46fef18b0",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/models.py",
+      "language": "Python",
+      "loc": 114,
+      "imports": [
+        "__future__.annotations",
+        "dataclasses.asdict",
+        "dataclasses.dataclass",
+        "dataclasses.field",
+        "typing.Dict",
+        "typing.List",
+        "typing.Optional"
+      ],
+      "symbols": [
+        {
+          "name": "Product",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 10,
+          "end_lineno": 19,
+          "signature": "class Product()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "to_dict",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 18,
+          "end_lineno": 19,
+          "signature": "to_dict(self)",
+          "docstring": "",
+          "parent": "Product",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "asdict"
+          ]
+        },
+        {
+          "name": "CartItem",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 23,
+          "end_lineno": 38,
+          "signature": "class CartItem()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "dataclass"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "line_total_cents",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 29,
+          "end_lineno": 30,
+          "signature": "line_total_cents(self)",
+          "docstring": "",
+          "parent": "CartItem",
+          "decorators": [
+            "property"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "to_dict",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 32,
+          "end_lineno": 38,
+          "signature": "to_dict(self)",
+          "docstring": "",
+          "parent": "CartItem",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "Cart",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 42,
+          "end_lineno": 65,
+          "signature": "class Cart()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "dataclass"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "find",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 46,
+          "end_lineno": 50,
+          "signature": "find(self, sku: str)",
+          "docstring": "",
+          "parent": "Cart",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "subtotal_cents",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 53,
+          "end_lineno": 54,
+          "signature": "subtotal_cents(self)",
+          "docstring": "",
+          "parent": "Cart",
+          "decorators": [
+            "property"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "sum"
+          ]
+        },
+        {
+          "name": "total_weight_grams",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 57,
+          "end_lineno": 58,
+          "signature": "total_weight_grams(self)",
+          "docstring": "",
+          "parent": "Cart",
+          "decorators": [
+            "property"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "to_dict",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 60,
+          "end_lineno": 65,
+          "signature": "to_dict(self)",
+          "docstring": "",
+          "parent": "Cart",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "i.to_dict"
+          ]
+        },
+        {
+          "name": "Order",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 69,
+          "end_lineno": 80,
+          "signature": "class Order()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "dataclass"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "to_dict",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 79,
+          "end_lineno": 80,
+          "signature": "to_dict(self)",
+          "docstring": "",
+          "parent": "Order",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "asdict"
+          ]
+        },
+        {
+          "name": "ShopCartError",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 83,
+          "end_lineno": 98,
+          "signature": "class ShopCartError(Exception)",
+          "docstring": "Base class for domain errors. Carries an HTTP status for the API layer.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "__init__",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 89,
+          "end_lineno": 92,
+          "signature": "__init__(self, message: str, **details)",
+          "docstring": "",
+          "parent": "ShopCartError",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "super",
+            "super().__init__"
+          ]
+        },
+        {
+          "name": "to_dict",
+          "kind": "method",
+          "path": "shopcart/models.py",
+          "lineno": 94,
+          "end_lineno": 98,
+          "signature": "to_dict(self)",
+          "docstring": "",
+          "parent": "ShopCartError",
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "ValidationError",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 101,
+          "end_lineno": 103,
+          "signature": "class ValidationError(ShopCartError)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "NotFoundError",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 106,
+          "end_lineno": 108,
+          "signature": "class NotFoundError(ShopCartError)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "OutOfStockError",
+          "kind": "class",
+          "path": "shopcart/models.py",
+          "lineno": 111,
+          "end_lineno": 113,
+          "signature": "class OutOfStockError(ShopCartError)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        }
+      ],
+      "sha256": "16b80aac9881f369224277c60a0930331eae227850a7e2f4aae8cfc6af98ff51",
+      "is_test": false
+    },
+    {
+      "path": "shopcart/pricing.py",
+      "language": "Python",
+      "loc": 49,
+      "imports": [
+        ".models.CartItem",
+        "__future__.annotations",
+        "typing.Dict",
+        "typing.List"
+      ],
+      "symbols": [
+        {
+          "name": "subtotal_cents",
+          "kind": "function",
+          "path": "shopcart/pricing.py",
+          "lineno": 14,
+          "end_lineno": 16,
+          "signature": "subtotal_cents(items: List[CartItem])",
+          "docstring": "Sum of all line totals.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "sum"
+          ]
+        },
+        {
+          "name": "tax_cents",
+          "kind": "function",
+          "path": "shopcart/pricing.py",
+          "lineno": 19,
+          "end_lineno": 23,
+          "signature": "tax_cents(taxable_base_cents: int)",
+          "docstring": "Sales tax on the taxable base, rounded half-up to the nearest cent.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "shipping_cents",
+          "kind": "function",
+          "path": "shopcart/pricing.py",
+          "lineno": 26,
+          "end_lineno": 35,
+          "signature": "shipping_cents(subtotal: int)",
+          "docstring": "Flat-rate shipping, waived above the free-shipping threshold.\n\nShipping is derived from order value only.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": []
+        },
+        {
+          "name": "price_cart",
+          "kind": "function",
+          "path": "shopcart/pricing.py",
+          "lineno": 38,
+          "end_lineno": 48,
+          "signature": "price_cart(items: List[CartItem])",
+          "docstring": "Produce the full price breakdown for a list of cart items.",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "shipping_cents",
+            "subtotal_cents",
+            "tax_cents"
+          ]
+        }
+      ],
+      "sha256": "4ae6c5760efb4fcd853d6f3d1240ff1c5aeba1df6c3f39ff6a3387d75ead5d81",
+      "is_test": false
+    },
+    {
+      "path": "tests/conftest.py",
+      "language": "Python",
+      "loc": 19,
+      "imports": [
+        "pytest",
+        "shopcart.app.create_app"
+      ],
+      "symbols": [
+        {
+          "name": "app",
+          "kind": "function",
+          "path": "tests/conftest.py",
+          "lineno": 7,
+          "end_lineno": 8,
+          "signature": "app()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "pytest.fixture()"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "create_app",
+            "pytest.fixture"
+          ]
+        },
+        {
+          "name": "client",
+          "kind": "function",
+          "path": "tests/conftest.py",
+          "lineno": 12,
+          "end_lineno": 13,
+          "signature": "client(app)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "pytest.fixture()"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "app.test_client",
+            "pytest.fixture"
+          ]
+        },
+        {
+          "name": "cart_id",
+          "kind": "function",
+          "path": "tests/conftest.py",
+          "lineno": 17,
+          "end_lineno": 18,
+          "signature": "cart_id(client)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [
+            "pytest.fixture()"
+          ],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.post",
+            "client.post('/api/carts').get_json",
+            "pytest.fixture"
+          ]
+        }
+      ],
+      "sha256": "301b82508f1b90b8df1349c4dee5d428474cada35c8095ce21201c8e87192756",
+      "is_test": true
+    },
+    {
+      "path": "tests/test_cart.py",
+      "language": "Python",
+      "loc": 39,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "test_add_item_returns_line",
+          "kind": "function",
+          "path": "tests/test_cart.py",
+          "lineno": 1,
+          "end_lineno": 8,
+          "signature": "test_add_item_returns_line(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.post",
+            "client.post(f'/api/carts/{cart_id}/items', json={'sku': 'SKU-MUG', 'quantity': 2}).get_json"
+          ]
+        },
+        {
+          "name": "test_add_item_merges_same_sku",
+          "kind": "function",
+          "path": "tests/test_cart.py",
+          "lineno": 11,
+          "end_lineno": 15,
+          "signature": "test_add_item_merges_same_sku(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.post",
+            "client.post(f'/api/carts/{cart_id}/items', json={'sku': 'SKU-MUG', 'quantity': 3}).get_json",
+            "len"
+          ]
+        },
+        {
+          "name": "test_add_item_requires_sku",
+          "kind": "function",
+          "path": "tests/test_cart.py",
+          "lineno": 18,
+          "end_lineno": 19,
+          "signature": "test_add_item_requires_sku(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.post"
+          ]
+        },
+        {
+          "name": "test_add_unknown_sku_404",
+          "kind": "function",
+          "path": "tests/test_cart.py",
+          "lineno": 22,
+          "end_lineno": 23,
+          "signature": "test_add_unknown_sku_404(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.post"
+          ]
+        },
+        {
+          "name": "test_remove_item",
+          "kind": "function",
+          "path": "tests/test_cart.py",
+          "lineno": 26,
+          "end_lineno": 29,
+          "signature": "test_remove_item(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.delete",
+            "client.delete(f'/api/carts/{cart_id}/items/SKU-MUG').get_json",
+            "client.post"
+          ]
+        },
+        {
+          "name": "test_unknown_cart_404",
+          "kind": "function",
+          "path": "tests/test_cart.py",
+          "lineno": 32,
+          "end_lineno": 33,
+          "signature": "test_unknown_cart_404(client)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get"
+          ]
+        },
+        {
+          "name": "test_quote_matches_pricing",
+          "kind": "function",
+          "path": "tests/test_cart.py",
+          "lineno": 36,
+          "end_lineno": 38,
+          "signature": "test_quote_matches_pricing(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get",
+            "client.get(f'/api/carts/{cart_id}/quote').get_json",
+            "client.post"
+          ]
+        }
+      ],
+      "sha256": "53b0937f78ba77cb6a987fa13ebe66a5f629173b97e67d97da1566870196cef1",
+      "is_test": true
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "language": "Python",
+      "loc": 32,
+      "imports": [
+        "pytest",
+        "shopcart.catalog.Catalog",
+        "shopcart.models.NotFoundError"
+      ],
+      "symbols": [
+        {
+          "name": "test_catalog_is_seeded",
+          "kind": "function",
+          "path": "tests/test_catalog.py",
+          "lineno": 7,
+          "end_lineno": 8,
+          "signature": "test_catalog_is_seeded()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Catalog",
+            "Catalog().list_products",
+            "len"
+          ]
+        },
+        {
+          "name": "test_get_known_sku",
+          "kind": "function",
+          "path": "tests/test_catalog.py",
+          "lineno": 11,
+          "end_lineno": 12,
+          "signature": "test_get_known_sku()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Catalog",
+            "Catalog().get"
+          ]
+        },
+        {
+          "name": "test_get_unknown_sku_raises",
+          "kind": "function",
+          "path": "tests/test_catalog.py",
+          "lineno": 15,
+          "end_lineno": 17,
+          "signature": "test_get_unknown_sku_raises()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Catalog",
+            "Catalog().get",
+            "pytest.raises"
+          ]
+        },
+        {
+          "name": "test_filter_by_category",
+          "kind": "function",
+          "path": "tests/test_catalog.py",
+          "lineno": 20,
+          "end_lineno": 22,
+          "signature": "test_filter_by_category()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Catalog",
+            "Catalog().list_products"
+          ]
+        },
+        {
+          "name": "test_products_endpoint",
+          "kind": "function",
+          "path": "tests/test_catalog.py",
+          "lineno": 25,
+          "end_lineno": 27,
+          "signature": "test_products_endpoint(client)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get",
+            "client.get('/api/products').get_json",
+            "len"
+          ]
+        },
+        {
+          "name": "test_product_endpoint_404",
+          "kind": "function",
+          "path": "tests/test_catalog.py",
+          "lineno": 30,
+          "end_lineno": 31,
+          "signature": "test_product_endpoint_404(client)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get"
+          ]
+        }
+      ],
+      "sha256": "2868ce92b603a202ef1329cb1330983b235028d2f0b585e355906608073172a0",
+      "is_test": true
+    },
+    {
+      "path": "tests/test_checkout.py",
+      "language": "Python",
+      "loc": 33,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "test_checkout_creates_order",
+          "kind": "function",
+          "path": "tests/test_checkout.py",
+          "lineno": 1,
+          "end_lineno": 8,
+          "signature": "test_checkout_creates_order(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.post",
+            "order['order_id'].startswith",
+            "resp.get_json"
+          ]
+        },
+        {
+          "name": "test_checkout_empty_cart_rejected",
+          "kind": "function",
+          "path": "tests/test_checkout.py",
+          "lineno": 11,
+          "end_lineno": 12,
+          "signature": "test_checkout_empty_cart_rejected(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.post"
+          ]
+        },
+        {
+          "name": "test_checkout_commits_stock",
+          "kind": "function",
+          "path": "tests/test_checkout.py",
+          "lineno": 15,
+          "end_lineno": 18,
+          "signature": "test_checkout_commits_stock(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get",
+            "client.get('/api/inventory').get_json",
+            "client.post"
+          ]
+        },
+        {
+          "name": "test_order_is_persisted_and_retrievable",
+          "kind": "function",
+          "path": "tests/test_checkout.py",
+          "lineno": 21,
+          "end_lineno": 24,
+          "signature": "test_order_is_persisted_and_retrievable(client, cart_id)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get",
+            "client.get(f'/api/orders/{order_id}').get_json",
+            "client.post",
+            "client.post(f'/api/carts/{cart_id}/checkout').get_json"
+          ]
+        },
+        {
+          "name": "test_unknown_order_404",
+          "kind": "function",
+          "path": "tests/test_checkout.py",
+          "lineno": 27,
+          "end_lineno": 28,
+          "signature": "test_unknown_order_404(client)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get"
+          ]
+        },
+        {
+          "name": "test_health",
+          "kind": "function",
+          "path": "tests/test_checkout.py",
+          "lineno": 31,
+          "end_lineno": 32,
+          "signature": "test_health(client)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get",
+            "client.get('/health').get_json"
+          ]
+        }
+      ],
+      "sha256": "380bfbfb362e9a7c3de6ab0809ad1c566339b86f70d881d86d17c6fa3d538370",
+      "is_test": true
+    },
+    {
+      "path": "tests/test_inventory.py",
+      "language": "Python",
+      "loc": 40,
+      "imports": [
+        "pytest",
+        "shopcart.inventory.Inventory",
+        "shopcart.models.OutOfStockError",
+        "shopcart.models.ValidationError"
+      ],
+      "symbols": [
+        {
+          "name": "test_reserve_reduces_available",
+          "kind": "function",
+          "path": "tests/test_inventory.py",
+          "lineno": 7,
+          "end_lineno": 10,
+          "signature": "test_reserve_reduces_available()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Inventory",
+            "inv.available",
+            "inv.reserve"
+          ]
+        },
+        {
+          "name": "test_reserve_rejects_zero",
+          "kind": "function",
+          "path": "tests/test_inventory.py",
+          "lineno": 13,
+          "end_lineno": 15,
+          "signature": "test_reserve_rejects_zero()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Inventory",
+            "Inventory({'X': 10}).reserve",
+            "pytest.raises"
+          ]
+        },
+        {
+          "name": "test_reserve_beyond_on_hand_raises",
+          "kind": "function",
+          "path": "tests/test_inventory.py",
+          "lineno": 18,
+          "end_lineno": 20,
+          "signature": "test_reserve_beyond_on_hand_raises()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Inventory",
+            "Inventory({'X': 2}).reserve",
+            "pytest.raises"
+          ]
+        },
+        {
+          "name": "test_release_is_floored_at_zero",
+          "kind": "function",
+          "path": "tests/test_inventory.py",
+          "lineno": 23,
+          "end_lineno": 27,
+          "signature": "test_release_is_floored_at_zero()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Inventory",
+            "inv.release",
+            "inv.reserve",
+            "inv.reserved"
+          ]
+        },
+        {
+          "name": "test_commit_decrements_on_hand",
+          "kind": "function",
+          "path": "tests/test_inventory.py",
+          "lineno": 30,
+          "end_lineno": 35,
+          "signature": "test_commit_decrements_on_hand()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "Inventory",
+            "inv.commit",
+            "inv.on_hand",
+            "inv.reserve",
+            "inv.reserved"
+          ]
+        },
+        {
+          "name": "test_inventory_endpoint",
+          "kind": "function",
+          "path": "tests/test_inventory.py",
+          "lineno": 38,
+          "end_lineno": 39,
+          "signature": "test_inventory_endpoint(client)",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "client.get",
+            "client.get('/api/inventory').get_json"
+          ]
+        }
+      ],
+      "sha256": "0f780a50ecfec8b275eee83aa9df4bbd884f3a909f6ce64ff411a0b164b41bbe",
+      "is_test": true
+    },
+    {
+      "path": "tests/test_pricing.py",
+      "language": "Python",
+      "loc": 31,
+      "imports": [
+        "shopcart.models.CartItem",
+        "shopcart.pricing.price_cart",
+        "shopcart.pricing.shipping_cents",
+        "shopcart.pricing.subtotal_cents",
+        "shopcart.pricing.tax_cents"
+      ],
+      "symbols": [
+        {
+          "name": "test_subtotal_adds_line_totals",
+          "kind": "function",
+          "path": "tests/test_pricing.py",
+          "lineno": 5,
+          "end_lineno": 7,
+          "signature": "test_subtotal_adds_line_totals()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "CartItem",
+            "subtotal_cents"
+          ]
+        },
+        {
+          "name": "test_tax_rounds_half_up",
+          "kind": "function",
+          "path": "tests/test_pricing.py",
+          "lineno": 10,
+          "end_lineno": 12,
+          "signature": "test_tax_rounds_half_up()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "tax_cents"
+          ]
+        },
+        {
+          "name": "test_shipping_is_flat_below_threshold",
+          "kind": "function",
+          "path": "tests/test_pricing.py",
+          "lineno": 15,
+          "end_lineno": 16,
+          "signature": "test_shipping_is_flat_below_threshold()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "shipping_cents"
+          ]
+        },
+        {
+          "name": "test_shipping_free_at_threshold",
+          "kind": "function",
+          "path": "tests/test_pricing.py",
+          "lineno": 19,
+          "end_lineno": 20,
+          "signature": "test_shipping_free_at_threshold()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "shipping_cents"
+          ]
+        },
+        {
+          "name": "test_price_cart_breakdown",
+          "kind": "function",
+          "path": "tests/test_pricing.py",
+          "lineno": 23,
+          "end_lineno": 30,
+          "signature": "test_price_cart_breakdown()",
+          "docstring": "",
+          "parent": null,
+          "decorators": [],
+          "http_method": null,
+          "http_path": null,
+          "calls": [
+            "CartItem",
+            "price_cart"
+          ]
+        }
+      ],
+      "sha256": "3b1f394678157188da4dab8b447e74c9b8c756a19ff67f7ca5ae52a8e36795bb",
+      "is_test": true
+    }
+  ],
+  "routes": [
+    {
+      "name": "health",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 22,
+      "end_lineno": 23,
+      "signature": "health()",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.get('/health')"
+      ],
+      "http_method": "GET",
+      "http_path": "/health",
+      "calls": [
+        "api.get",
+        "current_app.config.get",
+        "jsonify"
+      ]
+    },
+    {
+      "name": "list_products",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 27,
+      "end_lineno": 32,
+      "signature": "list_products()",
+      "docstring": "Return catalog products, optionally filtered by category.",
+      "parent": null,
+      "decorators": [
+        "api.get('/api/products')"
+      ],
+      "http_method": "GET",
+      "http_path": "/api/products",
+      "calls": [
+        "api.get",
+        "jsonify",
+        "p.to_dict",
+        "request.args.get",
+        "services",
+        "svc['catalog'].list_products"
+      ]
+    },
+    {
+      "name": "get_product",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 36,
+      "end_lineno": 38,
+      "signature": "get_product(sku: str)",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.get('/api/products/<sku>')"
+      ],
+      "http_method": "GET",
+      "http_path": "/api/products/<sku>",
+      "calls": [
+        "api.get",
+        "jsonify",
+        "services",
+        "svc['catalog'].get",
+        "svc['catalog'].get(sku).to_dict"
+      ]
+    },
+    {
+      "name": "inventory_snapshot",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 42,
+      "end_lineno": 43,
+      "signature": "inventory_snapshot()",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.get('/api/inventory')"
+      ],
+      "http_method": "GET",
+      "http_path": "/api/inventory",
+      "calls": [
+        "api.get",
+        "jsonify",
+        "services",
+        "services()['inventory'].snapshot"
+      ]
+    },
+    {
+      "name": "create_cart",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 47,
+      "end_lineno": 49,
+      "signature": "create_cart()",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.post('/api/carts')"
+      ],
+      "http_method": "POST",
+      "http_path": "/api/carts",
+      "calls": [
+        "api.post",
+        "cart.to_dict",
+        "jsonify",
+        "services",
+        "services()['carts'].create_cart"
+      ]
+    },
+    {
+      "name": "get_cart",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 53,
+      "end_lineno": 54,
+      "signature": "get_cart(cart_id: str)",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.get('/api/carts/<cart_id>')"
+      ],
+      "http_method": "GET",
+      "http_path": "/api/carts/<cart_id>",
+      "calls": [
+        "api.get",
+        "jsonify",
+        "services",
+        "services()['carts'].get_cart",
+        "services()['carts'].get_cart(cart_id).to_dict"
+      ]
+    },
+    {
+      "name": "add_item",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 58,
+      "end_lineno": 65,
+      "signature": "add_item(cart_id: str)",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.post('/api/carts/<cart_id>/items')"
+      ],
+      "http_method": "POST",
+      "http_path": "/api/carts/<cart_id>/items",
+      "calls": [
+        "ValidationError",
+        "api.post",
+        "cart.to_dict",
+        "jsonify",
+        "payload.get",
+        "request.get_json",
+        "services",
+        "services()['carts'].add_item"
+      ]
+    },
+    {
+      "name": "remove_item",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 69,
+      "end_lineno": 70,
+      "signature": "remove_item(cart_id: str, sku: str)",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.delete('/api/carts/<cart_id>/items/<sku>')"
+      ],
+      "http_method": "DELETE",
+      "http_path": "/api/carts/<cart_id>/items/<sku>",
+      "calls": [
+        "api.delete",
+        "jsonify",
+        "services",
+        "services()['carts'].remove_item",
+        "services()['carts'].remove_item(cart_id, sku).to_dict"
+      ]
+    },
+    {
+      "name": "quote",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 74,
+      "end_lineno": 75,
+      "signature": "quote(cart_id: str)",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.get('/api/carts/<cart_id>/quote')"
+      ],
+      "http_method": "GET",
+      "http_path": "/api/carts/<cart_id>/quote",
+      "calls": [
+        "api.get",
+        "jsonify",
+        "services",
+        "services()['carts'].quote"
+      ]
+    },
+    {
+      "name": "checkout",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 79,
+      "end_lineno": 82,
+      "signature": "checkout(cart_id: str)",
+      "docstring": "Place an order for the cart.",
+      "parent": null,
+      "decorators": [
+        "api.post('/api/carts/<cart_id>/checkout')"
+      ],
+      "http_method": "POST",
+      "http_path": "/api/carts/<cart_id>/checkout",
+      "calls": [
+        "api.post",
+        "jsonify",
+        "order.to_dict",
+        "services",
+        "services()['checkout'].place_order"
+      ]
+    },
+    {
+      "name": "get_order",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 86,
+      "end_lineno": 90,
+      "signature": "get_order(order_id: str)",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.get('/api/orders/<order_id>')"
+      ],
+      "http_method": "GET",
+      "http_path": "/api/orders/<order_id>",
+      "calls": [
+        "api.get",
+        "jsonify",
+        "services",
+        "services()['checkout'].get_order"
+      ]
+    },
+    {
+      "name": "list_orders",
+      "kind": "route",
+      "path": "shopcart/api.py",
+      "lineno": 94,
+      "end_lineno": 95,
+      "signature": "list_orders()",
+      "docstring": "",
+      "parent": null,
+      "decorators": [
+        "api.get('/api/orders')"
+      ],
+      "http_method": "GET",
+      "http_path": "/api/orders",
+      "calls": [
+        "api.get",
+        "jsonify",
+        "services",
+        "services()['checkout'].store.list_orders"
+      ]
+    }
+  ],
+  "dependencies": {
+    "pip": [
+      "Flask",
+      "pytest"
+    ]
+  },
+  "skipped": {
+    "ignored": 0,
+    "binary": 0,
+    "secret_like": 0,
+    "too_large": 0,
+    "cap": 0
+  }
+}

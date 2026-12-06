@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .evaluate import evaluate_candidate, load_challenge_dir, replay_challenge
-from .generate import RUNS_DIR, run_pipeline
+from .generate import RUNS_DIR, absolute_source, run_pipeline
 from .ingest import ingest
 from .providers import provider_status
 from .recipes import all_recipes
@@ -44,9 +44,18 @@ def cmd_recipes(args) -> int:
     print(f"{'recipe':<24} {'category':<22} {'difficulty':<10} applicable")
     for r in all_recipes():
         state = "-"
+        missing = []
         if ctx is not None:
-            state = "yes" if r.bind(ctx) else "no (anchors absent)"
+            bound = r.bind(ctx) is not None
+            missing = r.missing_requirements(ctx)
+            state = "yes" if bound else "no"
         print(f"{r.recipe_id:<24} {r.category:<22} {r.difficulty:<10} {state}")
+        for problem in missing:
+            print(f"{'':<24} - {problem}")
+    if ctx is not None:
+        bound = sum(1 for r in all_recipes() if r.bind(ctx))
+        print(f"\n{bound}/{len(all_recipes())} recipes bind to {ctx.name}. A recipe that "
+              f"cannot bind is skipped, never guessed at.")
     return 0
 
 
@@ -115,7 +124,7 @@ def cmd_report(args) -> int:
 def cmd_replay(args) -> int:
     run_dir = Path(args.run or _latest_run())
     manifest = json.loads((run_dir / "manifest.json").read_text())
-    repo_root = args.source or manifest["source"]["resolved_root"]
+    repo_root = args.source or absolute_source(manifest["source"]["resolved_root"])
     task_ids = [args.task] if args.task else [c["task_id"] for c in manifest["challenges"]]
     results = []
     ok = True
@@ -141,7 +150,7 @@ def cmd_replay(args) -> int:
 def cmd_evaluate(args) -> int:
     run_dir = Path(args.run or _latest_run())
     manifest = json.loads((run_dir / "manifest.json").read_text())
-    repo_root = args.source or manifest["source"]["resolved_root"]
+    repo_root = args.source or absolute_source(manifest["source"]["resolved_root"])
     challenge = load_challenge_dir(str(run_dir), args.task)
     result = evaluate_candidate(
         repo_root=repo_root,

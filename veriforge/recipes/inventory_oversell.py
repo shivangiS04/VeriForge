@@ -179,6 +179,8 @@ class InventoryOversellRecipe(Recipe):
     difficulty = "medium"
     title = "Fix oversell: reservations ignore units already reserved"
     scope = "~12 changed lines in 1 file"
+    required_roles = {"inventory": "inventory.py"}
+    required_anchors = {"inventory": (RESERVE_OLD,)}
 
     def bind(self, ctx: RepoContext) -> Optional[Binding]:
         inv = next((m.path for m in ctx.source_modules() if m.path.endswith("inventory.py")), None)

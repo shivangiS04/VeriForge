@@ -102,6 +102,70 @@ def test_archive_traversal_is_blocked(tmp_path):
             _safe_extract(evil, dest)
 
 
+def test_archive_symlink_traversal_is_blocked(tmp_path):
+    """A link member pointing outside, plus a file written through it, must be refused.
+
+    A name-only check passes this archive: the escape happens at extraction time.
+    """
+    import tarfile
+    outside = tmp_path / "OUTSIDE"
+    outside.mkdir()
+    victim = outside / "victim.txt"
+    victim.write_text("original\n")
+    payload = tmp_path / "p.txt"
+    payload.write_text("PWNED\n")
+    evil = tmp_path / "evil.tar"
+    with tarfile.open(evil, "w") as tf:
+        link = tarfile.TarInfo("escape")
+        link.type = tarfile.SYMTYPE
+        link.linkname = str(outside)
+        tf.addfile(link)
+        tf.add(payload, arcname="escape/victim.txt")
+    dest = tmp_path / "dest"
+    dest.mkdir()
+    with pytest.raises(IngestError, match="link member"):
+        _safe_extract(evil, str(dest))
+    assert victim.read_text() == "original\n"
+
+
+def test_archive_absolute_member_is_blocked(tmp_path):
+    import io
+    import tarfile
+    arc = tmp_path / "abs.tar"
+    with tarfile.open(arc, "w") as tf:
+        data = b"x\n"
+        info = tarfile.TarInfo("/etc/vf_probe.txt")
+        info.size = len(data)
+        tf.addfile(info, io.BytesIO(data))
+    with pytest.raises(IngestError, match="absolute path"):
+        _safe_extract(arc, str(tmp_path / "d"))
+
+
+def test_zip_link_member_is_blocked(tmp_path):
+    import zipfile
+    arc = tmp_path / "evil.zip"
+    with zipfile.ZipFile(arc, "w") as zf:
+        info = zipfile.ZipInfo("escape")
+        info.external_attr = 0xA1FF << 16          # S_IFLNK
+        zf.writestr(info, "/tmp")
+        zf.writestr("escape/victim.txt", "PWNED\n")
+    with pytest.raises(IngestError, match="link member"):
+        _safe_extract(arc, str(tmp_path / "d"))
+
+
+def test_benign_archive_still_extracts(tmp_path):
+    import tarfile
+    src = tmp_path / "m.py"
+    src.write_text("x = 1\n")
+    arc = tmp_path / "ok.tar"
+    with tarfile.open(arc, "w") as tf:
+        tf.add(src, arcname="proj/m.py")
+    dest = tmp_path / "dest"
+    dest.mkdir()
+    _safe_extract(arc, str(dest))
+    assert (dest / "proj" / "m.py").read_text() == "x = 1\n"
+
+
 def test_summary_is_json_serialisable(ctx):
     import json
     json.dumps(ctx.summary())

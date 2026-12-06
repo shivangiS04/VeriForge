@@ -371,6 +371,11 @@ class DiscountCodesRecipe(Recipe):
     difficulty = "medium"
     title = "Support discount codes during pricing and checkout"
     scope = "~95 added lines across 6 files (1 new module)"
+    required_roles = {"pricing": "pricing.py", "cart": "cart.py",
+                       "checkout": "checkout.py", "models": "models.py",
+                       "api": "api.py", "db": "db.py"}
+    required_anchors = {"pricing": (PRICE_CART_OLD,), "cart": (QUOTE_OLD,),
+                        "checkout": (PLACE_ORDER_OLD,), "models": (ORDER_OLD,)}
 
     def bind(self, ctx: RepoContext) -> Optional[Binding]:
         pricing = next((m.path for m in ctx.source_modules() if m.path.endswith("pricing.py")), None)

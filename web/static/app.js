@@ -96,12 +96,18 @@ function renderRepo(d) {
     <dt>conventions</dt><dd>${s.conventions.join("; ") || "-"}</dd>
     <dt>excluded</dt><dd>${Object.entries(d.skipped).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(", ") || "none"}</dd></dl>`));
 
-  const recipes = el("div", null, `<h2 class="sec">Recipe applicability</h2>`);
+  const nbound = d.applicable_recipes.filter((r) => r.applicable).length;
+  const recipes = el("div", null,
+    `<h2 class="sec">Recipe applicability &mdash; ${nbound}/${d.applicable_recipes.length} bind</h2>`);
   const tb = el("table", "data", `<thead><tr><th>recipe</th><th>category</th><th>diff.</th><th>bound</th></tr></thead>`);
   const tbody = el("tbody");
-  d.applicable_recipes.forEach((r) => tbody.appendChild(el("tr", null,
-    `<td class="mono" style="font-size:11.5px">${esc(r.id)}</td><td>${esc(r.category)}</td>
-     <td>${esc(r.difficulty)}</td><td class="${r.applicable ? "st-passed" : "st-skipped"}">${r.applicable ? "yes" : "no"}</td>`)));
+  d.applicable_recipes.forEach((r) => {
+    tbody.appendChild(el("tr", null,
+      `<td class="mono" style="font-size:11.5px">${esc(r.id)}</td><td>${esc(r.category)}</td>
+       <td>${esc(r.difficulty)}</td><td class="${r.applicable ? "st-passed" : "st-failed"}">${r.applicable ? "yes" : "no"}</td>`));
+    (r.missing_requirements || []).forEach((m) => tbody.appendChild(el("tr", null,
+      `<td colspan="4" class="note" style="padding-left:18px">&#8627; ${esc(m)}</td>`)));
+  });
   tb.appendChild(tbody); recipes.appendChild(tb); grid.appendChild(recipes);
   body.appendChild(grid);
 

@@ -168,6 +168,10 @@ class TaskSpec:
     technical_assumptions: List[str] = field(default_factory=list)
     test_expectations: List[str] = field(default_factory=list)
     prose_source: str = "deterministic-template"
+    # the exact starting repository version this challenge was generated against
+    source_repository: str = ""
+    source_git_commit: Optional[str] = None
+    source_content_hash: str = ""
 
     def to_dict(self) -> Dict[str, Any]:
         return _asdict(self)

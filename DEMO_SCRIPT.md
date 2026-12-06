@@ -1,4 +1,4 @@
-# VeriForge — 5-minute demo script
+# VeriForge — demo script
 
 Everything below runs offline. No API key, no Docker, no build step.
 
@@ -8,7 +8,40 @@ python3 -m pip install -r requirements.txt
 
 ---
 
-## 0 · The 30-second version
+## The 90-second version
+
+Three commands. Nothing is narrated that the terminal does not print.
+
+```bash
+# 1. the input is a real codebase with its own passing suite
+cd fixtures/shopcart && python3 -m pytest -q && cd ../..
+
+# 2. the whole factory: generate 6 challenges, prove every one by execution
+python3 -m veriforge generate
+
+# 3. the proof, as RAW pytest output: the generated suite fails on the untouched
+#    repository, passes on the reference patch, and breaks nothing that worked
+python3 scripts/prove_one_challenge.py
+```
+
+> *"VeriForge reads a repository, writes engineering tasks grounded in its real symbols,
+> writes a working reference implementation and an independent test suite for each — and
+> then proves each one by execution. A challenge is only accepted if its tests genuinely
+> fail on the original code, genuinely pass on the reference, break none of the 30
+> pre-existing tests, and do the same thing twice. Six challenges, six categories, all
+> six validated. No model was asked whether any of that was true."*
+
+What step 3 prints, in order: the repository's own 30 tests passing; the generated suite
+failing on the untouched code with real assertions (`DID NOT RAISE OutOfStockError`,
+`assert 200 == 409`, `assert -3 >= 0`); the reference patch applying; 30 pre-existing
+tests still passing; the generated suite now 14/14 green; and a verdict derived purely
+from those pytest exit codes.
+
+---
+
+## The 5-minute version
+
+### 0 · One command
 
 ```bash
 python3 scripts/demo.py
@@ -119,9 +152,16 @@ python3 -m pytest tests/test_validate.py -v
 
 > *"We build deliberately broken challenges and assert that each is caught: a task the
 > baseline already satisfies, a reference that fails its own tests, a reference that
-> regresses existing behaviour, a patch that no longer applies, and a vacuous test suite.
-> Plus: a pytest timeout is reported as an environment error, never as evidence, and
-> API keys are stripped from every validation subprocess."*
+> regresses existing behaviour, a reference that **deletes** inconvenient passing tests,
+> a reference that wipes the suite, a patch that no longer applies, and a vacuous test
+> suite. Plus: a pytest timeout is an environment error and never evidence, suites run
+> under the same interpreter as VeriForge, and credential-shaped environment variables
+> never reach sandboxed code."*
+
+That "deletes inconvenient tests" case was a **real hole** we found auditing ourselves
+before submitting — a reference patch that implemented the feature and silently dropped
+two of three passing tests used to be marked VALIDATED. It is fixed, and five more
+defects are written up in [docs/AUDIT.md](docs/AUDIT.md).
 
 ---
 
@@ -182,15 +222,30 @@ python3 -m veriforge replay
 ## 9 · Close
 
 ```bash
-python3 -m pytest tests/ -q      # 89 passing
+python3 -m pytest tests/         # 108 passing
 python3 -m veriforge report      # the full machine-generated validation report
 ```
 
 > *"Everything you saw is in the committed run directory: candidate bundles, reference
 > patches, hidden tests, per-test validation records, quality components and the
-> variation report. Known limitations are in the README — the biggest one is that
-> isolation is process-level, not a security sandbox, and we say so rather than calling
-> a subprocess a sandbox."*
+> variation report, each pinned to the exact repository commit and content hash. Known
+> limitations are in the README and docs/AUDIT.md. The two biggest: isolation is
+> process-level, not a security sandbox — we say so rather than calling a subprocess a
+> sandbox; and the six recipes are coupled to verbatim source anchors, so an unrelated
+> repository yields zero challenges plus a rejection table naming every missing module
+> and anchor. We measured that boundary rather than guessing it."*
+
+### If a judge asks "is any of this actually AI?"
+
+Answer precisely, because the code is auditable:
+
+> *"One network call site exists in the whole codebase, in `providers/base.py`, reachable
+> only with `--provider anthropic` and an API key. No key was available here, so every
+> committed artefact came from the deterministic analyzer-grounded provider and each
+> `task.json` records that in its `prose_source` field. With a key, a model rewrites the
+> narrative fields only — the reference patch, the tests and the verdict are never a
+> model's output. That split is deliberate: a model can improve how a task reads, never
+> whether it is valid."*
 
 ---
 

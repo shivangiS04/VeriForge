@@ -1,0 +1,868 @@
+{
+  "task_id": "VF-CHECKOUT-IDEMPOTENCY-2a269f7d",
+  "verdict": "VALIDATED",
+  "reasons": [
+    "12 of 17 acceptance tests fail on the baseline and all pass on the reference; 30 pre-existing tests still pass"
+  ],
+  "checks": {
+    "baseline_suite_green": true,
+    "baseline_fails_as_expected": true,
+    "baseline_not_already_satisfied": true,
+    "reference_patch_applies": true,
+    "no_regressions": true,
+    "no_pre_existing_tests_removed": true,
+    "reference_passes_acceptance": true,
+    "deterministic_repeat": true,
+    "tests_have_meaningful_assertions": true
+  },
+  "baseline_suite": {
+    "label": "baseline_existing_suite",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.565,
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_cart::test_add_item_returns_line",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_cart::test_add_item_merges_same_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_item_requires_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_unknown_sku_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_remove_item",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_unknown_cart_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_quote_matches_pricing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_catalog::test_catalog_is_seeded",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_known_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_unknown_sku_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_filter_by_category",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_products_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_catalog::test_product_endpoint_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_creates_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_checkout_empty_cart_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_commits_stock",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_order_is_persisted_and_retrievable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_unknown_order_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_health",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_inventory::test_reserve_reduces_available",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_rejects_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_beyond_on_hand_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_release_is_floored_at_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_commit_decrements_on_hand",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_inventory_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_pricing::test_subtotal_adds_line_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_tax_rounds_half_up",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_is_flat_below_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_free_at_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_price_cart_breakdown",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      }
+    ],
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-v23fheew/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "baseline_acceptance": {
+    "label": "baseline_acceptance_tests",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_checkout_idempotency.py"
+    ],
+    "exit_code": 1,
+    "duration_s": 0.616,
+    "passed": 5,
+    "failed": 12,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_returns_the_same_order",
+        "status": "failed",
+        "message": "assert 422 == 200\n +  where 422 = <WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]>.status_code",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_creates_no_second_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_commits_stock_only_once",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_replay_survives_the_emptied_cart",
+        "status": "failed",
+        "message": "AssertionError: assert 422 == 200\n +  where 422 = <WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]>.status_code\n +    where <WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]> = _checkout(<FlaskClient <Flask 'shopcart.app'>>, 'cart_5e9fd77e2a6c', 'req-7f3c')",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_third_retry_is_still_a_replay",
+        "status": "failed",
+        "message": "assert 422 == 200\n +  where 422 = <WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]>.status_code",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_replayed_payload_matches_the_original_totals",
+        "status": "failed",
+        "message": "KeyError: 'order_id'",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_key_is_whitespace_insensitive",
+        "status": "failed",
+        "message": "assert 422 == 200\n +  where 422 = <WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]>.status_code",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_a_different_key_creates_a_new_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_reusing_a_key_for_another_cart_conflicts",
+        "status": "failed",
+        "message": "assert 201 == 409\n +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_conflicting_retry_creates_no_order",
+        "status": "failed",
+        "message": "AssertionError: assert 2 == 1\n +  where 2 = <bound method OrderStore.count of <shopcart.db.OrderStore object at 0x107c52e90>>()\n +    where <bound method OrderStore.count of <shopcart.db.OrderStore object at 0x107c52e90>> = <shopcart.db.OrderStore object at 0x107c52e90>.count\n +      where <shopcart.db.OrderStore object at 0x107c52e90> = _store(<Flask 'shopcart.app'>)",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_blank_key_is_rejected[]",
+        "status": "failed",
+        "message": "AssertionError: assert 201 == 422\n +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code\n +    where <WrapperTestResponse streamed [201 CREATED]> = _checkout(<FlaskClient <Flask 'shopcart.app'>>, 'cart_fe3beb1c5417', '')",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_blank_key_is_rejected[   ]",
+        "status": "failed",
+        "message": "AssertionError: assert 201 == 422\n +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code\n +    where <WrapperTestResponse streamed [201 CREATED]> = _checkout(<FlaskClient <Flask 'shopcart.app'>>, 'cart_ee4049326384', '   ')",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_key_is_persisted_with_the_order",
+        "status": "failed",
+        "message": "KeyError: 'idempotency_key'",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_store_can_look_an_order_up_by_key",
+        "status": "failed",
+        "message": "AttributeError: 'OrderStore' object has no attribute 'get_by_idempotency_key'",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_unused_key_resolves_to_nothing",
+        "status": "failed",
+        "message": "AttributeError: 'OrderStore' object has no attribute 'get_by_idempotency_key'",
+        "duration_s": 0.003
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_without_a_key_each_request_creates_an_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_empty_cart_still_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      }
+    ],
+    "stdout_tail": "_____________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_fe3beb1c5417'\nbad = ''\n\n    @pytest.mark.parametrize(\"bad\", [\"\", \"   \"])\n    def test_blank_key_is_rejected(client, cart_id, bad):\n        _add(client, cart_id)\n>       assert _checkout(client, cart_id, bad).status_code == 422\nE       AssertionError: assert 201 == 422\nE        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code\nE        +    where <WrapperTestResponse streamed [201 CREATED]> = _checkout(<FlaskClient <Flask 'shopcart.app'>>, 'cart_fe3beb1c5417', '')\n\ntests/test_vf_checkout_idempotency.py:121: AssertionError\n_______________________ test_blank_key_is_rejected[   ] ________________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_ee4049326384'\nbad = '   '\n\n    @pytest.mark.parametrize(\"bad\", [\"\", \"   \"])\n    def test_blank_key_is_rejected(client, cart_id, bad):\n        _add(client, cart_id)\n>       assert _checkout(client, cart_id, bad).status_code == 422\nE       AssertionError: assert 201 == 422\nE        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code\nE        +    where <WrapperTestResponse streamed [201 CREATED]> = _checkout(<FlaskClient <Flask 'shopcart.app'>>, 'cart_ee4049326384', '   ')\n\ntests/test_vf_checkout_idempotency.py:121: AssertionError\n_____________________ test_key_is_persisted_with_the_order _____________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_4293dedc1e3e'\n\n    def test_key_is_persisted_with_the_order(client, cart_id):\n        _add(client, cart_id)\n        order_id = _checkout(client, cart_id, KEY).get_json()[\"order_id\"]\n>       assert client.get(f\"/api/orders/{order_id}\").get_json()[\"idempotency_key\"] == KEY\nE       KeyError: 'idempotency_key'\n\ntests/test_vf_checkout_idempotency.py:128: KeyError\n____________________ test_store_can_look_an_order_up_by_key ____________________\n\napp = <Flask 'shopcart.app'>, client = <FlaskClient <Flask 'shopcart.app'>>\ncart_id = 'cart_99797f76ec03'\n\n    def test_store_can_look_an_order_up_by_key(app, client, cart_id):\n        _add(client, cart_id)\n        order_id = _checkout(client, cart_id, KEY).get_json()[\"order_id\"]\n>       assert _store(app).get_by_idempotency_key(KEY)[\"order_id\"] == order_id\nE       AttributeError: 'OrderStore' object has no attribute 'get_by_idempotency_key'\n\ntests/test_vf_checkout_idempotency.py:134: AttributeError\n_____________________ test_unused_key_resolves_to_nothing ______________________\n\napp = <Flask 'shopcart.app'>\n\n    def test_unused_key_resolves_to_nothing(app):\n>       assert _store(app).get_by_idempotency_key(\"never-used\") is None\nE       AttributeError: 'OrderStore' object has no attribute 'get_by_idempotency_key'\n\ntests/test_vf_checkout_idempotency.py:138: AttributeError\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-j7oidyq1/report.xml -\n=========================== short test summary info ============================\nFAILED tests/test_vf_checkout_idempotency.py::test_retry_returns_the_same_order\nFAILED tests/test_vf_checkout_idempotency.py::test_replay_survives_the_emptied_cart\nFAILED tests/test_vf_checkout_idempotency.py::test_third_retry_is_still_a_replay\nFAILED tests/test_vf_checkout_idempotency.py::test_replayed_payload_matches_the_original_totals\nFAILED tests/test_vf_checkout_idempotency.py::test_key_is_whitespace_insensitive\nFAILED tests/test_vf_checkout_idempotency.py::test_reusing_a_key_for_another_cart_conflicts\nFAILED tests/test_vf_checkout_idempotency.py::test_conflicting_retry_creates_no_order\nFAILED tests/test_vf_checkout_idempotency.py::test_blank_key_is_rejected[] - ...\nFAILED tests/test_vf_checkout_idempotency.py::test_blank_key_is_rejected[   ]\nFAILED tests/test_vf_checkout_idempotency.py::test_key_is_persisted_with_the_order\nFAILED tests/test_vf_checkout_idempotency.py::test_store_can_look_an_order_up_by_key\nFAILED tests/test_vf_checkout_idempotency.py::test_unused_key_resolves_to_nothing\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "reference_acceptance": {
+    "label": "reference_acceptance_tests",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_checkout_idempotency.py"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.574,
+    "passed": 17,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_returns_the_same_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_creates_no_second_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_commits_stock_only_once",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_replay_survives_the_emptied_cart",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_third_retry_is_still_a_replay",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_replayed_payload_matches_the_original_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_key_is_whitespace_insensitive",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_a_different_key_creates_a_new_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_reusing_a_key_for_another_cart_conflicts",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_conflicting_retry_creates_no_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_blank_key_is_rejected[]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_blank_key_is_rejected[   ]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_key_is_persisted_with_the_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_store_can_look_an_order_up_by_key",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_unused_key_resolves_to_nothing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_without_a_key_each_request_creates_an_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_empty_cart_still_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      }
+    ],
+    "stdout_tail": ".................                                                        [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-h7vu7a3b/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "reference_regression": {
+    "label": "reference_existing_suite",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.569,
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_cart::test_add_item_returns_line",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_cart::test_add_item_merges_same_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_item_requires_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_add_unknown_sku_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_remove_item",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_unknown_cart_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_quote_matches_pricing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_catalog::test_catalog_is_seeded",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_known_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_unknown_sku_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_filter_by_category",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_products_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_catalog::test_product_endpoint_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_creates_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_empty_cart_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_commits_stock",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_order_is_persisted_and_retrievable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_unknown_order_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_health",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_inventory::test_reserve_reduces_available",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_rejects_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_beyond_on_hand_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_release_is_floored_at_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_commit_decrements_on_hand",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_inventory_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_pricing::test_subtotal_adds_line_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_tax_rounds_half_up",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_is_flat_below_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_free_at_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_price_cart_breakdown",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      }
+    ],
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-r78q0h36/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "repeat_acceptance": {
+    "label": "reference_acceptance_tests_repeat",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_checkout_idempotency.py"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.563,
+    "passed": 17,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_returns_the_same_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_creates_no_second_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_retry_commits_stock_only_once",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_replay_survives_the_emptied_cart",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_third_retry_is_still_a_replay",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_replayed_payload_matches_the_original_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_key_is_whitespace_insensitive",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_a_different_key_creates_a_new_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_reusing_a_key_for_another_cart_conflicts",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_conflicting_retry_creates_no_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_blank_key_is_rejected[]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_blank_key_is_rejected[   ]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_key_is_persisted_with_the_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_store_can_look_an_order_up_by_key",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_unused_key_resolves_to_nothing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.003
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_without_a_key_each_request_creates_an_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_checkout_idempotency::test_empty_cart_still_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      }
+    ],
+    "stdout_tail": ".................                                                        [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-cxxhfofh/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "failing_on_baseline": [
+    "test_vf_checkout_idempotency::test_retry_returns_the_same_order",
+    "test_vf_checkout_idempotency::test_replay_survives_the_emptied_cart",
+    "test_vf_checkout_idempotency::test_third_retry_is_still_a_replay",
+    "test_vf_checkout_idempotency::test_replayed_payload_matches_the_original_totals",
+    "test_vf_checkout_idempotency::test_key_is_whitespace_insensitive",
+    "test_vf_checkout_idempotency::test_reusing_a_key_for_another_cart_conflicts",
+    "test_vf_checkout_idempotency::test_conflicting_retry_creates_no_order",
+    "test_vf_checkout_idempotency::test_blank_key_is_rejected[]",
+    "test_vf_checkout_idempotency::test_blank_key_is_rejected[   ]",
+    "test_vf_checkout_idempotency::test_key_is_persisted_with_the_order",
+    "test_vf_checkout_idempotency::test_store_can_look_an_order_up_by_key",
+    "test_vf_checkout_idempotency::test_unused_key_resolves_to_nothing"
+  ],
+  "deterministic": true,
+  "duration_s": 2.907,
+  "commands": [
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_checkout_idempotency.py"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_checkout_idempotency.py"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_checkout_idempotency.py"
+    ]
+  ]
+}

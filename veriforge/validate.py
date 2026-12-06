@@ -22,6 +22,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
@@ -40,6 +41,16 @@ SNAPSHOT_EXCLUDES = shutil.ignore_patterns(
 SCRUBBED_ENV_KEYS = (
     "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "AWS_SECRET_ACCESS_KEY", "AWS_ACCESS_KEY_ID",
     "GITHUB_TOKEN", "GH_TOKEN", "AZURE_OPENAI_API_KEY", "GOOGLE_API_KEY", "HF_TOKEN",
+    "SSH_AUTH_SOCK", "NETRC",
+)
+
+# Credential-shaped variable NAMES are removed too, so an unlisted provider's key is
+# not handed to generated or candidate code. This is a denylist on a real environment,
+# not an allowlist in a sandbox - see README "Known limitations".
+SECRET_NAME_RE = re.compile(
+    r"(API_?KEY|_KEY$|^KEY$|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|PRIVATE_KEY|"
+    r"ACCESS_KEY|SESSION_KEY|AUTH)",
+    re.IGNORECASE,
 )
 
 # Messages that mean "the environment is broken", not "the code is wrong".
@@ -64,13 +75,30 @@ def make_snapshot(root: str, workdir: str, label: str) -> str:
 
 
 def _clean_env() -> Dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if k not in SCRUBBED_ENV_KEYS}
+    env = {
+        k: v for k, v in os.environ.items()
+        if k not in SCRUBBED_ENV_KEYS and not SECRET_NAME_RE.search(k)
+    }
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONHASHSEED"] = "0"
     env["PYTHONPATH"] = ""
     env["VERIFORGE_SANDBOX"] = "1"
     env.pop("PYTEST_ADDOPTS", None)
     return env
+
+
+def _display_command(cmd: List[str]) -> List[str]:
+    """The executed command, with the absolute interpreter path and the temporary
+    report path replaced by stable placeholders so stored artefacts stay portable."""
+    out = []
+    for c in cmd:
+        if c == sys.executable:
+            out.append("python")
+        elif c.startswith("--junitxml"):
+            out.append("--junitxml=<tmp>")
+        else:
+            out.append(c)
+    return out
 
 
 def _parse_junit(xml_path: Path) -> List[TestOutcome]:
@@ -105,10 +133,17 @@ def run_pytest(
     targets: Sequence[str] = (),
     timeout: int = 180,
 ) -> SuiteResult:
-    """Run pytest inside `workdir`, returning a parsed SuiteResult."""
+    """Run pytest inside `workdir`, returning a parsed SuiteResult.
+
+    The suite runs under `sys.executable` - the very interpreter running VeriForge -
+    rather than whatever `python3` happens to resolve to on PATH. Inside a virtualenv
+    those are different interpreters with different installed packages, which would
+    silently validate against the wrong environment and make the run manifest's
+    recorded pytest version wrong.
+    """
     report = Path(tempfile.mkdtemp(prefix="vf-junit-")) / "report.xml"
     cmd = [
-        "python3", "-m", "pytest", "-p", "no:cacheprovider", "-q",
+        sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q",
         f"--junitxml={report}",
     ] + list(targets)
     started = time.time()
@@ -131,7 +166,7 @@ def run_pytest(
 
     result = SuiteResult(
         label=label,
-        command=[c if not c.startswith("--junitxml") else "--junitxml=<tmp>" for c in cmd],
+        command=_display_command(cmd),
         exit_code=code,
         duration_s=duration,
         passed=sum(1 for o in outcomes if o.status == "passed"),
@@ -237,23 +272,48 @@ def validate_challenge(
         res.reference_regression = run_pytest(ref, "reference_existing_suite", timeout=timeout)
         res.commands.append(res.reference_regression.command)
         if res.reference_regression.environment_failure:
-            res.verdict = "ENVIRONMENT_ERROR"
-            res.reasons.append(
-                f"pre-existing suite could not be executed against the reference: "
-                f"{res.reference_regression.note}"
-            )
+            wiped = (baseline_statuses and not res.reference_regression.outcomes)
+            if wiped:
+                # The baseline had a collectable suite and the reference has none: the
+                # patch destroyed the suite. That is a rejection, not a toolchain fault.
+                checks["no_regressions"] = False
+                checks["no_pre_existing_tests_removed"] = False
+                res.reasons.append(
+                    f"reference implementation removed the entire pre-existing suite "
+                    f"({len(baseline_statuses)} test(s) collected on the baseline, 0 on the "
+                    f"reference)"
+                )
+                res.verdict = "REJECTED"
+            else:
+                res.verdict = "ENVIRONMENT_ERROR"
+                res.reasons.append(
+                    f"pre-existing suite could not be executed against the reference: "
+                    f"{res.reference_regression.note}"
+                )
             res.checks = checks
             return res
 
-        regressed = [
-            name for name, status in res.reference_regression.status_map().items()
-            if status in ("failed", "error") and baseline_statuses.get(name) == "passed"
-        ]
+        reference_statuses = res.reference_regression.status_map()
+        baseline_passing = {n for n, st in baseline_statuses.items() if st == "passed"}
+        regressed = sorted(
+            n for n in baseline_passing
+            if reference_statuses.get(n) in ("failed", "error")
+        )
+        # A test that passed on the baseline and is simply GONE from the reference run is
+        # also a regression: deleting, renaming or neutering an inconvenient test must
+        # never be a way to satisfy "no regressions".
+        vanished = sorted(n for n in baseline_passing if n not in reference_statuses)
         checks["no_regressions"] = not regressed
+        checks["no_pre_existing_tests_removed"] = not vanished
         if regressed:
             res.reasons.append(
                 f"reference implementation regresses {len(regressed)} pre-existing test(s): "
                 + ", ".join(regressed[:5])
+            )
+        if vanished:
+            res.reasons.append(
+                f"reference implementation removed {len(vanished)} pre-existing test(s) that "
+                f"passed on the baseline: " + ", ".join(vanished[:5])
             )
 
         # -- 5: acceptance tests must all pass on the reference -----------
@@ -304,8 +364,8 @@ def validate_challenge(
 
         required = [
             "baseline_fails_as_expected", "reference_patch_applies",
-            "no_regressions", "reference_passes_acceptance",
-            "tests_have_meaningful_assertions",
+            "no_regressions", "no_pre_existing_tests_removed",
+            "reference_passes_acceptance", "tests_have_meaningful_assertions",
         ]
         if repeats > 1:
             required.append("deterministic_repeat")

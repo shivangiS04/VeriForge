@@ -8,11 +8,12 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import tarfile
 import tempfile
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Dict, List, Optional, Tuple
 
 from .analysis.python_analyzer import analyze_python_module
@@ -98,24 +99,57 @@ def resolve_source(source: str, workdir: Optional[str] = None) -> Tuple[str, Opt
 
 
 def _safe_extract(archive: Path, dest: str) -> None:
-    """Extract without path traversal."""
+    """Extract an archive, refusing anything that could write outside `dest`.
+
+    Three separate escapes are blocked:
+
+    * absolute member names and `..` components;
+    * names that resolve outside the destination;
+    * **link members** - a symlink entry pointing outside the destination followed by a
+      file written *through* that link escapes a name-only check entirely. Source
+      archives do not need links in order to be analysed, so every link member is
+      refused rather than sanitised.
+    """
     dest_path = Path(dest).resolve()
 
-    def _check(name: str) -> None:
+    def _check_name(name: str) -> None:
+        pure = PurePosixPath(name)
+        if pure.is_absolute() or name.startswith("/") or (len(name) > 1 and name[1] == ":"):
+            raise IngestError(f"archive member has an absolute path: {name}")
+        if ".." in pure.parts:
+            raise IngestError(f"archive member escapes destination: {name}")
         target = (dest_path / name).resolve()
-        if not str(target).startswith(str(dest_path)):
+        if target != dest_path and dest_path not in target.parents:
             raise IngestError(f"archive member escapes destination: {name}")
 
     if archive.suffix.lower() == ".zip":
         with zipfile.ZipFile(archive) as zf:
-            for n in zf.namelist():
-                _check(n)
+            for info in zf.infolist():
+                _check_name(info.filename)
+                mode = info.external_attr >> 16
+                if stat.S_ISLNK(mode):
+                    raise IngestError(
+                        f"archive contains a link member, which is refused: {info.filename}"
+                    )
             zf.extractall(dest)
     else:
         with tarfile.open(archive) as tf:
-            for member in tf.getmembers():
-                _check(member.name)
-            tf.extractall(dest)
+            members = tf.getmembers()
+            for member in members:
+                _check_name(member.name)
+                if member.issym() or member.islnk():
+                    raise IngestError(
+                        f"archive contains a link member, which is refused: {member.name}"
+                    )
+                if member.isdev():
+                    raise IngestError(
+                        f"archive contains a device member, which is refused: {member.name}"
+                    )
+            # data filter (Python 3.12+) is a second, independent guard where available
+            try:
+                tf.extractall(dest, filter="data")
+            except TypeError:        # pragma: no cover - Python < 3.12
+                tf.extractall(dest)
 
 
 # --------------------------------------------------------------------------- #

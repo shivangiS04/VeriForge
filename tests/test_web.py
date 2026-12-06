@@ -1,8 +1,13 @@
 """Dashboard HTTP API."""
 import pytest
 
-pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient            # noqa: E402
+pytest.importorskip("fastapi", reason="dashboard dependencies are optional")
+# starlette's TestClient needs an HTTP client library; without it these tests are
+# skipped rather than failing collection and taking the whole suite down with them.
+try:
+    from fastapi.testclient import TestClient        # noqa: E402
+except RuntimeError as exc:                          # pragma: no cover
+    pytest.skip(f"dashboard test client unavailable: {exc}", allow_module_level=True)
 
 from web.server import app                           # noqa: E402
 
@@ -20,6 +25,13 @@ def test_index_and_assets_are_served():
     assert "VeriForge" in client.get("/").text
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/styles.css").status_code == 200
+
+
+def test_default_source_is_portable():
+    """The UI must not display the operator's home directory."""
+    source = client.get("/api/status").json()["default_source"]
+    assert not source.startswith("/"), source
+    assert "Users" not in source and "home" not in source
 
 
 def test_ingest_endpoint_returns_analysis():

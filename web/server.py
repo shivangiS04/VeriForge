@@ -24,13 +24,13 @@ sys.path.insert(0, str(ROOT))
 
 from veriforge import __version__                                      # noqa: E402
 from veriforge.evaluate import evaluate_candidate, load_challenge_dir, replay_challenge  # noqa: E402
-from veriforge.generate import RUNS_DIR, run_pipeline                  # noqa: E402
+from veriforge.generate import RUNS_DIR, absolute_source, run_pipeline                  # noqa: E402
 from veriforge.ingest import IngestError, ingest                       # noqa: E402
 from veriforge.providers import provider_status                        # noqa: E402
 from veriforge.recipes import all_recipes                              # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
-DEFAULT_SOURCE = str(ROOT / "fixtures" / "shopcart")
+DEFAULT_SOURCE = "fixtures/shopcart"   # shown in the UI; resolved via absolute_source
 CANDIDATE_DIR = ROOT / "demo" / "candidates"
 
 app = FastAPI(title="VeriForge", version=__version__)
@@ -79,7 +79,7 @@ class IngestRequest(BaseModel):
 @app.post("/api/ingest")
 def api_ingest(req: IngestRequest):
     try:
-        ctx = ingest(req.source)
+        ctx = ingest(absolute_source(req.source))
     except IngestError as exc:
         raise HTTPException(400, str(exc))
     return {
@@ -95,7 +95,8 @@ def api_ingest(req: IngestRequest):
         "skipped": ctx.skipped,
         "applicable_recipes": [
             {"id": r.recipe_id, "category": r.category, "difficulty": r.difficulty,
-             "title": r.title, "applicable": r.bind(ctx) is not None}
+             "title": r.title, "applicable": r.bind(ctx) is not None,
+             "missing_requirements": r.missing_requirements(ctx)}
             for r in all_recipes()
         ],
     }
@@ -250,7 +251,7 @@ def api_evaluate(req: EvaluateRequest):
 
     try:
         result = evaluate_candidate(
-            repo_root=manifest["source"]["resolved_root"],
+            repo_root=absolute_source(manifest["source"]["resolved_root"]),
             challenge=challenge, diff_path=diff_path, timeout=180,
         )
     except Exception as exc:
@@ -275,7 +276,7 @@ def api_replay(req: ReplayRequest):
     manifest = json.loads((d / "manifest.json").read_text())
     ids = [req.task_id] if req.task_id else [c["task_id"] for c in manifest["challenges"]]
     replays = [
-        replay_challenge(manifest["source"]["resolved_root"],
+        replay_challenge(absolute_source(manifest["source"]["resolved_root"]),
                          load_challenge_dir(str(d), tid), timeout=180)
         for tid in ids
     ]

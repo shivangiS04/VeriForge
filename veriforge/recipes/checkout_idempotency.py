@@ -334,6 +334,10 @@ class CheckoutIdempotencyRecipe(Recipe):
     difficulty = "hard"
     title = "Make order placement idempotent under client retries"
     scope = "~85 changed lines across 4 files, including a schema change"
+    required_roles = {"checkout": "checkout.py", "db": "db.py",
+                       "models": "models.py", "api": "api.py"}
+    required_anchors = {"checkout": (PLACE_OLD,), "db": (INSERT_OLD, SCHEMA_OLD),
+                        "models": (ORDER_OLD,), "api": (API_OLD,)}
 
     def bind(self, ctx: RepoContext) -> Optional[Binding]:
         paths = {}

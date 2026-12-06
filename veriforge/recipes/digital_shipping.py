@@ -213,6 +213,10 @@ class DigitalShippingRecipe(Recipe):
     difficulty = "medium"
     title = "Stop charging shipping on digital-only orders"
     scope = "~40 changed lines across 3 files"
+    required_roles = {"models": "models.py", "pricing": "pricing.py",
+                       "cart": "cart.py"}
+    required_anchors = {"models": (CARTITEM_OLD,),
+                        "pricing": (SHIPPING_OLD, PRICE_OLD), "cart": (CART_OLD,)}
 
     def bind(self, ctx: RepoContext) -> Optional[Binding]:
         paths = {}

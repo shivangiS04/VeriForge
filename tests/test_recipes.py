@@ -100,6 +100,59 @@ def test_recipes_cover_several_categories_and_difficulties(ctx, recipes):
     assert len({ch.spec.difficulty for _, ch in built}) >= 3
 
 
+def test_diagnostics_agree_with_binding(ctx, recipes):
+    """`missing_requirements` must be empty exactly when the recipe binds.
+
+    This keeps the declarative diagnostics from drifting away from the real `bind`
+    logic, which is what makes a rejection trustworthy.
+    """
+    for r in recipes:
+        bound = r.bind(ctx) is not None
+        missing = r.missing_requirements(ctx)
+        assert bound == (not missing), f"{r.recipe_id}: bound={bound} missing={missing}"
+
+
+def test_every_recipe_declares_its_requirements(recipes):
+    for r in recipes:
+        assert r.required_roles, f"{r.recipe_id} declares no required roles"
+        assert r.required_anchors, f"{r.recipe_id} declares no required anchors"
+        assert set(r.required_anchors) <= set(r.required_roles), r.recipe_id
+
+
+def test_unrelated_repository_gets_explicit_reasons(tmp_path, recipes):
+    """Reliable rejection beats an invalid challenge - and must say what is missing."""
+    from veriforge.ingest import ingest
+    (tmp_path / "solo.py").write_text("def hello():\n    return 'hi'\n")
+    other = ingest(str(tmp_path))
+    for r in recipes:
+        assert r.bind(other) is None
+        problems = r.missing_requirements(other)
+        assert problems, r.recipe_id
+        assert all(isinstance(p, str) and len(p) > 10 for p in problems)
+
+
+def test_anchor_drift_is_reported_against_the_right_file(ctx, recipes, tmp_path):
+    """A reworded docstring inside an anchored region must name the file and the anchor."""
+    import shutil
+    from veriforge.ingest import ingest
+    clone = tmp_path / "repo"
+    shutil.copytree(ctx.root, clone, ignore=shutil.ignore_patterns(
+        "__pycache__", ".pytest_cache"))
+    target = clone / "shopcart" / "inventory.py"
+    text = target.read_text()
+    needle = "The check compares the requested quantity against on-hand stock."
+    assert needle in text
+    target.write_text(text.replace(needle, "Compares the request against stock on hand."))
+    perturbed = ingest(str(clone))
+    oversell = next(r for r in recipes if r.recipe_id == "inventory_oversell")
+    assert oversell.bind(perturbed) is None
+    problems = oversell.missing_requirements(perturbed)
+    assert any("inventory.py" in p and "anchor occurs 0x" in p for p in problems), problems
+    # the other recipes are unaffected: degradation is per-recipe, not all-or-nothing
+    still = [r.recipe_id for r in recipes if r.bind(perturbed)]
+    assert len(still) == 5
+
+
 def test_each_recipe_touches_a_distinct_entry_point(ctx, recipes):
     keys = [r.bind(ctx).key for r in recipes if r.bind(ctx)]
     assert len(set(keys)) >= 5

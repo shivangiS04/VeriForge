@@ -1,12 +1,19 @@
-# VeriForge runtime. Python 3.9+ (developed and measured on 3.11).
+# VeriForge runtime. Python 3.9+ (developed on 3.11; verified on a clean venv with
+# pytest 9.2, Flask 3.1, FastAPI 0.165 as well as the older pinned-free versions).
+#
 # The factory core (ingest, analyse, generate, validate, score, package, evaluate)
-# needs only the standard library plus pytest to execute generated suites.
+# needs only the standard library plus pytest, which executes the generated suites.
 pytest>=7.0
 
-# Dashboard (optional - the CLI works without it)
+# Dashboard (optional - the CLI and the whole pipeline work without it)
 fastapi>=0.100
 uvicorn>=0.23
 pydantic>=2.0
 
-# Demo target repository (fixtures/shopcart) - only needed to run its tests
+# Dashboard test client. starlette's TestClient needs an HTTP client library;
+# newer starlette releases require httpx2, older ones httpx. Without one,
+# tests/test_web.py skips instead of failing.
+httpx>=0.24; python_version < "4"
+
+# Demo target repository (fixtures/shopcart) - only needed to run its own tests
 Flask>=2.3

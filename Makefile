@@ -24,6 +24,14 @@ replay:    ## re-execute the latest run's stored artefacts
 demo:      ## full demonstration: generate, replay, evaluate reference + partial candidates
 	$(PY) scripts/demo.py
 
+prove:     ## print the RAW pytest output behind one challenge's validation claim
+	$(PY) scripts/prove_one_challenge.py
+
+audit:     ## reproduce the release audit: clean-venv test suite + full pipeline
+	$(PY) -m pytest tests/
+	$(PY) -m veriforge generate
+	$(PY) -m veriforge replay
+
 serve:     ## start the dashboard on http://127.0.0.1:8000
 	$(PY) -m uvicorn web.server:app --port 8000
 

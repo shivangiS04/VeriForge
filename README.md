@@ -41,14 +41,14 @@ machine-generated version is committed at [`runs/<run_id>/REPORT.md`](runs).
 | --- | --- |
 | Tasks generated / validated / rejected | 6 / 6 / 0 |
 | Acceptance test functions (cases after parametrisation) | 95 (109) |
-| Cases failing on the untouched baseline | 73 |
+| Cases failing on the untouched baseline | 73 of 109 (67%) |
 | Pre-existing tests re-run against the references | 180 (30 × 6, all passing) |
 | Tasks whose repeat run matched exactly | 6 / 6 |
 | Mean pairwise similarity (max) | 0.051 (0.188), threshold 0.55 — 0 near-duplicates |
 | Distinct engineering categories / difficulties | 6 / 3 |
 | Repository files touched across the set | 9 |
 | End-to-end wall clock | ~20 s |
-| VeriForge's own test suite | 89 passing |
+| VeriForge's own test suite | 108 passing (89 + 19 added by the release audit) |
 
 | Task | Category | Difficulty | Cases | Fail on baseline | Pass on reference | Quality |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -192,8 +192,16 @@ valid. Every spec records its `prose_source`, so template output is never presen
 live model output. If a live call fails, the run degrades to template prose and says so
 in the artefact.
 
-Set `ANTHROPIC_API_KEY` to enable the live provider. Keys are stripped from the
-environment of every validation subprocess (`tests/test_validate.py` asserts this).
+Set `ANTHROPIC_API_KEY` to enable the live provider. Credential-shaped environment
+variables — an explicit list plus any name matching `KEY`/`TOKEN`/`SECRET`/`PASSWORD`/
+`CREDENTIAL`/`AUTH` — are removed from every validation subprocess, so generated and
+candidate code never sees them (`tests/test_validate.py` asserts this). That is a
+denylist applied to a real environment, not an allowlist inside a sandbox.
+
+**No live model call was exercised in the committed evidence**: no API key was available,
+so every stored artefact was produced by the offline deterministic provider and says so
+in its `prose_source` field. See [docs/AUDIT.md](docs/AUDIT.md) §4 for the full trace of
+which pipeline steps can and cannot involve a model.
 
 ---
 
@@ -204,12 +212,35 @@ python3 -m veriforge recipes /path/to/your/repo    # see what binds
 python3 -m veriforge generate /path/to/your/repo
 ```
 
-The ingestion and validation engines are repository-agnostic. The bundled recipe library
-is shape-matched: each recipe binds only when the exact source anchors it needs are
-present, so an unfamiliar repository yields *fewer* tasks rather than invalid ones — and
-the run's `rejected` table says precisely which recipes did not bind and why. Adding a
-recipe means implementing `bind`, `spec`, `patch` and `tests` in `veriforge/recipes/`;
-the validation, scoring, variation and packaging stages are generic.
+The ingestion, validation, scoring, variation, packaging and evaluation stages are
+repository-agnostic. **The recipe library is not**, and the boundary was measured rather
+than asserted:
+
+| Repository state | Recipes binding |
+| --- | --- |
+| Unmodified demo repository | 6 / 6 |
+| Package renamed `shopcart/` → `store/` | 6 / 6 |
+| Unrelated function appended to `pricing.py` | 6 / 6 |
+| One docstring line reworded *inside an anchored region* | 5 / 6 |
+| A method signature wrapped onto two lines | 5 / 6 |
+| An unrelated small Python repository | 0 / 6 |
+
+Recipes tolerate *structural* change — renaming, added code — because paths and symbols
+are genuinely discovered by analysis. They are coupled to the *verbatim text* of the
+regions they patch. So zero tasks on an unrelated repository is real coupling, not just
+strictness; what the design guarantees is that coupling fails **safely and per-recipe**:
+one stale anchor disables exactly one recipe and never emits an unvalidatable challenge.
+
+`veriforge recipes <path>` says exactly what is missing before you generate anything:
+
+```
+inventory_oversell       bug_fix                medium     no
+                         - shopcart/inventory.py: anchor occurs 0x (expected 1): 'def reserve(...'
+```
+
+Adding a recipe means implementing `bind`, `spec`, `patch` and `tests` in
+`veriforge/recipes/` plus declaring `required_roles`/`required_anchors` for the
+diagnostics; every other stage is generic.
 
 ---
 
@@ -218,15 +249,20 @@ the validation, scoring, variation and packaging stages are generic.
 These are stated plainly because the alternative is overclaiming.
 
 - **Isolation is process-level, not a security sandbox.** Snapshots are temporary
-  directories; commands run as subprocesses with a timeout, a scrubbed environment and a
-  fixed working directory. The original working tree is never executed against or
-  modified (`tests/test_validate.py` asserts this). Untrusted candidate patches from the
-  open internet should still be run in a container or VM.
+  directories; suites run as subprocesses under `sys.executable` with a timeout, a
+  credential-scrubbed environment and a fixed working directory. The original working
+  tree is never executed against or modified (`tests/test_validate.py` asserts this).
+  There is no filesystem, network or syscall confinement: a candidate patch can still
+  read your disk or open sockets. Untrusted submissions belong in a container or VM.
+  Ingested archives refuse link, absolute-path and `..` members, but that hardens
+  *extraction* only — it is not containment.
 - **Symbol-level analysis is Python-only.** Other languages are ingested, inventoried and
   hashed, but no recipes target them yet.
-- **The recipe library is shape-matched, not open-ended.** Six recipes ship. A repository
-  that matches none produces a run with zero challenges and an explicit rejection table —
-  honest, but not useful without new recipes.
+- **The recipe library is shape-matched, not open-ended.** Six recipes ship, each bound
+  to verbatim source anchors. A repository that matches none produces a run with zero
+  challenges and a rejection table naming every missing module and anchor — honest and
+  actionable, but not useful without new recipes. This is the single biggest limitation
+  of the current implementation.
 - **Generated prose is deterministic by default, not creative.** With `--provider
   anthropic` the narrative becomes model-authored and therefore stochastic. VeriForge
   guarantees deterministic *validation and replay of stored artefacts*, not deterministic
@@ -257,12 +293,37 @@ These are stated plainly because the alternative is overclaiming.
 | `veriforge/cli.py` | `python3 -m veriforge …` |
 | `web/` | FastAPI dashboard (no build step, vanilla JS) |
 | `fixtures/shopcart/` | The demo target repository: a Flask commerce API + 30 tests |
-| `tests/` | VeriForge's own suite — 89 tests |
+| `tests/` | VeriForge's own suite — 108 tests |
 | `demo/candidates/` | Deliberately partial solutions, for the evaluation demo |
 | `runs/` | Committed evidence from a real run |
+
+## Judge checklist
+
+| # | Deliverable | Where | Verified |
+| --- | --- | --- | --- |
+| 1 | Runnable source code | `veriforge/`, `web/`, `fixtures/shopcart/` | `make test` — 108 passing |
+| 2 | Setup and execution instructions | this README, `make help` | reproduced in a clean venv on pytest 9.2 / Flask 3.1 / FastAPI 0.165 |
+| 3 | Sample challenge packages | `runs/<run_id>/challenges/<TASK-ID>/` | 6 packages, each pinned to a commit + content hash |
+| 4 | Reference implementations | `…/reference/patch.json`, `patch.diff` | all 6 apply and pass: `make demo` |
+| 5 | Automated tests | `…/reference/tests/*.py` | 95 functions / 109 cases; 73 fail on baseline, 109 pass on reference |
+| 6 | Validation evidence | `runs/<run_id>/REPORT.md`, `validation.json` | `make prove` prints the raw pytest output |
+| 7 | Technical explanation | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/AUDIT.md](docs/AUDIT.md) | — |
+| 8 | Live demonstration instructions | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (90-second and 5-minute) | — |
+
+What is **implemented and executed in this repository**: the full pipeline, all five
+validation steps, deterministic replay, candidate evaluation, the dashboard, and the
+108-test suite — all reproduced from scratch in a clean virtualenv.
+What is **optional**: the live Anthropic prose provider (needs `ANTHROPIC_API_KEY`;
+**not exercised** in the committed evidence).
+What is **not present**: any organiser-supplied starter repository or task-interface
+specification — none was found in this workspace, so none was integrated against; see
+[docs/AUDIT.md](docs/AUDIT.md) §5 and [docs/CHALLENGE_PACKAGE.md](docs/CHALLENGE_PACKAGE.md).
 
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design, data model, decisions
+- [docs/AUDIT.md](docs/AUDIT.md) — independent reproduction, six defects found and fixed,
+  the measured generalisation boundary, and exactly what is model-generated
+- [docs/CHALLENGE_PACKAGE.md](docs/CHALLENGE_PACKAGE.md) — the challenge package schema
 - [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — a five-minute walkthrough
 - [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) — problem, solution, differentiation

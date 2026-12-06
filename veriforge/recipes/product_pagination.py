@@ -213,6 +213,8 @@ class ProductPaginationRecipe(Recipe):
     difficulty = "medium"
     title = "Paginate the product listing endpoint"
     scope = "~60 added lines across 2 files"
+    required_roles = {"catalog": "catalog.py", "api": "api.py"}
+    required_anchors = {"catalog": (CATALOG_OLD,), "api": (API_OLD,)}
 
     def bind(self, ctx: RepoContext) -> Optional[Binding]:
         catalog = next((m.path for m in ctx.source_modules() if m.path.endswith("catalog.py")), None)

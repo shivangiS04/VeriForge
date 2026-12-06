@@ -25,7 +25,28 @@ from .scoring import score_challenge
 from .validate import validate_challenge
 from .variation import analyse_variation, deduplicate
 
-RUNS_DIR = Path(__file__).resolve().parent.parent / "runs"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RUNS_DIR = REPO_ROOT / "runs"
+
+
+def portable_path(path: str) -> str:
+    """A path relative to the VeriForge checkout when it lives inside it.
+
+    Stored artefacts are part of the submission, so they must not carry the author's
+    home directory around. Paths outside the checkout stay absolute - there is nothing
+    portable to say about them.
+    """
+    resolved = Path(path).expanduser().resolve()
+    try:
+        return str(resolved.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(resolved)
+
+
+def absolute_source(path: str) -> str:
+    """Inverse of `portable_path`: resolve a stored source path for execution."""
+    candidate = Path(path)
+    return str(candidate if candidate.is_absolute() else (REPO_ROOT / candidate).resolve())
 STAGES = [
     "ingest", "analyze", "generate_tasks", "reference_solutions",
     "acceptance_tests", "validate", "score", "variation", "package",
@@ -74,6 +95,8 @@ def task_markdown(ch: Challenge) -> str:
 | **Difficulty** | {s.difficulty} |
 | **Estimated scope** | {s.estimated_scope} |
 | **Relevant modules** | {", ".join(f"`{m}`" for m in s.relevant_modules)} |
+| **Starting repository** | `{s.source_repository}` at commit `{s.source_git_commit or "n/a"}` |
+| **Repository content hash** | `{s.source_content_hash}` |
 
 ## Problem
 
@@ -165,13 +188,17 @@ def run_pipeline(
             continue
         binding = recipe.bind(ctx)
         if binding is None:
+            missing = recipe.missing_requirements(ctx)
             rejected.append({
                 "recipe": recipe.recipe_id, "stage": "bind",
-                "reason": "recipe did not match this repository's shape (required source "
-                          "anchors absent)",
+                "reason": "recipe did not match this repository's shape",
+                "missing_requirements": missing or ["binding preconditions not satisfied"],
             })
             continue
         ch = recipe.build(ctx, binding)
+        ch.spec.source_repository = ctx.name
+        ch.spec.source_git_commit = ctx.git_commit
+        ch.spec.source_content_hash = ctx.content_hash
         ch.spec = provider.refine_spec(ch.spec, ctx.summary())
         problems = _spec_quality_gate(ch)
         if problems:
@@ -284,8 +311,8 @@ def run_pipeline(
         "created_at": _now(),
         "veriforge_version": __version__,
         "source": {
-            "requested": source,
-            "resolved_root": ctx.root,
+            "requested": portable_path(source) if Path(source).exists() else source,
+            "resolved_root": portable_path(ctx.root),
             "name": ctx.name,
             "content_hash": ctx.content_hash,
             "git_commit": ctx.git_commit,

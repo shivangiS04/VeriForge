@@ -36,6 +36,29 @@ def test_manifest_records_full_provenance(run):
     assert cfg["repeats"] == 2
 
 
+def test_stored_artifacts_carry_no_machine_specific_paths(run):
+    """Committed evidence is part of the submission; it must not leak a home directory."""
+    import re
+    manifest, out = run
+    assert manifest["source"]["resolved_root"] == "fixtures/shopcart"
+    blob = ""
+    for path in out.rglob("*"):
+        if path.is_file() and path.suffix in (".json", ".md", ".diff", ".py"):
+            blob += path.read_text(errors="replace")
+    leaked = sorted(set(re.findall(r"/(?:Users|home)/[A-Za-z0-9._-]+", blob)))
+    assert leaked == [], f"machine-specific paths in stored artefacts: {leaked}"
+
+
+def test_replay_works_from_the_portable_stored_path(run):
+    """A relative stored source path must still resolve for replay."""
+    from veriforge.generate import absolute_source
+    manifest, out = run
+    repo = absolute_source(manifest["source"]["resolved_root"])
+    assert Path(repo).is_absolute() and Path(repo).exists()
+    res = replay_challenge(repo, load_challenge_dir(str(out), manifest["challenges"][0]["task_id"]))
+    assert res["evidence_reproduced"] is True
+
+
 def test_artifacts_are_written_for_every_task(run):
     manifest, out = run
     for c in manifest["challenges"]:
@@ -56,6 +79,20 @@ def test_candidate_bundle_holds_no_reference_material(run):
         blob = (cand / "TASK.md").read_text() + (cand / "task.json").read_text()
         assert "diff --git" not in blob
         assert "def test_" not in blob
+
+
+def test_every_challenge_package_pins_the_starting_repository_version(run):
+    """A challenge is only reproducible if it says which repository version it targets."""
+    import json
+    manifest, out = run
+    for c in manifest["challenges"]:
+        d = out / "challenges" / c["task_id"]
+        spec = json.loads((d / "candidate" / "task.json").read_text())
+        prov = json.loads((d / "provenance.json").read_text())
+        assert len(spec["source_content_hash"]) == 64
+        assert spec["source_content_hash"] == prov["repo_content_hash"]
+        assert spec["source_git_commit"] == prov["repo_git_commit"]
+        assert spec["source_content_hash"] in (d / "candidate" / "TASK.md").read_text()
 
 
 def test_run_level_reports_exist(run):

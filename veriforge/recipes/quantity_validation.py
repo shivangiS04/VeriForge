@@ -184,6 +184,8 @@ class QuantityValidationRecipe(Recipe):
     difficulty = "easy"
     title = "Validate cart item quantities before reserving inventory"
     scope = "~55 added lines in 1 file"
+    required_roles = {"cart": "cart.py"}
+    required_anchors = {"cart": (ADD_ITEM_OLD,)}
 
     def bind(self, ctx: RepoContext) -> Optional[Binding]:
         cart = next((m.path for m in ctx.source_modules() if m.path.endswith("cart.py")), None)

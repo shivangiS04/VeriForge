@@ -128,8 +128,11 @@ def write_markdown_report(run_dir: Path, manifest: Dict, variation: Dict, result
         lines += ["## Rejected candidates", "", "| Recipe/Task | Stage | Reason |",
                   "| --- | --- | --- |"]
         for r in manifest["rejected"]:
+            detail = r["reason"]
+            if r.get("missing_requirements"):
+                detail += ": " + "; ".join(r["missing_requirements"][:3])
             lines.append(f"| `{r.get('task_id') or r.get('recipe')}` | {r['stage']} | "
-                         f"{r['reason']} |")
+                         f"{detail} |")
         lines.append("")
 
     lines += [

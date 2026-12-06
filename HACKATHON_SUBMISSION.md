@@ -78,8 +78,9 @@ is a third verdict, `ENVIRONMENT_ERROR`, and is never counted as evidence.
 - **Dashboard** — FastAPI + vanilla JS, no build step: live pipeline, repository
   intelligence, challenge cards, a seven-tab evidence drawer, variation heatmap and the
   evaluation runner.
-- **89 tests of VeriForge itself**, including tests that prove the validator rejects
-  broken challenges.
+- **108 tests of VeriForge itself**, including tests that prove the validator rejects
+  broken challenges, that archive extraction cannot escape, and that credentials never
+  reach sandboxed code.
 
 ## 4 · What differentiates it
 
@@ -110,6 +111,15 @@ labelled `[prose-only … not machine-verified]`, a failed call degrades to temp
 and says so in the artefact, and every spec records its `prose_source`. Fixture output is
 never presented as live AI output.
 
+**We audited ourselves and published the result.** Before submitting, every headline
+number was recomputed from raw artefacts in a clean virtualenv on *newer* dependency
+versions (pytest 9.2, Flask 3.1, FastAPI 0.165), and the validator was attacked
+deliberately. Six genuine defects were found and fixed — including one real validation
+hole where a reference patch that **deleted** passing tests still satisfied the "no
+regressions" check, and one security hole where a crafted archive escaped extraction via
+a symlink member. All six are written up in [docs/AUDIT.md](docs/AUDIT.md) rather than
+quietly patched.
+
 **The factory is also an evaluation harness.** The artefacts that prove a challenge is
 real also grade a coding agent's attempt at it, and we ship two deliberately partial
 candidates to show the hidden suites discriminating.
@@ -123,7 +133,7 @@ tests). The machine-generated report is committed at `runs/<run_id>/REPORT.md`.
 | --- | --- |
 | Tasks generated / validated / rejected | **6 / 6 / 0** |
 | Acceptance test functions (cases) | **95 (109)** |
-| Cases failing on the untouched baseline | **73** |
+| Cases failing on the untouched baseline | **73 of 109 (67%)** |
 | Pre-existing tests re-run against references | **180** (30 × 6, all passing) |
 | Repeat runs matching exactly | **6 / 6** |
 | Mean pairwise similarity (max) | **0.051** (0.188) vs a 0.55 threshold |
@@ -131,7 +141,7 @@ tests). The machine-generated report is committed at `runs/<run_id>/REPORT.md`.
 | Categories / difficulties / files touched | **6 / 3 / 9** |
 | Distinct test scenario classes | **21** |
 | End-to-end wall clock | **~20 s** |
-| VeriForge's own test suite | **89 passing** |
+| VeriForge's own test suite | **108 passing** (89 + 19 from the release audit) |
 
 | Challenge | Category | Diff. | Cases | Fail → Pass | Regression | Quality |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -172,12 +182,24 @@ over a real repository is realistic.
 Stated here rather than discovered by a judge:
 
 - Isolation is process-level — separate temporary snapshots, subprocess timeouts, a
-  scrubbed environment, and the original tree is never executed against or modified. It
-  is **not a security sandbox**; untrusted public submissions belong in a container.
+  credential-scrubbed environment, and the original tree is never executed against or
+  modified. There is no filesystem, network or syscall confinement. It is **not a
+  security sandbox**; untrusted public submissions belong in a container.
 - Symbol-level analysis is Python-only. Other languages are ingested and inventoried but
   have no recipes.
-- The recipe library is shape-matched, not open-ended: six recipes ship, and a repository
-  matching none produces an empty run with an explicit rejection table.
+- The recipe library is shape-matched, not open-ended: six recipes ship, bound to
+  verbatim source anchors. Measured boundary — recipes survive a package rename and
+  unrelated added code (6/6 still bind), but a reworded docstring inside an anchored
+  region disables that one recipe (5/6), and an unrelated repository yields 0/6 with a
+  rejection table naming every missing module and anchor. This is the biggest
+  limitation; it is coupling, not merely strictness.
+- **No organiser-supplied starter repository, interface specification or task schema was
+  present in this workspace**, so none was integrated against. The pipeline accepts any
+  local path, Git URL or archive, and `docs/CHALLENGE_PACKAGE.md` documents the package
+  format so it can be mapped onto a required schema if one is published.
+- **No live model call was exercised in the committed evidence** — no API key was
+  available. Every stored artefact came from the offline deterministic provider and
+  records that in its `prose_source` field.
 - Deterministic validation and replay are guaranteed; deterministic *prose regeneration*
   under a live model is not, and we do not claim it.
 - Acceptance criteria are verified collectively by the hidden suite; there is no
@@ -191,14 +213,17 @@ Stated here rather than discovered by a judge:
 python3 -m pip install -r requirements.txt
 
 python3 scripts/demo.py                        # the whole pipeline with measured output
+python3 scripts/prove_one_challenge.py         # RAW pytest output behind one claim
 python3 -m veriforge generate                  # generate + validate + score + package
 python3 -m veriforge report                    # the machine-generated validation report
 python3 -m veriforge replay                    # re-execute stored artefacts
-python3 -m pytest tests/ -q                    # 89 tests of VeriForge itself
+python3 -m pytest tests/                       # 108 tests of VeriForge itself
 python3 -m uvicorn web.server:app --port 8000  # dashboard
 ```
 
 - [README.md](README.md) — installation, commands, layout, limitations
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design and decisions
 - [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — the five-minute walkthrough
+- [docs/AUDIT.md](docs/AUDIT.md) — independent reproduction and the six fixed defects
+- [docs/CHALLENGE_PACKAGE.md](docs/CHALLENGE_PACKAGE.md) — challenge package schema
 - `runs/<run_id>/` — committed evidence from a real run

@@ -136,7 +136,10 @@ comparison (step 4) exact.
 
 Regression detection compares outcome *maps*, not counts: a test that passed on the
 baseline and fails on the reference is a regression; a test that was already failing is
-not held against the challenge.
+not held against the challenge. A baseline-passing test that is **absent** from the
+reference run is also a regression — deleting or renaming an inconvenient test must never
+be a way to satisfy "no regressions" (this was a real hole, found and fixed during the
+release audit; see [AUDIT.md](AUDIT.md) D3).
 
 **Environment failures are a third verdict.** Timeouts, collection errors, a missing
 pytest, or a generated suite that requires an unavailable fixture produce
@@ -240,11 +243,13 @@ verdicts, each paired with a text label so colour never carries meaning alone.
 | --- | --- |
 | Generated or candidate code runs on the host | Separate temporary snapshots; the original tree is never executed against or written to |
 | Runaway execution | Per-suite subprocess timeout, surfaced as `ENVIRONMENT_ERROR` |
-| Secret leakage into generated code | Provider API keys stripped from every subprocess environment |
+| Secret leakage into generated code | Explicit key list **plus** any credential-shaped variable name (`KEY`/`TOKEN`/`SECRET`/`PASSWORD`/`CREDENTIAL`/`AUTH`) removed from every subprocess environment |
 | Secrets ingested from the target repository | Secret-pattern files excluded from the walk before they are read |
-| Archive path traversal | Every member checked to resolve inside the destination |
+| Archive path traversal | Absolute names and `..` rejected; **link, hardlink and device members refused outright** (a symlink member plus a file written through it defeats a name-only check); `tarfile` `filter="data"` as a second guard on Python 3.12+ |
 | Patch path traversal | Every patch path resolved and checked against the workspace root |
-| Shell injection | No shell. Every subprocess is an argument list |
+| Shell injection | No shell, no `eval`/`exec`. Every subprocess is an argument list |
+| Git URL injection (`ext::sh -c …`, `--upload-pack=…`) | Clone is reachable only through an `https://`/`git@`/`ssh://` scheme allowlist |
+| Validating against the wrong interpreter | Suites run under `sys.executable`, not whatever `python3` resolves to on PATH |
 | Candidate-file path traversal via the API | Dashboard reduces the name with `Path(...).name` before lookup |
 
 **This is not a sandbox**, and the README says so. For untrusted submissions at scale the

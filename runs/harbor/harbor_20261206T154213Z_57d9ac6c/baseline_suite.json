@@ -1,0 +1,16 @@
+{
+  "command": "python -m pytest tests  (inside veriforge-env:d02c1bee5746f18d, network disabled)",
+  "image": {
+    "tag": "veriforge-env:d02c1bee5746f18d",
+    "image_id": "sha256:c1d612b7b9fa87c9c455683428807fdbc380a22744c0cc74acad835209c5359f",
+    "size_bytes": 84960389
+  },
+  "exitstatus": 0,
+  "outcomes": {
+    "passed": 2434,
+    "xfailed": 1,
+    "skipped": 24
+  },
+  "collect_errors": [],
+  "ok": true
+}

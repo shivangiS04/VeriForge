@@ -1,0 +1,692 @@
+{
+  "count_requested": 5,
+  "proposals": 19,
+  "selected": [
+    "P01-command_aliases",
+    "P03-duration_param_type",
+    "P04-response_files",
+    "P05-help_examples",
+    "P02-mutually_exclusive_options"
+  ],
+  "funnel": {
+    "selected": 5,
+    "duplicate": 3,
+    "implementability": 1,
+    "novelty": 9,
+    "scope": 1
+  },
+  "selected_pairwise_similarity": [
+    {
+      "a": "P01-command_aliases",
+      "b": "P03-duration_param_type",
+      "integration_overlap": 0.0,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.25,
+      "text_similarity": 0.0,
+      "combined": 0.037
+    },
+    {
+      "a": "P01-command_aliases",
+      "b": "P04-response_files",
+      "integration_overlap": 0.125,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.429,
+      "text_similarity": 0.0,
+      "combined": 0.108
+    },
+    {
+      "a": "P01-command_aliases",
+      "b": "P05-help_examples",
+      "integration_overlap": 0.125,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.143,
+      "text_similarity": 0.024,
+      "combined": 0.068
+    },
+    {
+      "a": "P01-command_aliases",
+      "b": "P02-mutually_exclusive_options",
+      "integration_overlap": 0.125,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.429,
+      "text_similarity": 0.025,
+      "combined": 0.111
+    },
+    {
+      "a": "P03-duration_param_type",
+      "b": "P04-response_files",
+      "integration_overlap": 0.0,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.111,
+      "text_similarity": 0.0,
+      "combined": 0.017
+    },
+    {
+      "a": "P03-duration_param_type",
+      "b": "P05-help_examples",
+      "integration_overlap": 0.0,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.143,
+      "text_similarity": 0.0,
+      "combined": 0.021
+    },
+    {
+      "a": "P03-duration_param_type",
+      "b": "P02-mutually_exclusive_options",
+      "integration_overlap": 0.0,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.25,
+      "text_similarity": 0.0,
+      "combined": 0.037
+    },
+    {
+      "a": "P04-response_files",
+      "b": "P05-help_examples",
+      "integration_overlap": 0.143,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.143,
+      "text_similarity": 0.0,
+      "combined": 0.071
+    },
+    {
+      "a": "P04-response_files",
+      "b": "P02-mutually_exclusive_options",
+      "integration_overlap": 0.333,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.429,
+      "text_similarity": 0.0,
+      "combined": 0.181
+    },
+    {
+      "a": "P05-help_examples",
+      "b": "P02-mutually_exclusive_options",
+      "integration_overlap": 0.143,
+      "same_behaviour_class": false,
+      "same_category": false,
+      "interaction_overlap": 0.0,
+      "text_similarity": 0.026,
+      "combined": 0.053
+    }
+  ],
+  "similarity_threshold": 0.5,
+  "weights": {
+    "feasibility": 0.25,
+    "novelty": 0.2,
+    "relevance": 0.15,
+    "testability": 0.2,
+    "distinctness": 0.2
+  },
+  "complete": true,
+  "decisions": [
+    {
+      "proposal_id": "P01-command_aliases",
+      "capability_id": "command_aliases",
+      "title": "First-class command aliases",
+      "status": "selected",
+      "stage": "selected",
+      "reason": "passed every gate",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {
+          "command aliases": [
+            "docs/extending-click.md:73",
+            "docs/contrib.md:32"
+          ],
+          "AliasedGroup": [
+            "docs/extending-click.md:89",
+            "tests/test_commands.py:330",
+            "tests/typing/typing_aliased_group.py:10"
+          ]
+        },
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": true,
+          "recipe_id": "command_aliases",
+          "problems": [],
+          "reason": "binds to the baseline source",
+          "files": 1,
+          "lines_added": 71,
+          "lines_removed": 3,
+          "tests": 17,
+          "mutants": 4
+        }
+      },
+      "score": 1.0,
+      "components": {
+        "feasibility": 1.0,
+        "novelty": 1.0,
+        "relevance": 1.0,
+        "testability": 1.0,
+        "distinctness": 1
+      },
+      "rank": 1
+    },
+    {
+      "proposal_id": "P02-mutually_exclusive_options",
+      "capability_id": "mutually_exclusive_options",
+      "title": "Mutually exclusive parameter groups",
+      "status": "selected",
+      "stage": "selected",
+      "reason": "passed every gate",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {},
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": true,
+          "recipe_id": "mutually_exclusive_options",
+          "problems": [],
+          "reason": "binds to the baseline source",
+          "files": 1,
+          "lines_added": 52,
+          "lines_removed": 0,
+          "tests": 14,
+          "mutants": 4
+        }
+      },
+      "score": 0.9338,
+      "components": {
+        "feasibility": 1.0,
+        "novelty": 1.0,
+        "relevance": 0.8,
+        "testability": 1.0,
+        "distinctness": 0.819
+      },
+      "rank": 5
+    },
+    {
+      "proposal_id": "P03-duration_param_type",
+      "capability_id": "duration_param_type",
+      "title": "Duration parameter type",
+      "status": "selected",
+      "stage": "selected",
+      "reason": "passed every gate",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {},
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": true,
+          "recipe_id": "duration_param_type",
+          "problems": [],
+          "reason": "binds to the baseline source",
+          "files": 2,
+          "lines_added": 123,
+          "lines_removed": 0,
+          "tests": 13,
+          "mutants": 4
+        }
+      },
+      "score": 0.9626,
+      "components": {
+        "feasibility": 1.0,
+        "novelty": 1.0,
+        "relevance": 0.8,
+        "testability": 1.0,
+        "distinctness": 0.963
+      },
+      "rank": 2
+    },
+    {
+      "proposal_id": "P04-response_files",
+      "capability_id": "response_files",
+      "title": "Response files for command-line arguments",
+      "status": "selected",
+      "stage": "selected",
+      "reason": "passed every gate",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {},
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": true,
+          "recipe_id": "response_files",
+          "problems": [],
+          "reason": "binds to the baseline source",
+          "files": 1,
+          "lines_added": 74,
+          "lines_removed": 0,
+          "tests": 13,
+          "mutants": 4
+        }
+      },
+      "score": 0.9484,
+      "components": {
+        "feasibility": 1.0,
+        "novelty": 1.0,
+        "relevance": 0.8,
+        "testability": 1.0,
+        "distinctness": 0.892
+      },
+      "rank": 3
+    },
+    {
+      "proposal_id": "P05-help_examples",
+      "capability_id": "help_examples",
+      "title": "Usage examples section in help",
+      "status": "selected",
+      "stage": "selected",
+      "reason": "passed every gate",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {},
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": true,
+          "recipe_id": "help_examples",
+          "problems": [],
+          "reason": "binds to the baseline source",
+          "files": 1,
+          "lines_added": 37,
+          "lines_removed": 0,
+          "tests": 11,
+          "mutants": 4
+        }
+      },
+      "score": 0.9458,
+      "components": {
+        "feasibility": 1.0,
+        "novelty": 1.0,
+        "relevance": 0.8,
+        "testability": 0.95,
+        "distinctness": 0.929
+      },
+      "rank": 4
+    },
+    {
+      "proposal_id": "P06-dependent_options",
+      "capability_id": "dependent_options",
+      "title": "Dependent (required-together) options",
+      "status": "rejected",
+      "stage": "duplicate",
+      "reason": "near-duplicate of selected P02-mutually_exclusive_options (behavioural similarity 0.733 >= 0.5)",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {
+          "requires": [
+            "docs/utils.md:347",
+            "docs/unicode-support.md:53",
+            "docs/quickstart.md:31",
+            "docs/standalone-apps-briefcase.md:80",
+            "docs/standalone-apps-nuitka.md:83",
+            "docs/entry-points.md:53",
+            "tests/test_basic.py:192",
+            "tests/test_termui.py:1318",
+            "tests/test_options.py:2083"
+          ]
+        },
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": false,
+          "reason": "no verified implementation strategy available (no feature recipe; LLM synthesis not enabled for this run)"
+        },
+        "similarity": {
+          "integration_overlap": 0.6,
+          "same_behaviour_class": true,
+          "same_category": true,
+          "interaction_overlap": 0.8,
+          "text_similarity": 0.032,
+          "combined": 0.733
+        }
+      },
+      "score": 0.4434,
+      "components": {
+        "feasibility": 0.0,
+        "novelty": 1.0,
+        "relevance": 1.0,
+        "testability": 0.2,
+        "distinctness": 0.267
+      },
+      "rank": 8
+    },
+    {
+      "proposal_id": "P07-command_prefix_matching",
+      "capability_id": "command_prefix_matching",
+      "title": "Unique-prefix command matching",
+      "status": "rejected",
+      "stage": "duplicate",
+      "reason": "near-duplicate of selected P01-command_aliases (behavioural similarity 0.607 >= 0.5)",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {
+          "AliasedGroup": [
+            "docs/extending-click.md:89",
+            "tests/test_commands.py:330",
+            "tests/typing/typing_aliased_group.py:10"
+          ],
+          "prefix": [
+            "docs/commands-and-groups.md:268",
+            "docs/extending-click.md:83",
+            "docs/options.md:67",
+            "docs/documentation.md:82",
+            "docs/prompts.md:129",
+            "tests/test_parser.py:22",
+            "tests/test_shell_completion.py:160",
+            "tests/test_termui.py:704",
+            "tests/test_options.py:21",
+            "tests/test_info_dict.py:268",
+            "tests/test_commands.py:615",
+            "tests/test_compat.py:254",
+            "tests/test_formatting.py:440",
+            "tests/test_context.py:752",
+            "tests/test_defaults.py:418",
+            "tests/test_types/test_Path.py:38"
+          ]
+        },
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": false,
+          "reason": "no verified implementation strategy available (no feature recipe; LLM synthesis not enabled for this run)"
+        },
+        "similarity": {
+          "integration_overlap": 0.333,
+          "same_behaviour_class": true,
+          "same_category": true,
+          "interaction_overlap": 0.6,
+          "text_similarity": 0.0,
+          "combined": 0.607
+        }
+      },
+      "score": 0.4586,
+      "components": {
+        "feasibility": 0.0,
+        "novelty": 1.0,
+        "relevance": 1.0,
+        "testability": 0.15,
+        "distinctness": 0.393
+      },
+      "rank": 7
+    },
+    {
+      "proposal_id": "P08-bytesize_param_type",
+      "capability_id": "bytesize_param_type",
+      "title": "Byte-size parameter type",
+      "status": "rejected",
+      "stage": "duplicate",
+      "reason": "near-duplicate of selected P03-duration_param_type (behavioural similarity 0.734 >= 0.5)",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {},
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": false,
+          "reason": "no verified implementation strategy available (no feature recipe; LLM synthesis not enabled for this run)"
+        },
+        "similarity": {
+          "integration_overlap": 0.6,
+          "same_behaviour_class": true,
+          "same_category": true,
+          "interaction_overlap": 0.8,
+          "text_similarity": 0.037,
+          "combined": 0.734
+        }
+      },
+      "score": 0.4132,
+      "components": {
+        "feasibility": 0.0,
+        "novelty": 1.0,
+        "relevance": 0.8,
+        "testability": 0.2,
+        "distinctness": 0.266
+      },
+      "rank": 9
+    },
+    {
+      "proposal_id": "P09-path_suffix_filter",
+      "capability_id": "path_suffix_filter",
+      "title": "File-extension constraints for Path",
+      "status": "rejected",
+      "stage": "implementability",
+      "reason": "no verified implementation strategy available (no feature recipe; LLM synthesis not enabled for this run)",
+      "evidence": {
+        "baseline_api_hits": {},
+        "doc_mentions": {
+          "extension": [
+            "docs/conf.py:15",
+            "docs/testing.md:242",
+            "docs/contrib.md:13",
+            "tests/typing/typing_path.py:4",
+            "tests/typing/typing_confirmation_option.py:3",
+            "tests/typing/typing_help_option.py:1",
+            "tests/typing/typing_options.py:3",
+            "tests/typing/typing_group_kw_options.py:1",
+            "tests/typing/typing_aliased_group.py:5",
+            "tests/typing/typing_edit.py:3",
+            "tests/typing/typing_simple_example.py:3",
+            "tests/typing/typing_progressbar.py:3",
+            "tests/typing/typing_version_option.py:5",
+            "tests/typing/typing_password_option.py:3",
+            "tests/typing/typing_prompt.py:1"
+          ]
+        },
+        "upstream_ref": "main@08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "upstream_api_hits": [],
+        "implementation": {
+          "binds": false,
+          "reason": "no verified implementation strategy available (no feature recipe; LLM synthesis not enabled for this run)"
+        }
+      },
+      "score": 0.575,
+      "components": {
+        "feasibility": 0.0,
+        "novelty": 1.0,
+        "relevance": 1.0,
+        "testability": 0.2,
+        "distinctness": 0.925
+      },
+      "rank": 6
+    },
+    {
+      "proposal_id": "P10-deprecation_markers",
+      "capability_id": "deprecation_markers",
+      "title": "Deprecation markers for commands and options",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "deprecated": [
+            "parameter core.Command.__init__(deprecated=...)",
+            "attribute core.Command.deprecated",
+            "parameter core.Parameter.__init__(deprecated=...)"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P11-hidden_commands",
+      "capability_id": "hidden_commands",
+      "title": "Hidden commands and options",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "hidden": [
+            "parameter _termui_impl.ProgressBar.__init__(hidden=...)",
+            "attribute _termui_impl.ProgressBar.hidden",
+            "parameter core.Command.__init__(hidden=...)"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P12-envvar_defaults",
+      "capability_id": "envvar_defaults",
+      "title": "Environment-variable values for options",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "envvar": [
+            "parameter core.Parameter.__init__(envvar=...)",
+            "attribute core.Parameter.envvar"
+          ],
+          "auto_envvar_prefix": [
+            "parameter core.Context.__init__(auto_envvar_prefix=...)",
+            "attribute core.Context.auto_envvar_prefix"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P13-show_defaults",
+      "capability_id": "show_defaults",
+      "title": "Show default values in help",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "show_default": [
+            "parameter core.Context.__init__(show_default=...)",
+            "attribute core.Context.show_default",
+            "parameter core.Option.__init__(show_default=...)"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P14-case_insensitive_choices",
+      "capability_id": "case_insensitive_choices",
+      "title": "Case-insensitive choices",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "case_sensitive": [
+            "parameter types.Choice.__init__(case_sensitive=...)",
+            "attribute types.Choice.case_sensitive"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P15-command_chaining",
+      "capability_id": "command_chaining",
+      "title": "Chained subcommands",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "chain": [
+            "parameter core.Group.__init__(chain=...)",
+            "attribute core.Group.chain"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P16-config_default_map",
+      "capability_id": "config_default_map",
+      "title": "Defaults from configuration mappings",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "default_map": [
+            "parameter core.Context.__init__(default_map=...)",
+            "attribute core.Context.default_map"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P17-cli_introspection",
+      "capability_id": "cli_introspection",
+      "title": "Machine-readable CLI description",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "to_info_dict": [
+            "method core.Context.to_info_dict",
+            "method core.Command.to_info_dict",
+            "method core.Group.to_info_dict"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P18-command_suggestions",
+      "capability_id": "command_suggestions",
+      "title": "'Did you mean' suggestions",
+      "status": "rejected",
+      "stage": "novelty",
+      "reason": "already implemented at the baseline",
+      "evidence": {
+        "api_identifiers_found": {
+          "possibilities": [
+            "parameter exceptions.NoSuchOption.__init__(possibilities=...)",
+            "attribute exceptions.NoSuchOption.possibilities",
+            "parameter exceptions.NoSuchCommand.__init__(possibilities=...)"
+          ]
+        }
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    },
+    {
+      "proposal_id": "P19-note_core_2333",
+      "capability_id": "note_core_2333",
+      "title": "Address XXX note in src/click/core.py:2333",
+      "status": "rejected",
+      "stage": "scope",
+      "reason": "out of scope: defect / maintenance work, not feature development",
+      "evidence": {
+        "kind": "defect",
+        "text": "Address XXX note in src/click/core.py:2333 Fix the issue described by the XXX comment: The default historically embed two concepts:"
+      },
+      "score": null,
+      "components": {},
+      "rank": null
+    }
+  ]
+}

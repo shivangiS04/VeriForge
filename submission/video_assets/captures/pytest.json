@@ -1,0 +1,5 @@
+{
+ "cmd": "python3 -m pytest tests -q",
+ "out": "........                                                                 [100%]\n152 passed in 45.04s\n",
+ "exit": 0
+}

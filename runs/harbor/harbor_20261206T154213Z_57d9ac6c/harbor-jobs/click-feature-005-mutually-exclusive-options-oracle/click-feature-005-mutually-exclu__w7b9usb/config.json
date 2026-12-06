@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "<repo>/datasets/veriforge/click-feature-005-mutually-exclusive-options"
+    },
+    "trial_name": "click-feature-005-mutually-exclu__w7b9usb",
+    "trials_dir": "<repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-005-mutually-exclusive-options-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "efbd3502-0c4a-479b-8074-fe93fb0a6e31"
+}

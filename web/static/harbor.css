@@ -1,0 +1,17 @@
+main.single { display: block; max-width: 1280px; margin: 0 auto; }
+.field.compact { margin: 0; min-width: 260px; }
+table.hx { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.hx th, table.hx td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border, #2a2f3a); vertical-align: top; }
+table.hx th { color: var(--text-3, #8a93a6); font-weight: 600; font-size: 12px; }
+table.hx tr.click { cursor: pointer; }
+table.hx tr.click:hover td { background: rgba(127, 127, 127, .08); }
+.ok { color: #3fb950; font-weight: 600; }
+.bad { color: #f85149; font-weight: 600; }
+.muted { color: var(--text-3, #8a93a6); }
+.pill { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; border: 1px solid var(--border, #2a2f3a); margin: 1px 2px; }
+.pill.local { border-color: #2370cd; }
+.pill.harbor { border-color: #a371f7; }
+pre.file { white-space: pre; overflow: auto; max-height: 70vh; font-size: 12px; padding: 12px; background: rgba(0, 0, 0, .25); border-radius: 6px; }
+.tree { font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.6; }
+.tree a { cursor: pointer; text-decoration: underline dotted; }
+.sim { display: inline-block; min-width: 42px; text-align: center; border-radius: 4px; padding: 1px 4px; }

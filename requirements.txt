@@ -17,3 +17,6 @@ httpx>=0.24; python_version < "4"
 
 # Demo target repository (fixtures/shopcart) - only needed to run its own tests
 Flask>=2.3
+
+# Harbor (v0.25.x) is NOT installed here: it needs Python >= 3.12 and lives in its own
+# virtualenv (.venv-harbor) so it cannot disturb these dependencies. `make harbor-setup`.

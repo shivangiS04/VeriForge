@@ -1,0 +1,185 @@
+{
+  "changed_symbols": {
+    "src/click/core.py": {
+      "added": [
+        "Command._check_mutually_exclusive"
+      ],
+      "modified": [
+        "Command",
+        "Command.__init__",
+        "Command.parse_args"
+      ]
+    }
+  },
+  "candidate_files": [
+    "tests/test_abort_interrupt.py",
+    "tests/test_arguments.py",
+    "tests/test_basic.py",
+    "tests/test_chain.py",
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py",
+    "tests/test_context.py",
+    "tests/test_custom_classes.py",
+    "tests/test_defaults.py",
+    "tests/test_deprecations.py",
+    "tests/test_formatting.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_options.py",
+    "tests/test_parser.py",
+    "tests/test_shell_completion.py",
+    "tests/test_stream_lifecycle.py",
+    "tests/test_termui.py",
+    "tests/test_testing.py",
+    "tests/test_types/test_Path.py",
+    "tests/test_utils/test_confirm.py",
+    "tests/test_utils/test_echo.py",
+    "tests/test_utils/test_open_file.py",
+    "tests/test_utils/test_prompt.py"
+  ],
+  "rationale": {
+    "tests/test_abort_interrupt.py": [
+      "command",
+      "core"
+    ],
+    "tests/test_arguments.py": [
+      "Command",
+      "command"
+    ],
+    "tests/test_basic.py": [
+      "Command",
+      "command"
+    ],
+    "tests/test_chain.py": [
+      "command"
+    ],
+    "tests/test_command_decorators.py": [
+      "Command",
+      "command"
+    ],
+    "tests/test_commands.py": [
+      "Command",
+      "command",
+      "core",
+      "parse_args"
+    ],
+    "tests/test_context.py": [
+      "Command",
+      "command",
+      "core"
+    ],
+    "tests/test_custom_classes.py": [
+      "Command",
+      "command"
+    ],
+    "tests/test_defaults.py": [
+      "Command",
+      "command",
+      "core"
+    ],
+    "tests/test_deprecations.py": [
+      "Command",
+      "core"
+    ],
+    "tests/test_formatting.py": [
+      "Command",
+      "command"
+    ],
+    "tests/test_info_dict.py": [
+      "<invariant>",
+      "Command",
+      "command"
+    ],
+    "tests/test_normalization.py": [
+      "command"
+    ],
+    "tests/test_options.py": [
+      "Command",
+      "command"
+    ],
+    "tests/test_parser.py": [
+      "Command"
+    ],
+    "tests/test_shell_completion.py": [
+      "Command",
+      "core"
+    ],
+    "tests/test_stream_lifecycle.py": [
+      "command"
+    ],
+    "tests/test_termui.py": [
+      "command"
+    ],
+    "tests/test_testing.py": [
+      "command"
+    ],
+    "tests/test_types/test_Path.py": [
+      "Command"
+    ],
+    "tests/test_utils/test_confirm.py": [
+      "Command",
+      "command"
+    ],
+    "tests/test_utils/test_echo.py": [
+      "command"
+    ],
+    "tests/test_utils/test_open_file.py": [
+      "command"
+    ],
+    "tests/test_utils/test_prompt.py": [
+      "command"
+    ],
+    "tests/test_imports.py": [
+      "<invariant>"
+    ]
+  },
+  "pass_to_pass_per_file": {
+    "tests/test_abort_interrupt.py": 8,
+    "tests/test_arguments.py": 116,
+    "tests/test_basic.py": 109,
+    "tests/test_chain.py": 15,
+    "tests/test_command_decorators.py": 9,
+    "tests/test_commands.py": 104,
+    "tests/test_context.py": 30,
+    "tests/test_custom_classes.py": 6,
+    "tests/test_defaults.py": 46,
+    "tests/test_deprecations.py": 28,
+    "tests/test_formatting.py": 37,
+    "tests/test_imports.py": 1,
+    "tests/test_info_dict.py": 38,
+    "tests/test_normalization.py": 3,
+    "tests/test_options.py": 676,
+    "tests/test_parser.py": 7,
+    "tests/test_shell_completion.py": 58,
+    "tests/test_stream_lifecycle.py": 24,
+    "tests/test_termui.py": 259,
+    "tests/test_testing.py": 44,
+    "tests/test_types/test_Path.py": 9,
+    "tests/test_utils/test_confirm.py": 2,
+    "tests/test_utils/test_echo.py": 6,
+    "tests/test_utils/test_open_file.py": 11,
+    "tests/test_utils/test_prompt.py": 9
+  },
+  "excluded_skipped_or_xfail": 25,
+  "regressions": [],
+  "baseline_feature_outcomes": {
+    "tests/test_mutually_exclusive_options.py::test_default_map_values_do_not_count_as_supplied": "failed",
+    "tests/test_mutually_exclusive_options.py::test_defaults_do_not_count_as_supplied": "failed",
+    "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied": "failed",
+    "tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs": "failed",
+    "tests/test_mutually_exclusive_options.py::test_groups_are_independent": "failed",
+    "tests/test_mutually_exclusive_options.py::test_help_still_works": "failed",
+    "tests/test_mutually_exclusive_options.py::test_members_listed_in_declaration_order": "failed",
+    "tests/test_mutually_exclusive_options.py::test_normalised_groups_attribute": "failed",
+    "tests/test_mutually_exclusive_options.py::test_positional_arguments_can_be_members": "failed",
+    "tests/test_mutually_exclusive_options.py::test_single_member_group_rejected": "failed",
+    "tests/test_mutually_exclusive_options.py::test_two_members_supplied_is_a_usage_error": "failed",
+    "tests/test_mutually_exclusive_options.py::test_unknown_parameter_name_rejected": "failed",
+    "tests/test_mutually_exclusive_options.py::test_unsupplied_members_are_not_named": "failed",
+    "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args0]": "failed",
+    "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args1]": "failed",
+    "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args2]": "failed",
+    "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args3]": "failed"
+  }
+}

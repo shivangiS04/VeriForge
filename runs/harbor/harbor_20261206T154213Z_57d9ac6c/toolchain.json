@@ -1,0 +1,14 @@
+{
+  "harbor": {
+    "harbor_version": "0.25.0",
+    "ok": true,
+    "required": "0.25.x",
+    "harbor_bin": "<repo>/.venv-harbor/bin/harbor",
+    "harbor_python": "Python 3.12.2",
+    "package_location": "<repo>/.venv-harbor/lib/python3.12/site-packages"
+  },
+  "docker_server": "29.5.2",
+  "docker_client": "/opt/homebrew/Cellar/docker/29.10.1/bin/docker",
+  "veriforge": "1.0.0",
+  "factory": "2.0.0"
+}

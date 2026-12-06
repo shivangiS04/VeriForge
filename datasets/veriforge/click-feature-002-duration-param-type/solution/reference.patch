@@ -1,0 +1,157 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..f82e205 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,126 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++
++
++#: Duration units from largest to smallest; each may appear once, in this order.
++_DURATION_UNITS: dict[str, timedelta] = {
++    "w": timedelta(weeks=1),
++    "d": timedelta(days=1),
++    "h": timedelta(hours=1),
++    "m": timedelta(minutes=1),
++    "s": timedelta(seconds=1),
++    "ms": timedelta(milliseconds=1),
++}
++_DURATION_ORDER = tuple(_DURATION_UNITS)
++_DURATION_NUMBER = r"(?:\d+(?:\.\d+)?|\.\d+)"
++_DURATION_BARE_RE = re.compile(_DURATION_NUMBER)
++_DURATION_COMPONENT_RE = re.compile(
++    rf"({_DURATION_NUMBER})(ms|w|d|h|m|s)", re.IGNORECASE
++)
++_DURATION_FULL_RE = re.compile(
++    rf"(?:{_DURATION_NUMBER}(?:ms|w|d|h|m|s))+", re.IGNORECASE
++)
++
++
++class Duration(ParamType[timedelta]):
++    """Convert human-friendly durations such as ``90s``, ``15m``, ``1h30m`` or
++    ``1.5d`` into :class:`datetime.timedelta` objects.
++
++    A bare number is a number of seconds. Otherwise the value is one or more
++    ``<number><unit>`` components with the units ``w``, ``d``, ``h``, ``m``,
++    ``s`` and ``ms`` (case-insensitive), each used at most once and from the
++    largest to the smallest unit.
++
++    :param min: Smallest accepted duration (inclusive), or ``None``.
++    :param max: Largest accepted duration (inclusive), or ``None``.
++    """
++
++    name = "duration"
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        info_dict = t.cast(DurationInfoDict, super().to_info_dict())
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    @staticmethod
++    def _parse(value: t.Any) -> timedelta | None:
++        if isinstance(value, bool):
++            return None
++
++        if isinstance(value, (int, float)):
++            return timedelta(seconds=value) if value >= 0 else None
++
++        if not isinstance(value, str):
++            return None
++
++        text = value.strip()
++
++        if _DURATION_BARE_RE.fullmatch(text):
++            return timedelta(seconds=float(text))
++
++        if not _DURATION_FULL_RE.fullmatch(text):
++            return None
++
++        total = timedelta()
++        last = -1
++
++        for number, unit in _DURATION_COMPONENT_RE.findall(text):
++            position = _DURATION_ORDER.index(unit.lower())
++
++            if position <= last:
++                return None
++
++            last = position
++            total += float(number) * _DURATION_UNITS[unit.lower()]
++
++        return total
++
++    def _describe_range(self) -> str:
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        result = value if isinstance(value, timedelta) else self._parse(value)
++
++        if result is None:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value), param, ctx
++            )
++
++        if (self.min is not None and result < self.min) or (
++            self.max is not None and result > self.max
++        ):
++            self.fail(
++                _("{value!r} is not in the range {range}.").format(
++                    value=value, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange

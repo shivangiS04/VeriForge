@@ -1,0 +1,41 @@
+{
+  "target_id": "click",
+  "repository": "pallets/click",
+  "repository_url": "https://github.com/pallets/click",
+  "repository_version": "8.5.1",
+  "base_commit": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+  "license": "BSD-3-Clause",
+  "approval": "Organiser-approved baseline for the Innodata AI Hackathon 2026, Track 1 (Coding Task Factory): Click 8.5.1, full SHA as supplied in the participant guide.",
+  "package_name": "click",
+  "package_dir": "src/click",
+  "tests_dir": "tests",
+  "upstream_ref": "main",
+  "runtime": {
+    "python_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "python_image_note": "python:3.12-slim multi-arch index digest, Python 3.12.16, pulled 2026-12-06",
+    "system_packages": ["git", "ca-certificates", "less"],
+    "system_packages_note": "less is required by tests/test_utils/test_echo_via_pager.py (24 upstream tests fail without a pager binary)",
+    "python_packages": [
+      "pytest==9.2.0",
+      "iniconfig==2.3.1",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "Pygments==2.21.0",
+      "flit_core==3.12.0"
+    ],
+    "workdir": "/app",
+    "agent_user": "agent",
+    "agent_uid": 1000
+  },
+  "invariant_tests": ["tests/test_imports.py", "tests/test_info_dict.py"],
+  "invariant_tests_note": "Package-wide contracts: the import allowlist and the exact to_info_dict() output. Always part of pass_to_pass.",
+  "harbor": {
+    "dataset_org": "veriforge",
+    "task_prefix": "click-feature",
+    "agent_timeout_sec": 3600.0,
+    "verifier_timeout_sec": 900.0,
+    "build_timeout_sec": 1200.0,
+    "cpus": 2,
+    "memory_mb": 4096
+  }
+}

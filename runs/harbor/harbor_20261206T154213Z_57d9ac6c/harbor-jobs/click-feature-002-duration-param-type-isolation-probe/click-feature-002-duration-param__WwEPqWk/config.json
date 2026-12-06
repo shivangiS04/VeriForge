@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "<repo>/datasets/veriforge/click-feature-002-duration-param-type"
+    },
+    "trial_name": "click-feature-002-duration-param__WwEPqWk",
+    "trials_dir": "<repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-002-duration-param-type-isolation-probe",
+    "agent": {
+        "name": "veriforge_probe:IsolationProbeAgent"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f1120b00-f3ee-487f-b9ad-9b9a8d7af55f"
+}

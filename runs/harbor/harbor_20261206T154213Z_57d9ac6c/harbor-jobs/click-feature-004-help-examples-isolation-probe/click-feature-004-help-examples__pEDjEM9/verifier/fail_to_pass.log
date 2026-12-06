@@ -1,0 +1,142 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_help_examples.py
+
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+_______________ test_examples_section_lists_invocations_in_order _______________
+tests/test_help_examples.py:41: in test_examples_section_lists_invocations_in_order
+    @click.command(examples=["--name Ada", "--name Grace --shout"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+___________________ test_description_precedes_its_invocation ___________________
+tests/test_help_examples.py:57: in test_description_precedes_its_invocation
+    result = CliRunner().invoke(_tool(), ["deploy", "--help"])
+                                ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+______________ test_invocation_is_indented_below_its_description _______________
+tests/test_help_examples.py:65: in test_invocation_is_indented_below_its_description
+    result = CliRunner().invoke(_tool(), ["deploy", "--help"])
+                                ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+________________ test_subcommand_examples_use_full_command_path ________________
+tests/test_help_examples.py:74: in test_subcommand_examples_use_full_command_path
+    result = CliRunner().invoke(_tool(), ["deploy", "--help"])
+                                ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+_______________ test_section_is_after_options_and_before_epilog ________________
+tests/test_help_examples.py:79: in test_section_is_after_options_and_before_epilog
+    result = CliRunner().invoke(_tool(), ["deploy", "--help"])
+                                ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+_________________ test_group_examples_follow_commands_section __________________
+tests/test_help_examples.py:85: in test_group_examples_follow_commands_section
+    result = CliRunner().invoke(_tool(), ["--help"])
+                                ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+________________ test_examples_do_not_leak_into_command_listing ________________
+tests/test_help_examples.py:93: in test_examples_do_not_leak_into_command_listing
+    result = CliRunner().invoke(_tool(), ["--help"])
+                                ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+____________________ test_empty_examples_render_no_section _____________________
+tests/test_help_examples.py:101: in test_empty_examples_render_no_section
+    result = CliRunner().invoke(_tool(), ["status", "--help"])
+                                ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+____________________ test_long_invocations_are_not_wrapped _____________________
+tests/test_help_examples.py:109: in test_long_invocations_are_not_wrapped
+    @click.command(examples=[long_args])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+____________________ test_examples_attribute_is_normalised _____________________
+tests/test_help_examples.py:120: in test_examples_attribute_is_normalised
+    tool = _tool()
+           ^^^^^^^
+tests/test_help_examples.py:17: in _tool
+    @click.group(examples=["deploy --env prod"], epilog="See the docs for more.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+__________ test_format_examples_is_public_and_silent_without_examples __________
+tests/test_help_examples.py:132: in test_format_examples_is_public_and_silent_without_examples
+    command = click.Command("quiet", examples=[])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'examples'
+=========================== short test summary info ============================
+FAILED tests/test_help_examples.py::test_examples_section_lists_invocations_in_order
+FAILED tests/test_help_examples.py::test_description_precedes_its_invocation
+FAILED tests/test_help_examples.py::test_invocation_is_indented_below_its_description
+FAILED tests/test_help_examples.py::test_subcommand_examples_use_full_command_path
+FAILED tests/test_help_examples.py::test_section_is_after_options_and_before_epilog
+FAILED tests/test_help_examples.py::test_group_examples_follow_commands_section
+FAILED tests/test_help_examples.py::test_examples_do_not_leak_into_command_listing
+FAILED tests/test_help_examples.py::test_empty_examples_render_no_section - T...
+FAILED tests/test_help_examples.py::test_long_invocations_are_not_wrapped - T...
+FAILED tests/test_help_examples.py::test_examples_attribute_is_normalised - T...
+FAILED tests/test_help_examples.py::test_format_examples_is_public_and_silent_without_examples
+11 failed in 0.35s

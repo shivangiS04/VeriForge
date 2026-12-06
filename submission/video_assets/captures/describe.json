@@ -1,0 +1,5 @@
+{
+ "cmd": "git -C <checkout> log -1 --format='%h %s'",
+ "out": "57d9ac6 Release 8.5.1 (#3908)\n",
+ "exit": 0
+}

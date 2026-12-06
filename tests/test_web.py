@@ -85,3 +85,28 @@ def test_evaluate_requires_a_candidate():
     run_id = runs[0]["run_id"]
     task = client.get(f"/api/runs/{run_id}").json()["manifest"]["challenges"][0]["task_id"]
     assert client.post("/api/evaluate", json={"run_id": run_id, "task_id": task}).status_code == 400
+
+
+# ---- Harbor factory views ---------------------------------------------------------
+def test_harbor_page_and_assets_are_served():
+    assert "Harbor" in client.get("/harbor").text
+    assert client.get("/static/harbor.js").status_code == 200
+
+
+def test_harbor_run_and_task_views_read_committed_evidence():
+    runs = client.get("/api/harbor/runs").json()
+    assert runs, "a committed Harbor factory run is expected under runs/harbor/"
+    run = client.get(f"/api/harbor/runs/{runs[0]['run_id']}").json()
+    assert run["summary"]["target"]["base_commit"] == "57d9ac6c2cf793217c7d7b5386281539f17d701c"
+    task_id = next(t["task_id"] for t in run["summary"]["tasks"] if t["status"] == "BUILT")
+    files = client.get(f"/api/harbor/tasks/{task_id}").json()["files"]
+    assert {"task.toml", "instruction.md", "environment/Dockerfile", "solution/solve.sh",
+            "tests/test.sh", "tests/fail_to_pass.json", "tests/pass_to_pass.json"} <= set(files)
+
+
+@pytest.mark.parametrize("path", ["/api/harbor/tasks/..%2F..%2Fveriforge",
+                                  "/api/harbor/tasks/not-a-task",
+                                  "/api/harbor/runs/..%2Fruns",
+                                  "/api/harbor/runs/harbor_does_not_exist"])
+def test_harbor_views_refuse_unknown_or_traversing_ids(path):
+    assert client.get(path).status_code == 404

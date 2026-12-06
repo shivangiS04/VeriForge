@@ -1,0 +1,1 @@
+[veriforge] reward=1.0 fail_to_pass=38/38 pass_to_pass=868/868

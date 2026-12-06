@@ -1,0 +1,235 @@
+{
+  "task_count": 5,
+  "weights": {
+    "changed_symbols": 0.3,
+    "test_api_usage": 0.2,
+    "acceptance_text": 0.2,
+    "interaction_kinds": 0.15,
+    "category": 0.15
+  },
+  "near_duplicate_threshold": 0.5,
+  "mean_similarity": 0.113,
+  "max_similarity": 0.289,
+  "min_similarity": 0.029,
+  "near_duplicate_pairs": [],
+  "distinct_categories": 5,
+  "category_distribution": {
+    "command-groups": 1,
+    "type-conversion": 1,
+    "argument-parsing": 1,
+    "help-formatting": 1,
+    "parameter-constraints": 1
+  },
+  "category_entropy": 1.0,
+  "difficulty_distribution": {
+    "hard": 2,
+    "medium": 2,
+    "easy": 1
+  },
+  "difficulty_entropy": 0.9602,
+  "files_touched": {
+    "src/click/core.py": 4,
+    "src/click/types.py": 1,
+    "src/click/__init__.py": 1
+  },
+  "new_api_per_task": {
+    "click-feature-001-command-aliases": [
+      "aliases"
+    ],
+    "click-feature-002-duration-param-type": [
+      "Duration"
+    ],
+    "click-feature-003-response-files": [
+      "response_file_prefix"
+    ],
+    "click-feature-004-help-examples": [
+      "examples",
+      "format_examples"
+    ],
+    "click-feature-005-mutually-exclusive-options": [
+      "mutually_exclusive"
+    ]
+  },
+  "changed_symbols_per_task": {
+    "click-feature-001-command-aliases": [
+      "src/click/core.py:Command",
+      "src/click/core.py:Command.__init__",
+      "src/click/core.py:Group",
+      "src/click/core.py:Group.__init__",
+      "src/click/core.py:Group._register_aliases",
+      "src/click/core.py:Group.add_command",
+      "src/click/core.py:Group.format_commands",
+      "src/click/core.py:Group.get_command",
+      "src/click/core.py:Group.resolve_command"
+    ],
+    "click-feature-002-duration-param-type": [
+      "src/click/types.py:Duration",
+      "src/click/types.py:Duration.__init__",
+      "src/click/types.py:Duration.__repr__",
+      "src/click/types.py:Duration._describe_range",
+      "src/click/types.py:Duration._parse",
+      "src/click/types.py:Duration.convert",
+      "src/click/types.py:Duration.to_info_dict",
+      "src/click/types.py:DurationInfoDict"
+    ],
+    "click-feature-003-response-files": [
+      "src/click/core.py:Command",
+      "src/click/core.py:Command.__init__",
+      "src/click/core.py:Command._expand_response_files",
+      "src/click/core.py:Command.parse_args"
+    ],
+    "click-feature-004-help-examples": [
+      "src/click/core.py:Command",
+      "src/click/core.py:Command.__init__",
+      "src/click/core.py:Command.format_examples",
+      "src/click/core.py:Command.format_help"
+    ],
+    "click-feature-005-mutually-exclusive-options": [
+      "src/click/core.py:Command",
+      "src/click/core.py:Command.__init__",
+      "src/click/core.py:Command._check_mutually_exclusive",
+      "src/click/core.py:Command.parse_args"
+    ]
+  },
+  "pairs": [
+    {
+      "a": "click-feature-001-command-aliases",
+      "b": "click-feature-002-duration-param-type",
+      "changed_symbols": 0.0,
+      "test_api_usage": 0.031,
+      "acceptance_text": 0.051,
+      "interaction_kinds": 0.222,
+      "category": 0.0,
+      "shared_changed_symbols": [],
+      "combined": 0.05,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-001-command-aliases",
+      "b": "click-feature-003-response-files",
+      "changed_symbols": 0.182,
+      "test_api_usage": 0.045,
+      "acceptance_text": 0.062,
+      "interaction_kinds": 0.429,
+      "category": 0.0,
+      "shared_changed_symbols": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__"
+      ],
+      "combined": 0.14,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-001-command-aliases",
+      "b": "click-feature-004-help-examples",
+      "changed_symbols": 0.182,
+      "test_api_usage": 0.04,
+      "acceptance_text": 0.047,
+      "interaction_kinds": 0.143,
+      "category": 0.0,
+      "shared_changed_symbols": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__"
+      ],
+      "combined": 0.093,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-001-command-aliases",
+      "b": "click-feature-005-mutually-exclusive-options",
+      "changed_symbols": 0.182,
+      "test_api_usage": 0.037,
+      "acceptance_text": 0.057,
+      "interaction_kinds": 0.429,
+      "category": 0.0,
+      "shared_changed_symbols": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__"
+      ],
+      "combined": 0.138,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-002-duration-param-type",
+      "b": "click-feature-003-response-files",
+      "changed_symbols": 0.0,
+      "test_api_usage": 0.077,
+      "acceptance_text": 0.055,
+      "interaction_kinds": 0.1,
+      "category": 0.0,
+      "shared_changed_symbols": [],
+      "combined": 0.041,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-002-duration-param-type",
+      "b": "click-feature-004-help-examples",
+      "changed_symbols": 0.0,
+      "test_api_usage": 0.0,
+      "acceptance_text": 0.05,
+      "interaction_kinds": 0.125,
+      "category": 0.0,
+      "shared_changed_symbols": [],
+      "combined": 0.029,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-002-duration-param-type",
+      "b": "click-feature-005-mutually-exclusive-options",
+      "changed_symbols": 0.0,
+      "test_api_usage": 0.138,
+      "acceptance_text": 0.051,
+      "interaction_kinds": 0.222,
+      "category": 0.0,
+      "shared_changed_symbols": [],
+      "combined": 0.071,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-003-response-files",
+      "b": "click-feature-004-help-examples",
+      "changed_symbols": 0.333,
+      "test_api_usage": 0.105,
+      "acceptance_text": 0.05,
+      "interaction_kinds": 0.143,
+      "category": 0.0,
+      "shared_changed_symbols": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__"
+      ],
+      "combined": 0.152,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-003-response-files",
+      "b": "click-feature-005-mutually-exclusive-options",
+      "changed_symbols": 0.6,
+      "test_api_usage": 0.15,
+      "acceptance_text": 0.072,
+      "interaction_kinds": 0.429,
+      "category": 0.0,
+      "shared_changed_symbols": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Command.parse_args"
+      ],
+      "combined": 0.289,
+      "near_duplicate": false
+    },
+    {
+      "a": "click-feature-004-help-examples",
+      "b": "click-feature-005-mutually-exclusive-options",
+      "changed_symbols": 0.333,
+      "test_api_usage": 0.083,
+      "acceptance_text": 0.056,
+      "interaction_kinds": 0.0,
+      "category": 0.0,
+      "shared_changed_symbols": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__"
+      ],
+      "combined": 0.128,
+      "near_duplicate": false
+    }
+  ]
+}

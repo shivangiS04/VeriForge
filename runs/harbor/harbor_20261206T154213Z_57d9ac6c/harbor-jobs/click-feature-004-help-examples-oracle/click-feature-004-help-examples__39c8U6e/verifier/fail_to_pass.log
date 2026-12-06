@@ -1,0 +1,4 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_help_examples.py
+
+...........                                                              [100%]
+11 passed in 0.03s

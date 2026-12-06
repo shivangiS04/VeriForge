@@ -1,0 +1,282 @@
+{
+  "run_id": "harbor_20261206T154213Z_57d9ac6c",
+  "replayed_at": "2026-12-06T16:28:25Z",
+  "baseline": {
+    "commit": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+    "tree": "df31833cf09e896bc0cb3b38891c7dc10fe4b357",
+    "ok": true
+  },
+  "image": {
+    "tag": "veriforge-env:d02c1bee5746f18d",
+    "image_id": "sha256:dc8c39df932ba84ba3c65c68e78b4e5d555950fb35d7ae262429cf39381c1163",
+    "size_bytes": 84960389
+  },
+  "harbor_runs": true,
+  "tasks": [
+    {
+      "task_id": "click-feature-001-command-aliases",
+      "package_sha256_recorded": "53d13ea8a21076c8ea3e2f508309789458cc8ef738505ed2ab20b87631919455",
+      "package_sha256_committed": "53d13ea8a21076c8ea3e2f508309789458cc8ef738505ed2ab20b87631919455",
+      "package_sha256_regenerated": "53d13ea8a21076c8ea3e2f508309789458cc8ef738505ed2ab20b87631919455",
+      "package_sha256_match": true,
+      "baseline_reward": 0.0,
+      "reference_reward": 1.0,
+      "recorded": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 20,
+              "passed": 0
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "no fail_to_pass test passed (feature absent), no regressions",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 20,
+              "passed": 20
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "all fail_to_pass and pass_to_pass tests passed",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "8f2160dfb79b2c2a6a3b406dafe260406ccd1e8052df7784bd2b077ce89aec4b"
+          }
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "task_id": "click-feature-002-duration-param-type",
+      "package_sha256_recorded": "9df6d2948b95b3242709f89d1a3e9ffcae2c86724a58a57736576ca72c58160a",
+      "package_sha256_committed": "9df6d2948b95b3242709f89d1a3e9ffcae2c86724a58a57736576ca72c58160a",
+      "package_sha256_regenerated": "9df6d2948b95b3242709f89d1a3e9ffcae2c86724a58a57736576ca72c58160a",
+      "package_sha256_match": true,
+      "baseline_reward": 0.0,
+      "reference_reward": 1.0,
+      "recorded": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 38,
+              "passed": 0
+            },
+            "pass_to_pass": {
+              "expected": 868,
+              "passed": 868
+            },
+            "rule": "no fail_to_pass test passed (feature absent), no regressions",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 38,
+              "passed": 38
+            },
+            "pass_to_pass": {
+              "expected": 868,
+              "passed": 868
+            },
+            "rule": "all fail_to_pass and pass_to_pass tests passed",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "70d07a907637e5f1fad5825fe5bb808099b60bf3d5d2380377c7db131ea8b972"
+          }
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "task_id": "click-feature-003-response-files",
+      "package_sha256_recorded": "0c679a5af89372af9efc0c335a31a95b51f5616f1594594ef9a8d1634e2d69bb",
+      "package_sha256_committed": "0c679a5af89372af9efc0c335a31a95b51f5616f1594594ef9a8d1634e2d69bb",
+      "package_sha256_regenerated": "0c679a5af89372af9efc0c335a31a95b51f5616f1594594ef9a8d1634e2d69bb",
+      "package_sha256_match": true,
+      "baseline_reward": 0.0,
+      "reference_reward": 1.0,
+      "recorded": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 16,
+              "passed": 0
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "no fail_to_pass test passed (feature absent), no regressions",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 16,
+              "passed": 16
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "all fail_to_pass and pass_to_pass tests passed",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "ff51f81a8135b810738b73502f4a8f14bd98550c03ffb98b521847058ce86dff"
+          }
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "task_id": "click-feature-004-help-examples",
+      "package_sha256_recorded": "57117e762e336e3d58e36e8eb0b8135855c54ad8bb51792fb7bd8c840ddeca92",
+      "package_sha256_committed": "57117e762e336e3d58e36e8eb0b8135855c54ad8bb51792fb7bd8c840ddeca92",
+      "package_sha256_regenerated": "57117e762e336e3d58e36e8eb0b8135855c54ad8bb51792fb7bd8c840ddeca92",
+      "package_sha256_match": true,
+      "baseline_reward": 0.0,
+      "reference_reward": 1.0,
+      "recorded": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 11,
+              "passed": 0
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "no fail_to_pass test passed (feature absent), no regressions",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 11,
+              "passed": 11
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "all fail_to_pass and pass_to_pass tests passed",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "d10af4d61b0a01cc38707fce1bc723436f33ae8193df7733149ab5623af35fb9"
+          }
+        }
+      },
+      "reproduced": true
+    },
+    {
+      "task_id": "click-feature-005-mutually-exclusive-options",
+      "package_sha256_recorded": "5815fa3f85326c7db33e458fd1c4157dacc5cef0bfa1aee11776958e0f1f0304",
+      "package_sha256_committed": "5815fa3f85326c7db33e458fd1c4157dacc5cef0bfa1aee11776958e0f1f0304",
+      "package_sha256_regenerated": "5815fa3f85326c7db33e458fd1c4157dacc5cef0bfa1aee11776958e0f1f0304",
+      "package_sha256_match": true,
+      "baseline_reward": 0.0,
+      "reference_reward": 1.0,
+      "recorded": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 17,
+              "passed": 0
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "no fail_to_pass test passed (feature absent), no regressions",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "exception": null,
+          "verifier": {
+            "fail_to_pass": {
+              "expected": 17,
+              "passed": 17
+            },
+            "pass_to_pass": {
+              "expected": 1655,
+              "passed": 1655
+            },
+            "rule": "all fail_to_pass and pass_to_pass tests passed",
+            "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+            "graded_source_sha256": "f28d276725c5ee634ce066a2ca7069aaa3773e395a6496a97ca123008b4f6a0f"
+          }
+        }
+      },
+      "reproduced": true
+    }
+  ]
+}

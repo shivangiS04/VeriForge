@@ -1,0 +1,527 @@
+{
+  "run_id": "harbor_20261206T154213Z_57d9ac6c",
+  "created_at": "2026-12-06T16:10:08Z",
+  "duration_s": 1675.4,
+  "target": {
+    "repository": "pallets/click",
+    "repository_url": "https://github.com/pallets/click",
+    "version": "8.5.1",
+    "base_commit": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+    "base_tree": "df31833cf09e896bc0cb3b38891c7dc10fe4b357",
+    "license": "BSD-3-Clause"
+  },
+  "generation": {
+    "provider": "deterministic-catalog",
+    "mode": "offline-deterministic",
+    "live_model_calls": false
+  },
+  "dataset_dir": "datasets/veriforge",
+  "totals": {
+    "proposals": 19,
+    "selected": 5,
+    "rejected_in_screening": 14,
+    "screening_funnel": {
+      "selected": 5,
+      "duplicate": 3,
+      "implementability": 1,
+      "novelty": 9,
+      "scope": 1
+    },
+    "tasks_built": 5,
+    "tasks_rejected_in_validation": 0,
+    "fail_to_pass_tests": 102,
+    "pass_to_pass_tests": 7488,
+    "local_proof_ok": 5,
+    "harbor_static_ok": true,
+    "harbor_nop_reward_0": 5,
+    "harbor_oracle_reward_1": 5,
+    "harbor_runs_executed": 15,
+    "tasks_fully_validated": 5
+  },
+  "tasks": [
+    {
+      "task_id": "click-feature-001-command-aliases",
+      "task_name": "veriforge/click-feature-001-command-aliases",
+      "task_dir": "datasets/veriforge/click-feature-001-command-aliases",
+      "status": "BUILT",
+      "proposal_id": "P01-command_aliases",
+      "recipe_id": "command_aliases",
+      "title": "First-class command aliases for groups",
+      "category": "command-groups",
+      "difficulty": "hard",
+      "fail_to_pass": 20,
+      "pass_to_pass": 1655,
+      "pass_to_pass_files": 25,
+      "patch": {
+        "files": 1,
+        "lines_added": 71,
+        "lines_removed": 3
+      },
+      "local": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "mutation": {
+        "semantic": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        },
+        "ablation": {
+          "total": 7,
+          "killed": 7,
+          "score": 1.0
+        }
+      },
+      "scaffold": {
+        "command": "harbor task init veriforge/click-feature-001-command-aliases --verifier-mode separate",
+        "schema_version": "1.4",
+        "scaffold_files": [
+          ".gitignore",
+          "README.md",
+          "environment/Dockerfile",
+          "instruction.md",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/Dockerfile",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "removed_template_files": [
+          "tests/test_outputs.py",
+          "tests/Dockerfile",
+          "README.md"
+        ]
+      },
+      "package_files": [
+        ".gitignore",
+        "environment/Dockerfile",
+        "instruction.md",
+        "solution/reference.patch",
+        "solution/solve.sh",
+        "task.toml",
+        "tests/fail_to_pass.json",
+        "tests/grade.py",
+        "tests/pass_to_pass.json",
+        "tests/test.sh",
+        "tests/test_command_aliases.py",
+        "tests/vf_report.py"
+      ],
+      "package_sha256": "53d13ea8a21076c8ea3e2f508309789458cc8ef738505ed2ab20b87631919455",
+      "harbor": {
+        "nop": 0.0,
+        "oracle": 1.0,
+        "isolation-probe": 0.0
+      }
+    },
+    {
+      "task_id": "click-feature-002-duration-param-type",
+      "task_name": "veriforge/click-feature-002-duration-param-type",
+      "task_dir": "datasets/veriforge/click-feature-002-duration-param-type",
+      "status": "BUILT",
+      "proposal_id": "P03-duration_param_type",
+      "recipe_id": "duration_param_type",
+      "title": "Duration parameter type returning datetime.timedelta",
+      "category": "type-conversion",
+      "difficulty": "medium",
+      "fail_to_pass": 38,
+      "pass_to_pass": 868,
+      "pass_to_pass_files": 11,
+      "patch": {
+        "files": 2,
+        "lines_added": 123,
+        "lines_removed": 0
+      },
+      "local": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "mutation": {
+        "semantic": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        },
+        "ablation": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        }
+      },
+      "scaffold": {
+        "command": "harbor task init veriforge/click-feature-002-duration-param-type --verifier-mode separate",
+        "schema_version": "1.4",
+        "scaffold_files": [
+          ".gitignore",
+          "README.md",
+          "environment/Dockerfile",
+          "instruction.md",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/Dockerfile",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "removed_template_files": [
+          "tests/test_outputs.py",
+          "tests/Dockerfile",
+          "README.md"
+        ]
+      },
+      "package_files": [
+        ".gitignore",
+        "environment/Dockerfile",
+        "instruction.md",
+        "solution/reference.patch",
+        "solution/solve.sh",
+        "task.toml",
+        "tests/fail_to_pass.json",
+        "tests/grade.py",
+        "tests/pass_to_pass.json",
+        "tests/test.sh",
+        "tests/test_duration_param_type.py",
+        "tests/vf_report.py"
+      ],
+      "package_sha256": "9df6d2948b95b3242709f89d1a3e9ffcae2c86724a58a57736576ca72c58160a",
+      "harbor": {
+        "nop": 0.0,
+        "oracle": 1.0,
+        "isolation-probe": 0.0
+      }
+    },
+    {
+      "task_id": "click-feature-003-response-files",
+      "task_name": "veriforge/click-feature-003-response-files",
+      "task_dir": "datasets/veriforge/click-feature-003-response-files",
+      "status": "BUILT",
+      "proposal_id": "P04-response_files",
+      "recipe_id": "response_files",
+      "title": "Opt-in response files for command-line arguments",
+      "category": "argument-parsing",
+      "difficulty": "hard",
+      "fail_to_pass": 16,
+      "pass_to_pass": 1655,
+      "pass_to_pass_files": 25,
+      "patch": {
+        "files": 1,
+        "lines_added": 74,
+        "lines_removed": 0
+      },
+      "local": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "mutation": {
+        "semantic": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        },
+        "ablation": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        }
+      },
+      "scaffold": {
+        "command": "harbor task init veriforge/click-feature-003-response-files --verifier-mode separate",
+        "schema_version": "1.4",
+        "scaffold_files": [
+          ".gitignore",
+          "README.md",
+          "environment/Dockerfile",
+          "instruction.md",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/Dockerfile",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "removed_template_files": [
+          "tests/test_outputs.py",
+          "tests/Dockerfile",
+          "README.md"
+        ]
+      },
+      "package_files": [
+        ".gitignore",
+        "environment/Dockerfile",
+        "instruction.md",
+        "solution/reference.patch",
+        "solution/solve.sh",
+        "task.toml",
+        "tests/fail_to_pass.json",
+        "tests/grade.py",
+        "tests/pass_to_pass.json",
+        "tests/test.sh",
+        "tests/test_response_files.py",
+        "tests/vf_report.py"
+      ],
+      "package_sha256": "0c679a5af89372af9efc0c335a31a95b51f5616f1594594ef9a8d1634e2d69bb",
+      "harbor": {
+        "nop": 0.0,
+        "oracle": 1.0,
+        "isolation-probe": 0.0
+      }
+    },
+    {
+      "task_id": "click-feature-004-help-examples",
+      "task_name": "veriforge/click-feature-004-help-examples",
+      "task_dir": "datasets/veriforge/click-feature-004-help-examples",
+      "status": "BUILT",
+      "proposal_id": "P05-help_examples",
+      "recipe_id": "help_examples",
+      "title": "Usage examples section in command help",
+      "category": "help-formatting",
+      "difficulty": "easy",
+      "fail_to_pass": 11,
+      "pass_to_pass": 1655,
+      "pass_to_pass_files": 25,
+      "patch": {
+        "files": 1,
+        "lines_added": 37,
+        "lines_removed": 0
+      },
+      "local": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "mutation": {
+        "semantic": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        },
+        "ablation": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        }
+      },
+      "scaffold": {
+        "command": "harbor task init veriforge/click-feature-004-help-examples --verifier-mode separate",
+        "schema_version": "1.4",
+        "scaffold_files": [
+          ".gitignore",
+          "README.md",
+          "environment/Dockerfile",
+          "instruction.md",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/Dockerfile",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "removed_template_files": [
+          "tests/test_outputs.py",
+          "tests/Dockerfile",
+          "README.md"
+        ]
+      },
+      "package_files": [
+        ".gitignore",
+        "environment/Dockerfile",
+        "instruction.md",
+        "solution/reference.patch",
+        "solution/solve.sh",
+        "task.toml",
+        "tests/fail_to_pass.json",
+        "tests/grade.py",
+        "tests/pass_to_pass.json",
+        "tests/test.sh",
+        "tests/test_help_examples.py",
+        "tests/vf_report.py"
+      ],
+      "package_sha256": "57117e762e336e3d58e36e8eb0b8135855c54ad8bb51792fb7bd8c840ddeca92",
+      "harbor": {
+        "nop": 0.0,
+        "oracle": 1.0,
+        "isolation-probe": 0.0
+      }
+    },
+    {
+      "task_id": "click-feature-005-mutually-exclusive-options",
+      "task_name": "veriforge/click-feature-005-mutually-exclusive-options",
+      "task_dir": "datasets/veriforge/click-feature-005-mutually-exclusive-options",
+      "status": "BUILT",
+      "proposal_id": "P02-mutually_exclusive_options",
+      "recipe_id": "mutually_exclusive_options",
+      "title": "Declarative mutually exclusive parameter groups",
+      "category": "parameter-constraints",
+      "difficulty": "medium",
+      "fail_to_pass": 17,
+      "pass_to_pass": 1655,
+      "pass_to_pass_files": 25,
+      "patch": {
+        "files": 1,
+        "lines_added": 52,
+        "lines_removed": 0
+      },
+      "local": {
+        "baseline_reward": 0.0,
+        "reference_reward": 1.0,
+        "reference_repeat_reward": 1.0,
+        "deterministic": true,
+        "ok": true
+      },
+      "mutation": {
+        "semantic": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        },
+        "ablation": {
+          "total": 4,
+          "killed": 4,
+          "score": 1.0
+        }
+      },
+      "scaffold": {
+        "command": "harbor task init veriforge/click-feature-005-mutually-exclusive-options --verifier-mode separate",
+        "schema_version": "1.4",
+        "scaffold_files": [
+          ".gitignore",
+          "README.md",
+          "environment/Dockerfile",
+          "instruction.md",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/Dockerfile",
+          "tests/test.sh",
+          "tests/test_outputs.py"
+        ],
+        "removed_template_files": [
+          "tests/test_outputs.py",
+          "tests/Dockerfile",
+          "README.md"
+        ]
+      },
+      "package_files": [
+        ".gitignore",
+        "environment/Dockerfile",
+        "instruction.md",
+        "solution/reference.patch",
+        "solution/solve.sh",
+        "task.toml",
+        "tests/fail_to_pass.json",
+        "tests/grade.py",
+        "tests/pass_to_pass.json",
+        "tests/test.sh",
+        "tests/test_mutually_exclusive_options.py",
+        "tests/vf_report.py"
+      ],
+      "package_sha256": "5815fa3f85326c7db33e458fd1c4157dacc5cef0bfa1aee11776958e0f1f0304",
+      "harbor": {
+        "nop": 0.0,
+        "oracle": 1.0,
+        "isolation-probe": 0.0
+      }
+    }
+  ],
+  "variation": {
+    "task_count": 5,
+    "weights": {
+      "changed_symbols": 0.3,
+      "test_api_usage": 0.2,
+      "acceptance_text": 0.2,
+      "interaction_kinds": 0.15,
+      "category": 0.15
+    },
+    "near_duplicate_threshold": 0.5,
+    "mean_similarity": 0.113,
+    "max_similarity": 0.289,
+    "min_similarity": 0.029,
+    "near_duplicate_pairs": [],
+    "distinct_categories": 5,
+    "category_distribution": {
+      "command-groups": 1,
+      "type-conversion": 1,
+      "argument-parsing": 1,
+      "help-formatting": 1,
+      "parameter-constraints": 1
+    },
+    "category_entropy": 1.0,
+    "difficulty_distribution": {
+      "hard": 2,
+      "medium": 2,
+      "easy": 1
+    },
+    "difficulty_entropy": 0.9602,
+    "files_touched": {
+      "src/click/core.py": 4,
+      "src/click/types.py": 1,
+      "src/click/__init__.py": 1
+    },
+    "new_api_per_task": {
+      "click-feature-001-command-aliases": [
+        "aliases"
+      ],
+      "click-feature-002-duration-param-type": [
+        "Duration"
+      ],
+      "click-feature-003-response-files": [
+        "response_file_prefix"
+      ],
+      "click-feature-004-help-examples": [
+        "examples",
+        "format_examples"
+      ],
+      "click-feature-005-mutually-exclusive-options": [
+        "mutually_exclusive"
+      ]
+    },
+    "changed_symbols_per_task": {
+      "click-feature-001-command-aliases": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Group",
+        "src/click/core.py:Group.__init__",
+        "src/click/core.py:Group._register_aliases",
+        "src/click/core.py:Group.add_command",
+        "src/click/core.py:Group.format_commands",
+        "src/click/core.py:Group.get_command",
+        "src/click/core.py:Group.resolve_command"
+      ],
+      "click-feature-002-duration-param-type": [
+        "src/click/types.py:Duration",
+        "src/click/types.py:Duration.__init__",
+        "src/click/types.py:Duration.__repr__",
+        "src/click/types.py:Duration._describe_range",
+        "src/click/types.py:Duration._parse",
+        "src/click/types.py:Duration.convert",
+        "src/click/types.py:Duration.to_info_dict",
+        "src/click/types.py:DurationInfoDict"
+      ],
+      "click-feature-003-response-files": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Command._expand_response_files",
+        "src/click/core.py:Command.parse_args"
+      ],
+      "click-feature-004-help-examples": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Command.format_examples",
+        "src/click/core.py:Command.format_help"
+      ],
+      "click-feature-005-mutually-exclusive-options": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Command._check_mutually_exclusive",
+        "src/click/core.py:Command.parse_args"
+      ]
+    }
+  }
+}

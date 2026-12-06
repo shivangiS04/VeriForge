@@ -1,4 +1,151 @@
-# Release audit — independent reproduction and hostile review
+# VeriForge audit
+
+**Part I** audits the Harbor task factory and the committed Click dataset (the
+competition submission). **Part II** is the earlier release audit of the offline
+engine, unchanged.
+
+All evidence paths below are relative to `runs/harbor/harbor_20261206T154213Z_57d9ac6c/` unless stated otherwise.
+
+---
+
+# Part I — Harbor task factory
+
+## 1. What was executed, and what was not
+
+| Claim | Executed? | Evidence |
+| --- | --- | --- |
+| Baseline checkout at the approved SHA, verified | yes | `baseline.json`, `baseline_after_run.json` |
+| Upstream Click suite green at the baseline (`python -m pip install -e . pytest; python -m pytest`) | yes: on the host (Python 3.12.2 venv: 2433 passed, 25 skipped, 1 xfailed, exit 0) and inside the task image (2434 passed, 24 skipped, 1 xfailed, 0 failed) | `baseline_suite.json`, `logs/baseline_upstream_suite.log` |
+| Docker image builds | yes (Docker 29.5.2, Colima, arm64) | `logs/environment_build.log` |
+| `harbor lint`, Harbor `Task()` loader | yes, Harbor 0.25.0 | `harbor_static.json` |
+| `harbor run -a nop` ×5, `harbor run -a oracle` ×5 | yes, 10 runs + 5 probe runs | `harbor_runs.json`, `harbor-jobs/` |
+| Mutation testing | yes, 43 mutants in the task image | `tasks/*/mutation.json` |
+| Replay with byte-identical regeneration and repeated Harbor runs | yes | `replay_harbor.json` |
+| Live LLM generation | **no**: `ANTHROPIC_API_KEY` was not set | `summary.json` → `generation.live_model_calls: false` |
+| amd64 execution | **no**: only arm64 was available | — |
+| A real coding agent (e.g. claude-code) solving a task | **no**: out of scope; only nop, oracle and the probe were run | — |
+
+## 2. Security and integrity checklist
+
+| Risk | Control | How it was checked |
+| --- | --- | --- |
+| Unpinned source checkout | Fetch by full SHA only; the Dockerfile asserts `rev-parse HEAD == SHA` and removes the remote; the CLI refuses a non-approved `--base-commit` | `baseline.json`; `test_factory_refuses_a_non_approved_commit`; Dockerfile |
+| Later upstream history visible to the agent | Shallow fetch of one commit; remote removed | Dockerfile; probe: `git_head` = SHA, clean |
+| Hidden test leakage | Tests live only in `tests/`, uploaded by Harbor to the separate verifier container after the agent phase | probe inside the agent container: `/tests` absent, no `grade.py`, manifest or `test_*` file anywhere on the filesystem (5/5); `harbor lint --select ALL` rule `agent-image-test-leak` clean; unit test for `instruction.md` leaks |
+| Reference solution leakage | `solution/` is uploaded only for the oracle agent | probe: `/solution` absent, no `reference.patch` / `solve.sh` on the filesystem (5/5) |
+| Agent tampering with the grader | Separate-mode verifier: fresh container from the baseline image; only `/app/src` is carried over, through Harbor's sanitising tar filter; upstream tests, grader and installed packages come from the pristine image | `task.toml`; Harbor 0.25.0 `trial/artifact_handler.py` (read) |
+| Running untrusted code as root | `[agent] user = "agent"` (uid 1000) | probe: uid 1000 (5/5); `harbor lint --select ALL` rule `root-agent` clean |
+| Network access at test time | `no-network` for the environment and the verifier | probe: HTTPS to pypi.org and github.com, and HTTP to example.com, all blocked (5/5); see §3 |
+| Secret leakage | No credentials in source, prompts, images, packages or evidence; the API key is read only from the environment; home paths redacted from evidence | probe: the only credential-like env name is `GPG_KEY` (the python image's public release-signing fingerprint); `REDACTIONS.md` |
+| Unsafe shell interpolation | No `shell=True` anywhere; subprocesses take argument lists; the container `sh -c` script quotes every path with `shlex.quote` | `grep -rn "shell=True"` → none (see §5, item 9) |
+| Uncontrolled subprocess execution | Every subprocess has a timeout; local containers run `--network none --pids-limit 512` with the source mounted read-only | `container.py`, `localval.py` |
+| Archive traversal | Packages contain no archives; trees come from local `git archive`; Harbor transfers artifacts with its own `tarfile` data filter; the legacy ingester refuses link, absolute and `..` members (Part II, D4) | code review |
+| Modification of baseline sources | Every task builds from a fresh export; container mounts are read-only; the checkout is re-verified after the run | `baseline_after_run.json`: same commit and tree, clean, content hash unchanged |
+| Environment-only false positives | The full upstream suite must be green in the task image first; pass_to_pass contains only tests passing there before and after; nop must score exactly 0.0 | `baseline_suite.json`; nop rewards |
+| Invalid Harbor configuration | `harbor lint` (default + ALL) and Harbor's own `Task()` loader | `harbor_static.json`: 0 findings, 5/5 loaded |
+| Fabricated rewards | The verifier writes no reward on an environment failure; rewards are parsed from Harbor's own `result.json` | `test_grade_environment_failure_writes_no_reward`; `harbor_cli.parse_job` |
+
+## 3. Network isolation: a measurement correction
+
+The first probe reported outbound connections as **successful**. That was a measurement
+error, not a sandbox failure. Harbor's Docker egress control (an nftables + gost
+sidecar) redirects TCP egress into a local transparent proxy, so a bare
+`socket.create_connection()` completes its handshake with the proxy whatever the
+policy. The probe now makes real requests that need a response from the remote host:
+
+| Target (from inside the agent container) | Result |
+| --- | --- |
+| `https://pypi.org/simple/` | blocked — `SSL: UNEXPECTED_EOF_WHILE_READING` |
+| `https://github.com/` | blocked — `SSL: UNEXPECTED_EOF_WHILE_READING` |
+| `http://example.com/` | blocked — `RemoteDisconnected` |
+| DNS `pypi.org` | resolves (the sidecar deliberately permits the container resolver) |
+
+DNS resolution is therefore possible from the sandbox. Data exfiltration over DNS was
+not tested.
+
+## 4. Verification of the verifier
+
+- **Reward rules.** `tests/test_harbor_factory.py::test_grade_reward_rules` runs the
+  packaged `grade.py` on a miniature repository: all pass → 1.0, feature absent → 0.0,
+  half the feature tests → 0.5, a regression → 0.0, an unimportable package → 0.0.
+  Invalid manifests → exit 3 and **no** `reward.txt`.
+- **Partial rewards in practice.** Mutants of the real tasks score 0.9, 0.95, 0.45, 0.15
+  and so on (`tasks/*/mutation.json`). The fractional rule fires on realistic, incomplete
+  implementations, not only in unit tests.
+- **Sensitivity.** All 20 semantic mutants and all 23 single-edit ablations are detected
+  (reward < 1.0). Each record names the failing tests.
+- **Determinism.** The reference was graded twice per task with identical per-test
+  outcome maps (`tasks/*/local_validation.json`), and Harbor's oracle reproduced the
+  local reward on all five tasks.
+
+## 5. Defects found while building, and how they were caught
+
+Each was caught by a check in the pipeline, which is why the checks exist.
+
+1. **`git apply` silently applied nothing.** The workspace lives inside the VeriForge git
+   repository, and `git apply` run from a subdirectory of a repository skips paths outside
+   that subdirectory with exit 0. The byte-for-byte comparison of the patched tree caught
+   it. Fix: the patched tree is its own repository, mirroring `/app` in the container.
+2. **Three reference implementations broke upstream tests.** Adding a key to
+   `Command.to_info_dict()` breaks `tests/test_info_dict.py` (exact equality) in 4 tests.
+   Caught by the pass_to_pass measurement. Fix: no info-dict changes; the constraint is
+   now stated in the instructions.
+3. **A feature test passed on the baseline.** `aliases="st"` raises `TypeError` on the
+   baseline too (an unknown keyword). Caught by the "every fail_to_pass test must fail on
+   the baseline" gate. Fix: the test first proves a list is accepted.
+4. **Deprecated test helper.** `CliRunner.isolated_filesystem` is deprecated in Click 8.5,
+   and `filterwarnings = error` makes that a failure. Fix: `tmp_path` + `monkeypatch.chdir`.
+5. **24 upstream failures in the first image.** `test_echo_via_pager` needs a `less`
+   binary that `python:3.12-slim` lacks. Fixed in the image (not in Click), which made the
+   in-image suite fully green.
+6. **Isolation probe false positive** (§3).
+7. **Broken Docker toolchain on the host.** Docker Desktop had been uninstalled, leaving
+   dangling `docker` symlinks first on `PATH` and a `~/.docker/config.json` pointing at
+   the removed credential helper and context. Colima and the docker CLI were installed
+   through Homebrew; `scripts/harbor_env.sh` selects a working client and a private config
+   without touching `~/.docker`; `veriforge harbor doctor` diagnoses it.
+8. **Home-directory paths in Harbor's job records** (`config.json`, `lock.json`,
+   `result.json`). Redacted after the run (`REDACTIONS.md`), and redacted automatically by
+   the factory from now on.
+9. **Unquoted paths in a container shell script** (`localval.run_pytest_report`). The
+   paths were upstream test file names, not user input, but they are now `shlex.quote`d.
+
+10. **Replay graded an empty tree.** The first `veriforge harbor replay --harbor` run
+    reported the local *reference* grade as 0.0 on all five tasks, while package digests
+    and the repeated Harbor runs (nop 0.0, oracle 1.0) matched. Cause: replay used the
+    source tree's own directory as `grade()`'s log directory, which `grade()` empties
+    first. The grader then saw no `src/` and correctly scored an unimportable package 0.0.
+    Fix: separate log directory, plus a guard in `grade()` that refuses to overlap the
+    graded tree (unit-tested). The replay was re-run from scratch; the faulty output was
+    discarded rather than edited.
+
+**Changes made while the committed run was in progress.** Items 8 (automatic redaction)
+and 9, the post-run baseline check, and the LLM-synthesis wiring were edited into the
+source while the run executed. The running process had already loaded the previous
+modules, so the run used the earlier code for those parts. The post-run baseline check
+was then executed separately (`baseline_after_run.json`, labelled as such) and the
+redaction was applied once (`REDACTIONS.md`). None of these touch the package contents:
+replay regenerates the packages with the final code and compares their digests
+(`replay_harbor.json`).
+
+## 6. Residual risks and limitations
+
+- Docker isolation is a container boundary, not a VM. It runs as a non-root agent user
+  with no network, but a kernel escape is out of scope.
+- DNS works inside the sandbox (§3).
+- `git`, `less` and `ca-certificates` come from Debian without version pins. Python
+  packages and the base image are pinned; the image digest is a multi-arch index, and only
+  arm64 was executed.
+- Pass_to_pass selection is static (AST identifier matching plus invariant tests). It is
+  broad (868–1,655 tests per task) but not a proof that every relevant behaviour is
+  covered.
+- The hidden tests were written alongside the reference implementations (authored
+  recipes). Their independence from the reference rests on testing only public behaviour
+  and on mutation results, not on separate authorship.
+
+---
+
+# Part II — release audit of the offline engine
 
 This document records an adversarial audit of VeriForge performed against the committed
 implementation: every headline number was re-derived from raw artefacts in a clean

@@ -1,0 +1,5 @@
+{
+ "cmd": "python3 harbor_rewards.py harbor-jobs/",
+ "out": "click-feature-001-command-aliases-nop            reward 0.0  errors 0\nclick-feature-001-command-aliases-oracle         reward 1.0  errors 0\nclick-feature-002-duration-param-type-nop        reward 0.0  errors 0\nclick-feature-002-duration-param-type-oracle     reward 1.0  errors 0\nclick-feature-003-response-files-nop             reward 0.0  errors 0\nclick-feature-003-response-files-oracle          reward 1.0  errors 0\nclick-feature-004-help-examples-nop              reward 0.0  errors 0\nclick-feature-004-help-examples-oracle           reward 1.0  errors 0\nclick-feature-005-mutually-exclusive-options-nop reward 0.0  errors 0\nclick-feature-005-mutually-exclusive-options-oracle reward 1.0  errors 0\n",
+ "exit": 0
+}

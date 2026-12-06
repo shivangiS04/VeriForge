@@ -1,0 +1,43 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.63kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#4 DONE 0.0s
+
+#5 [2/6] RUN apt-get update     && apt-get install -y --no-install-recommends git ca-certificates less     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/6] RUN git init --quiet /app     && git -C /app remote add origin "https://github.com/pallets/click"     && git -C /app fetch --quiet --depth 1 origin "57d9ac6c2cf793217c7d7b5386281539f17d701c"     && git -C /app checkout --quiet --detach FETCH_HEAD     && test "$(git -C /app rev-parse HEAD)" = "57d9ac6c2cf793217c7d7b5386281539f17d701c"     && git -C /app remote remove origin     && git config --system --add safe.directory /app
+#6 CACHED
+
+#7 [4/6] RUN python -m pip install         pytest==9.2.0         iniconfig==2.3.1         packaging==26.4         pluggy==1.7.0         Pygments==2.21.0         flit_core==3.12.0     && python -m pip install --no-build-isolation --no-deps -e /app
+#7 CACHED
+
+#8 [5/6] RUN useradd --create-home --uid 1000 agent     && chown -R agent:agent /app
+#8 CACHED
+
+#9 [6/6] WORKDIR /app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:659dbbe098c9f805c47db66610eebb8f05069d3d66a4b992941e5b4ff3df0d24 done
+#10 exporting config sha256:2c6dc0261b7b49339bef2803f24ae477306eb202cdcba83b3d530127eb495aa9 done
+#10 exporting attestation manifest sha256:fa650fc0c3cac666fe93e7945d491e12d91d89ca3f353af7681b737925b0703d 0.0s done
+#10 exporting manifest list sha256:c1d612b7b9fa87c9c455683428807fdbc380a22744c0cc74acad835209c5359f done
+#10 naming to docker.io/library/veriforge-env:d02c1bee5746f18d done
+#10 unpacking to docker.io/library/veriforge-env:d02c1bee5746f18d done
+#10 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/default/default/d7cn9yp70owgistjucbuq34l2

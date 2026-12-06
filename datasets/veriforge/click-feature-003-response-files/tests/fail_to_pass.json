@@ -1,0 +1,18 @@
+[
+  "tests/test_response_files.py::test_attribute_is_stored",
+  "tests/test_response_files.py::test_bare_prefix_is_an_ordinary_value",
+  "tests/test_response_files.py::test_custom_prefix",
+  "tests/test_response_files.py::test_double_dash_inside_file_stops_expansion",
+  "tests/test_response_files.py::test_double_dash_stops_expansion",
+  "tests/test_response_files.py::test_group_expands_tokens_for_subcommands",
+  "tests/test_response_files.py::test_invalid_prefix_rejected[ ]",
+  "tests/test_response_files.py::test_invalid_prefix_rejected[@ ]",
+  "tests/test_response_files.py::test_invalid_prefix_rejected[]",
+  "tests/test_response_files.py::test_missing_response_file_is_a_usage_error",
+  "tests/test_response_files.py::test_nested_response_files_are_expanded",
+  "tests/test_response_files.py::test_quotes_and_comments",
+  "tests/test_response_files.py::test_recursive_inclusion_is_a_usage_error[False]",
+  "tests/test_response_files.py::test_recursive_inclusion_is_a_usage_error[True]",
+  "tests/test_response_files.py::test_response_file_replaces_token",
+  "tests/test_response_files.py::test_tokens_are_inserted_in_place"
+]

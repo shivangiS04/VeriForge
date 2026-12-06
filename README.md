@@ -1,329 +1,232 @@
 # VeriForge
 
-**From existing codebases to execution-verified engineering challenges.**
+**An automated factory for Harbor-native coding tasks, proved by execution.**
 
-VeriForge ingests a real repository, understands it statically, and emits coding
-challenges that are *proved* rather than asserted. For every challenge it produces a
-candidate-facing task specification, a working reference implementation, an independent
-acceptance test suite — and then runs all of it in isolated snapshots to prove that the
-tests fail on the untouched repository, pass on the reference, break nothing that already
-worked, and do the same thing twice.
+VeriForge reads `pallets/click` at the organiser-approved commit, discovers features
+Click does not have, and writes each one up as a Harbor v0.25.x task package: a realistic
+requirement, a containerised environment pinned to the exact baseline, a working
+reference solution and hidden verification tests. A task is kept only if Harbor itself
+scores the untouched repository **0.0** and the reference solution **1.0**.
 
-A challenge that cannot produce that evidence is rejected. **No task is marked valid
-because a language model said so.**
+| | |
+| --- | --- |
+| Track | Innodata AI Hackathon 2026 — Track 1, Coding Task Factory |
+| Target repository | [pallets/click](https://github.com/pallets/click) 8.5.1, BSD-3-Clause |
+| Approved baseline | `57d9ac6c2cf793217c7d7b5386281539f17d701c` (tree `df31833cf09e896bc0cb3b38891c7dc10fe4b357`) |
+| Harbor | `harbor==0.25.0`, in its own Python 3.12 virtualenv |
+| Dataset | [`datasets/veriforge/`](datasets/veriforge) — 5 feature tasks |
+| Evidence | [`runs/harbor/harbor_20261206T154213Z_57d9ac6c/REPORT.md`](runs/harbor/harbor_20261206T154213Z_57d9ac6c/REPORT.md) |
 
-![VeriForge dashboard](docs/screenshots/dashboard.png)
-
----
-
-## Quick start
-
-```bash
-git clone <this repo> && cd VeriForge
-python3 -m pip install -r requirements.txt     # pytest + fastapi/uvicorn + flask
-
-python3 scripts/demo.py                        # the whole pipeline, ~60 seconds
-python3 -m uvicorn web.server:app --port 8000  # then open http://127.0.0.1:8000
-```
-
-Python 3.9+ (developed and measured on 3.11.4). No API key is required: the default
-generator is an offline, analyzer-grounded engine. No Docker, no database, no build step.
+> **Scope, stated up front.** The committed dataset was generated in **offline,
+> deterministic mode: no live AI API call was made** (no API key was available). Feature
+> discovery, screening, selection, manifest measurement, packaging and every accept/reject
+> decision are automated. The reference implementations and hidden tests come from five
+> **pre-written, anchor-bound implementation strategies** for Click 8.5.1, which are proved
+> by execution and are not trusted. Only Click is supported, and everything was executed
+> on Apple Silicon (arm64).
 
 ---
 
 ## Measured results
 
-From a clean run of `python3 -m veriforge generate` over the bundled demo repository
-(`fixtures/shopcart`, a 829-LOC Flask commerce API with 30 of its own tests). The full
-machine-generated version is committed at [`runs/<run_id>/REPORT.md`](runs).
+From the committed factory run (`python3 -m veriforge generate --format harbor --repository
+pallets/click --base-commit 57d9ac6c… --count 5`). Every figure is read from evidence files
+in [`runs/harbor/harbor_20261206T154213Z_57d9ac6c/`](runs/harbor/harbor_20261206T154213Z_57d9ac6c).
 
 | Metric | Measured |
 | --- | --- |
-| Tasks generated / validated / rejected | 6 / 6 / 0 |
-| Acceptance test functions (cases after parametrisation) | 95 (109) |
-| Cases failing on the untouched baseline | 73 of 109 (67%) |
-| Pre-existing tests re-run against the references | 180 (30 × 6, all passing) |
-| Tasks whose repeat run matched exactly | 6 / 6 |
-| Mean pairwise similarity (max) | 0.051 (0.188), threshold 0.55 — 0 near-duplicates |
-| Distinct engineering categories / difficulties | 6 / 3 |
-| Repository files touched across the set | 9 |
-| End-to-end wall clock | ~20 s |
-| VeriForge's own test suite | 109 passing (89 + 20 added by the release audit) |
+| Baseline HEAD = approved SHA, clean tree, origin, version, license | all 5 checks pass |
+| Upstream Click suite at the baseline, inside the task image, network off | 2434 passed, 24 skipped, 1 xfailed, **0 failed** |
+| Proposals generated / rejected / selected | 19 / 14 / 5 |
+| Rejections: already implemented / near-duplicate / out of scope / not implementable | 9 / 3 / 1 / 1 |
+| Tasks built / rejected in validation | 5 / 0 |
+| fail_to_pass tests (all fail on baseline, all pass on reference) | 102 |
+| pass_to_pass upstream tests (pass before and after) | 7,488 (868–1,655 per task) |
+| Local container proof: baseline 0.0, reference 1.0, repeat identical | 5 / 5 |
+| Mutation cases caught (semantic mutants + single-edit ablations) | **43 / 43** (20 / 20 + 23 / 23) |
+| `harbor lint` findings (default rules / `--select ALL`) | 0 / 0 |
+| Harbor `Task()` loader | 5 / 5 load |
+| Harbor runs executed | 10 required (nop + oracle × 5) + 5 isolation-probe runs |
+| **`harbor run -a nop`** reward | **0.0 on 5 / 5**, 0 exceptions |
+| **`harbor run -a oracle`** reward | **1.0 on 5 / 5**, 0 exceptions |
+| Isolation probe inside Harbor's agent container | no `/tests`, no `/solution`, no hidden files, user `agent` (uid 1000), HTTP(S) egress blocked — 5 / 5 |
+| Mean / max pairwise task similarity (threshold 0.5) | 0.113 / 0.289 |
+| Distinct categories / difficulty mix | 5 / hard 2, medium 2, easy 1 |
+| VeriForge's own test suite (`make test`, offline) | 152 passed |
+| Replay ([`replay_harbor.json`](runs/harbor/harbor_20261206T154213Z_57d9ac6c/replay_harbor.json)) | 5 / 5 packages regenerated byte-identical; local 0.0 / 1.0 and Harbor nop 0.0 / oracle 1.0 reproduced 5 / 5 |
 
-| Task | Category | Difficulty | Cases | Fail on baseline | Pass on reference | Quality |
-| --- | --- | --- | --- | --- | --- | --- |
-| Support discount codes during pricing and checkout | feature_implementation | medium | 19 | 17 | 19 | 87.97 |
-| Validate cart item quantities before reserving inventory | data_validation | easy | 22 | 10 | 22 | 96.32 |
-| Fix oversell: reservations ignore units already reserved | bug_fix | medium | 14 | 8 | 14 | 95.35 |
-| Paginate the product listing endpoint | api_enhancement | medium | 21 | 19 | 21 | 96.42 |
-| Make order placement idempotent under client retries | integration | hard | 17 | 12 | 17 | 93.92 |
-| Stop charging shipping on digital-only orders | edge_case_handling | medium | 16 | 7 | 16 | 93.80 |
+## The five tasks
 
----
+| Task | What the agent must build | Category | Difficulty | fail→pass | pass→pass |
+| --- | --- | --- | --- | --- | --- |
+| [`click-feature-001-command-aliases`](datasets/veriforge/click-feature-001-command-aliases) | `aliases=` on commands: groups resolve, invoke under the registered name, list `name (a, b)` in help, reject conflicts | command-groups | hard | 20 | 1655 |
+| [`click-feature-002-duration-param-type`](datasets/veriforge/click-feature-002-duration-param-type) | `click.Duration`: `90s`, `1h30m`, `1.5d` → `timedelta`, strict unit order, inclusive bounds | type-conversion | medium | 38 | 868 |
+| [`click-feature-003-response-files`](datasets/veriforge/click-feature-003-response-files) | `response_file_prefix="@"`: shell-split argument files, recursive, cycle detection, `--` handling, lazy `shlex` import | argument-parsing | hard | 16 | 1655 |
+| [`click-feature-004-help-examples`](datasets/veriforge/click-feature-004-help-examples) | `examples=`: an `Examples:` help section with full command paths, never wrapped, before the epilog | help-formatting | easy | 11 | 1655 |
+| [`click-feature-005-mutually-exclusive-options`](datasets/veriforge/click-feature-005-mutually-exclusive-options) | `mutually_exclusive=[...]`: parameter groups that cannot be supplied together, source-aware (env counts, defaults don't) | parameter-constraints | medium | 17 | 1655 |
 
-## The pipeline
-
-```
-repository (path | git URL | archive)
-      │
-      ▼
-┌──────────────────────┐  .gitignore-aware walk, secret/binary exclusion,
-│ 1 Ingestion          │  language + framework + dependency + entrypoint detection,
-│   veriforge/ingest   │  test-framework discovery, SHA-256 content hash
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐  AST parse: functions, classes, methods, decorators,
-│ 2 Analysis           │  Flask/FastAPI routes, imports, call edges, conventions.
-│   analysis/          │  Nothing in the target repository is imported or executed.
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐  Shape-matched recipes bind to *verified source anchors*.
-│ 3 Task generation    │  A recipe that cannot find its anchors declares itself
-│   recipes/           │  inapplicable rather than emitting an unvalidatable task.
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐  4 Reference solution  — anchored patch ops + unified diff
-│ 4,5 Solution + tests │  5 Acceptance tests    — behaviour-level, never implementation
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐  baseline snapshot → existing suite green?
-│ 6 Validation         │  + acceptance tests  → at least one MUST fail
-│   veriforge/validate │  reference snapshot + patch → existing suite still green?
-│                      │  + acceptance tests  → ALL must pass
-│                      │  run again           → identical outcomes?
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐  7 Quality score (8 explained components, execution-gated)
-│ 7,8,9 Score, vary,   │  8 Variation (text + file-overlap + category similarity)
-│       package        │  9 Packaging (candidate bundle ≠ reference bundle)
-└──────────┬───────────┘
-           ▼
-     evaluation runner  — run a candidate's patch against the hidden suite
-```
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design in detail.
+None is a bug fix. All five are absent at the baseline **and** on upstream `main`
+(`08b803c`, checked by AST), and each starts from the same untouched baseline.
 
 ---
 
-## Commands
+## Quick start for judges
+
+Prerequisites:
+
+- a running Docker engine with Docker Compose v2 (Harbor's Docker environment uses
+  `docker compose`; measured with Docker 29.5.2 via Colima);
+- Python ≥ 3.11 for VeriForge, and Python ≥ 3.12 for Harbor 0.25.0, which is installed
+  in its own `.venv-harbor/` and never imported by VeriForge;
+- network access at **build** time only (base image pull, `git fetch` of the approved SHA,
+  pinned pip packages); tasks run with `network_mode = "no-network"`;
+- about 1 GB of free disk for the task image (~375 MB) plus Harbor's egress-control
+  sidecar and per-trial images.
 
 ```bash
-# inspect what the engine understands about a repository
-python3 -m veriforge ingest  [SOURCE]
-python3 -m veriforge recipes [SOURCE]      # which recipes bind, and why
-python3 -m veriforge providers             # generation provider availability
-
-# generate + validate + score + package
-python3 -m veriforge generate [SOURCE] [--provider deterministic|anthropic]
-                                        [--recipe ID]... [--repeats N] [--timeout S]
-
-# evidence
-python3 -m veriforge runs                  # list stored runs
-python3 -m veriforge report                # the latest run's validation report
-python3 -m veriforge replay                # re-execute stored artefacts; verifies the hash
-
-# grade a candidate (a coding agent, or a person) against a challenge's hidden suite
-python3 -m veriforge evaluate TASK_ID --diff path/to/candidate.diff
-python3 -m veriforge evaluate TASK_ID --solution-dir path/to/modified/repo
+git clone <this repo> && cd VeriForge
+python3 -m pip install -r requirements.txt
+make harbor-setup                 # .venv-harbor with harbor==0.25.*  (needs python3.12)
+. scripts/harbor_env.sh           # docker client on PATH, private docker config
+make harbor-doctor                # Harbor 0.25.0 + Docker reachable
 ```
 
-`SOURCE` defaults to `fixtures/shopcart`. It accepts a local path, an `https://`/`git@`
-Git URL (shallow-cloned) or a `.zip`/`.tar.gz` archive (extracted with traversal checks).
-
-`make help` lists the same workflows as Make targets.
-
----
-
-## What a challenge contains
-
-```
-runs/<run_id>/challenges/<TASK-ID>/
-├── candidate/            what a candidate or coding agent is given
-│   ├── TASK.md           problem, business context, current vs required behaviour,
-│   │                     functional + non-functional requirements, acceptance criteria,
-│   │                     constraints, assumptions, scope, grounded symbols
-│   └── task.json         the same, machine-readable
-├── reference/            withheld from candidates
-│   ├── patch.json        anchored, replayable patch operations
-│   ├── patch.diff        the same change as a git-applyable unified diff
-│   ├── tests/*.py        the hidden acceptance suite
-│   └── tests_meta.json   install path, test names, scenario classes
-├── validation.json       every suite run, per-test outcome, command and check
-├── quality.json          8 scored components, each with its reason and weight
-└── provenance.json       content hash, provider, template version, timestamps
-```
-
-A test asserts that the candidate bundle contains no `diff --git` and no `def test_`, so
-the reference solution cannot leak into the task statement.
-
----
-
-## Why the validation is the product
-
-Any model can write a plausible task. The hard part is knowing it is *real*. VeriForge
-refuses a challenge unless execution says otherwise, and its own test suite proves each
-refusal works — `tests/test_validate.py` builds deliberately broken challenges and
-asserts they are caught:
-
-| Failure mode | Verdict |
-| --- | --- |
-| The baseline already satisfies the requirement | `REJECTED` — "the behaviour is already present" |
-| The reference implementation does not pass its own acceptance tests | `REJECTED` |
-| The reference breaks a pre-existing test | `REJECTED` — names the regressed tests |
-| The reference patch no longer applies | `REJECTED` |
-| Tests are vacuous, assertion-free, networked, time- or randomness-dependent | `REJECTED` |
-| pytest times out, or the tests cannot be collected | `ENVIRONMENT_ERROR`, never counted as evidence |
-
-Environment failures are classified separately from test failures, so a broken toolchain
-is never reported as validation evidence.
-
----
-
-## Generation providers
-
-| Provider | Default | Model calls | Produces |
-| --- | --- | --- | --- |
-| `deterministic` | yes | none | Everything: grounded prose, reference patch, acceptance tests |
-| `anthropic` | opt-in | yes | **Prose fields only** — problem statement, business context, and up to three extra criteria explicitly labelled `[prose-only … not machine-verified]` |
-
-The executable artefacts are always produced by the analyzer-grounded recipe engine and
-always proved by execution; a model can change how a task *reads*, never whether it is
-valid. Every spec records its `prose_source`, so template output is never presented as
-live model output. If a live call fails, the run degrades to template prose and says so
-in the artefact.
-
-Set `ANTHROPIC_API_KEY` to enable the live provider. Credential-shaped environment
-variables — an explicit list plus any name matching `KEY`/`TOKEN`/`SECRET`/`PASSWORD`/
-`CREDENTIAL`/`AUTH` — are removed from every validation subprocess, so generated and
-candidate code never sees them (`tests/test_validate.py` asserts this). That is a
-denylist applied to a real environment, not an allowlist inside a sandbox.
-
-**No live model call was exercised in the committed evidence**: no API key was available,
-so every stored artefact was produced by the offline deterministic provider and says so
-in its `prose_source` field. See [docs/AUDIT.md](docs/AUDIT.md) §4 for the full trace of
-which pipeline steps can and cannot involve a model.
-
----
-
-## Running VeriForge against your own repository
+**Verify one task with Harbor directly** — the official commands, nothing of ours in between:
 
 ```bash
-python3 -m veriforge recipes /path/to/your/repo    # see what binds
-python3 -m veriforge generate /path/to/your/repo
+T=datasets/veriforge/click-feature-001-command-aliases
+.venv-harbor/bin/harbor lint $T                                         # 0 findings
+.venv-harbor/bin/harbor run -p $T -a nop    -k 1 -o jobs --no-delete -y # reward 0.0
+.venv-harbor/bin/harbor run -p $T -a oracle -k 1 -o jobs --no-delete -y # reward 1.0
+cat jobs/*/click-feature-001-command-aliases__*/verifier/results.json   # per-test detail
 ```
 
-The ingestion, validation, scoring, variation, packaging and evaluation stages are
-repository-agnostic. **The recipe library is not**, and the boundary was measured rather
-than asserted:
+**All five, through VeriForge's CLI:**
 
-| Repository state | Recipes binding |
-| --- | --- |
-| Unmodified demo repository | 6 / 6 |
-| Package renamed `shopcart/` → `store/` | 6 / 6 |
-| Unrelated function appended to `pricing.py` | 6 / 6 |
-| One docstring line reworded *inside an anchored region* | 5 / 6 |
-| A method signature wrapped onto two lines | 5 / 6 |
-| An unrelated small Python repository | 0 / 6 |
-
-Recipes tolerate *structural* change — renaming, added code — because paths and symbols
-are genuinely discovered by analysis. They are coupled to the *verbatim text* of the
-regions they patch. So zero tasks on an unrelated repository is real coupling, not just
-strictness; what the design guarantees is that coupling fails **safely and per-recipe**:
-one stale anchor disables exactly one recipe and never emits an unvalidatable challenge.
-
-`veriforge recipes <path>` says exactly what is missing before you generate anything:
-
-```
-inventory_oversell       bug_fix                medium     no
-                         - shopcart/inventory.py: anchor occurs 0x (expected 1): 'def reserve(...'
+```bash
+make harbor-lint                  # harbor lint (default + ALL) + Harbor's TaskConfig loader
+make harbor-nop                   # expect 0.0 x5
+make harbor-oracle                # expect 1.0 x5
+make harbor-replay                # regenerate packages byte-for-byte + re-prove rewards
 ```
 
-Adding a recipe means implementing `bind`, `spec`, `patch` and `tests` in
-`veriforge/recipes/` plus declaring `required_roles`/`required_anchors` for the
-diagnostics; every other stage is generic.
+**Regenerate the dataset from scratch** (~28 min on an M1: five tasks, mutation testing,
+15 Harbor runs):
+
+```bash
+python3 -m veriforge generate --format harbor --repository pallets/click \
+    --base-commit 57d9ac6c2cf793217c7d7b5386281539f17d701c --count 5 --output datasets/veriforge
+```
+
+**Dashboard:** `python3 -m uvicorn web.server:app --port 8000`, then open
+<http://127.0.0.1:8000/harbor>.
 
 ---
+
+## How it works
+
+```
+approved SHA ─► exact checkout + verification ─► task image + upstream suite (must be green)
+     ─► AST repository map ─► 19 grounded proposals ─► gates: scope · already implemented
+     (baseline and upstream) · near-duplicate · implementable ─► exactly 5 selected
+     ─► per task, from a fresh baseline export: reference patch · hidden tests ·
+        measured fail_to_pass / pass_to_pass · `harbor task init` package
+     ─► local container proof + mutation testing ─► harbor lint + Harbor loader
+     ─► harbor run nop / oracle / isolation probe ─► variation + report + replay
+```
+
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Anatomy of a package
+
+```
+datasets/veriforge/click-feature-001-command-aliases/
+  task.toml               Harbor TaskConfig (schema 1.4): [task] name/version/description/
+                          authors/keywords; [metadata] repository, base_commit, base_tree,
+                          license, version, category, difficulty, counts; separate verifier;
+                          no-network; non-root agent user; artifacts = /app/src
+  instruction.md          the only task-specific text the agent sees
+  environment/Dockerfile  python:3.12-slim@sha256 pin; fetches exactly the approved SHA,
+                          verifies it, drops the remote; pinned pytest; editable Click;
+                          user `agent`; nothing from solution/ or tests/
+  solution/solve.sh       checks HEAD == SHA, `git apply --check`, `git apply`
+  solution/reference.patch
+  tests/test.sh           Harbor verifier entry point -> grade.py
+  tests/grade.py          runs pass_to_pass and fail_to_pass separately, writes
+                          /logs/verifier/reward.txt (+ results.json and logs)
+  tests/vf_report.py      pytest plugin recording exact node ids and outcomes
+  tests/test_<feature>.py hidden feature tests
+  tests/fail_to_pass.json / pass_to_pass.json   pytest node ids
+```
+
+### Reward
+
+| Situation | Reward |
+| --- | --- |
+| any pass_to_pass test does not pass | 0.0 |
+| all pass_to_pass pass, *k* of *n* fail_to_pass pass | *k*/*n* (1.0 when all pass) |
+| the agent's code no longer imports | 0.0 |
+| environment failure (pytest unusable, invalid manifests, pytest internal/usage error) | no reward file → Harbor records no reward |
+
+Mutation testing shows the partial rule in action: for example, the command-aliases
+mutant that hides aliases from `--help` scores 0.9 (18/20).
+
+---
+
+## What is automated, and what is authored
+
+Stated plainly, because overclaiming would undermine the evidence.
+
+- **Automated:** baseline acquisition and verification; the AST repository map; grounding
+  of proposals; the already-implemented, upstream, scope, duplicate and implementability
+  decisions, each with evidence; selection of exactly five; measurement of both manifests;
+  packaging via `harbor task init`; lint, loader and Harbor runs; mutation testing;
+  variation analysis; replay.
+- **Authored (pre-written):** the capability catalog (19 entries describing what CLI frameworks commonly
+  offer) and five **feature recipes**, each holding a reference implementation as anchored
+  edits against Click 8.5.1, hidden tests, mutants and requirement text. A recipe is an
+  implementation strategy. The factory decides whether to use it, and no recipe output is
+  trusted without the container proof and the Harbor runs.
+- **LLM path:** `--provider anthropic` (default model `claude-opus-5-5`, overridable with
+  `VERIFORGE_MODEL`) adds model proposals and synthesizes implementations as anchored edits
+  plus tests (structured JSON), and they go through the identical gates. **No API key was
+  available, so the committed dataset was generated offline and no live model call was
+  made.** The LLM path is covered by unit tests with a stubbed transport only.
 
 ## Known limitations
 
-These are stated plainly because the alternative is overclaiming.
-
-- **Isolation is process-level, not a security sandbox.** Snapshots are temporary
-  directories; suites run as subprocesses under `sys.executable` with a timeout, a
-  credential-scrubbed environment and a fixed working directory. The original working
-  tree is never executed against or modified (`tests/test_validate.py` asserts this).
-  There is no filesystem, network or syscall confinement: a candidate patch can still
-  read your disk or open sockets. Untrusted submissions belong in a container or VM.
-  Ingested archives refuse link, absolute-path and `..` members, but that hardens
-  *extraction* only — it is not containment.
-- **Symbol-level analysis is Python-only.** Other languages are ingested, inventoried and
-  hashed, but no recipes target them yet.
-- **The recipe library is shape-matched, not open-ended.** Six recipes ship, each bound
-  to verbatim source anchors. A repository that matches none produces a run with zero
-  challenges and a rejection table naming every missing module and anchor — honest and
-  actionable, but not useful without new recipes. This is the single biggest limitation
-  of the current implementation.
-- **Generated prose is deterministic by default, not creative.** With `--provider
-  anthropic` the narrative becomes model-authored and therefore stochastic. VeriForge
-  guarantees deterministic *validation and replay of stored artefacts*, not deterministic
-  regeneration.
-- **One expiry-dated fixture depends on the system clock** (the expired discount code
-  assumes a current date after 2020).
-- **Acceptance criteria are verified as a set.** The hidden suite proves the criteria
-  collectively; VeriForge does not claim a one-to-one criterion-to-test mapping, and the
-  evaluation output says so.
-- **No concurrency testing.** The oversell bug is a logic defect; VeriForge does not
-  generate tests for genuine race conditions.
-
----
+- **Python and Click only.** Zod and JsonCpp are not supported (TypeScript/C++ analysis
+  was out of scope, as P2).
+- **Offline implementation strategies are finite.** Five recipes exist; a sixth catalog
+  proposal (Path suffix filtering) is novel and distinct, but was rejected as "no verified
+  implementation strategy".
+- **Measured on one machine.** Docker 29.5 via Colima on Apple Silicon (arm64). The base
+  image is pinned by its multi-arch index digest, but amd64 was not executed here.
+- **DNS works inside the sandbox.** Harbor's egress sidecar deliberately allows the
+  container resolver; HTTP(S) egress is blocked (measured).
+- **`git` and `less` come from Debian unpinned** (version pinning of apt packages is fragile).
+  Python packages and the base image are pinned.
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `veriforge/ingest.py` | Repository intelligence: walk, exclude, detect, hash |
-| `veriforge/analysis/` | Python AST analysis (no target code is imported) |
-| `veriforge/recipes/` | Recipe framework + six shape-matched task generators |
-| `veriforge/patching.py` | Anchored patch ops, dry-run, unified-diff rendering |
-| `veriforge/validate.py` | The validation engine |
-| `veriforge/scoring.py` | Explainable, execution-gated quality score |
-| `veriforge/variation.py` | Similarity, near-duplicate detection, diversity metrics |
-| `veriforge/generate.py` | Pipeline orchestration and artefact packaging |
-| `veriforge/evaluate.py` | Candidate evaluation runner and deterministic replay |
-| `veriforge/cli.py` | `python3 -m veriforge …` |
-| `web/` | FastAPI dashboard (no build step, vanilla JS) |
-| `fixtures/shopcart/` | The demo target repository: a Flask commerce API + 30 tests |
-| `tests/` | VeriForge's own suite — 109 tests |
-| `demo/candidates/` | Deliberately partial solutions, for the evaluation demo |
-| `runs/` | Committed evidence from a real run |
-
-## Judge checklist
-
-| # | Deliverable | Where | Verified |
-| --- | --- | --- | --- |
-| 1 | Runnable source code | `veriforge/`, `web/`, `fixtures/shopcart/` | `make test` — 109 passing |
-| 2 | Setup and execution instructions | this README, `make help` | reproduced in a clean venv on pytest 9.2 / Flask 3.1 / FastAPI 0.165 |
-| 3 | Sample challenge packages | `runs/<run_id>/challenges/<TASK-ID>/` | 6 packages, each pinned to a commit + content hash |
-| 4 | Reference implementations | `…/reference/patch.json`, `patch.diff` | all 6 apply and pass: `make demo` |
-| 5 | Automated tests | `…/reference/tests/*.py` | 95 functions / 109 cases; 73 fail on baseline, 109 pass on reference |
-| 6 | Validation evidence | `runs/<run_id>/REPORT.md`, `validation.json` | `make prove` prints the raw pytest output |
-| 7 | Technical explanation | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/AUDIT.md](docs/AUDIT.md) | — |
-| 8 | Live demonstration instructions | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (90-second and 5-minute) | — |
-
-What is **implemented and executed in this repository**: the full pipeline, all five
-validation steps, deterministic replay, candidate evaluation, the dashboard, and the
-109-test suite — all reproduced from scratch in a clean virtualenv.
-What is **optional**: the live Anthropic prose provider (needs `ANTHROPIC_API_KEY`;
-**not exercised** in the committed evidence).
-What is **not present**: any organiser-supplied starter repository or task-interface
-specification — none was found in this workspace, so none was integrated against; see
-[docs/AUDIT.md](docs/AUDIT.md) §5 and [docs/CHALLENGE_PACKAGE.md](docs/CHALLENGE_PACKAGE.md).
+| `configs/targets/click.json` | approved repository, SHA, license, pinned runtime |
+| `veriforge/harbor_factory/` | the Harbor task factory (see ARCHITECTURE Part I) |
+| `veriforge/harbor_factory/features/` | five feature recipes + LLM `DynamicRecipe` |
+| `veriforge/harbor_factory/assets/` | `test.sh`, `grade.py`, `vf_report.py` shipped in every package |
+| `harbor_agents/veriforge_probe.py` | Harbor agent that measures isolation from inside the sandbox |
+| `datasets/veriforge/` | the five Harbor task packages + `dataset_manifest.json` |
+| `runs/harbor/<run_id>/` | evidence: baseline, suite, proposals, screening, per-task proof, mutation, Harbor jobs, variation, replay, report |
+| `veriforge/` (rest), `fixtures/shopcart/`, `runs/run_*` | the original offline engine and its ShopCart demo ([docs/OFFLINE_DEMO.md](docs/OFFLINE_DEMO.md)) |
+| `web/` | dashboard: `/harbor` for this submission, `/` for the offline demo |
+| `tests/` | VeriForge's own test suite (offline; no Docker or Harbor needed) |
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design, data model, decisions
-- [docs/AUDIT.md](docs/AUDIT.md) — independent reproduction, six defects found and fixed,
-  the measured generalisation boundary, and exactly what is model-generated
-- [docs/CHALLENGE_PACKAGE.md](docs/CHALLENGE_PACKAGE.md) — the challenge package schema
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — a five-minute walkthrough
-- [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) — problem, solution, differentiation
+- [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) — requirement-by-requirement compliance and results
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design and decisions
+- [docs/AUDIT.md](docs/AUDIT.md) — security checklist, isolation measurements, defects found while building
+- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — judge demo and video recording plan
+- [docs/PRESENTATION_OUTLINE.md](docs/PRESENTATION_OUTLINE.md) — slide-by-slide outline for the Innodata template
+- [docs/OFFLINE_DEMO.md](docs/OFFLINE_DEMO.md) — the original engine and ShopCart demo

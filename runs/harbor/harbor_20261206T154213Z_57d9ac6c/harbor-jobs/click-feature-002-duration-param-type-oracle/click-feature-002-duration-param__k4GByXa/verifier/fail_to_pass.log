@@ -1,0 +1,4 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_duration_param_type.py
+
+......................................                                   [100%]
+38 passed in 0.05s

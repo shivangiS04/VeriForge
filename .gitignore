@@ -10,3 +10,11 @@ venv/
 *.sqlite
 *.db
 # Keep runs/ tracked: the committed run is the submission's evidence.
+.venv-harbor/
+.work/
+jobs/
+# Local secrets and editor/Office temporary files
+.env
+.env.*
+~$*
+submission/VeriForge_Source.zip

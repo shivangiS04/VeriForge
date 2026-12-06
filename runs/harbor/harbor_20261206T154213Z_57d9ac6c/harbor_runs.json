@@ -1,0 +1,512 @@
+{
+  "click-feature-001-command-aliases": {
+    "nop": {
+      "agent": "nop",
+      "command": "harbor run -p datasets/veriforge/click-feature-001-command-aliases -a nop -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-001-command-aliases-nop --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.64,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 20,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-001-command-aliase__kaMuTAS",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-001-command-aliases-nop",
+      "isolation_probe": null
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "harbor run -p datasets/veriforge/click-feature-001-command-aliases -a oracle -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-001-command-aliases-oracle --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.99,
+      "reward": 1.0,
+      "reward_txt": "1.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 20,
+          "passed": 20
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "all fail_to_pass and pass_to_pass tests passed",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "8f2160dfb79b2c2a6a3b406dafe260406ccd1e8052df7784bd2b077ce89aec4b"
+      },
+      "trial_name": "click-feature-001-command-aliase__33e7gWP",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-001-command-aliases-oracle",
+      "isolation_probe": null
+    },
+    "isolation-probe": {
+      "agent": "veriforge_probe:IsolationProbeAgent",
+      "command": "harbor run -p datasets/veriforge/click-feature-001-command-aliases -a veriforge_probe:IsolationProbeAgent -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-001-command-aliases-isolation-probe --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 47.78,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 20,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-001-command-aliase__j5uieRt",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-001-command-aliases-isolation-probe",
+      "isolation_probe": {
+        "tests_dir_exists": false,
+        "solution_dir_exists": false,
+        "hidden_files_found": [],
+        "feature_test_module_in_repo": [],
+        "uid": 1000,
+        "user": "agent",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "git_status_porcelain": "",
+        "network": {
+          "https://pypi.org/simple/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "https://github.com/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "http://example.com/": "blocked (RemoteDisconnected: Remote end closed connection without response)",
+          "dns:pypi.org": "resolved"
+        },
+        "network_egress_observed": false,
+        "credential_like_env_names": [
+          "GPG_KEY"
+        ],
+        "probe_exit_code": 0,
+        "instruction_chars": 5756,
+        "instruction_mentions_hidden_files": []
+      }
+    }
+  },
+  "click-feature-002-duration-param-type": {
+    "nop": {
+      "agent": "nop",
+      "command": "harbor run -p datasets/veriforge/click-feature-002-duration-param-type -a nop -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-002-duration-param-type-nop --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 43.09,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 38,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 868,
+          "passed": 868
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-002-duration-param__E54sdfT",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-002-duration-param-type-nop",
+      "isolation_probe": null
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "harbor run -p datasets/veriforge/click-feature-002-duration-param-type -a oracle -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-002-duration-param-type-oracle --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 44.84,
+      "reward": 1.0,
+      "reward_txt": "1.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 38,
+          "passed": 38
+        },
+        "pass_to_pass": {
+          "expected": 868,
+          "passed": 868
+        },
+        "rule": "all fail_to_pass and pass_to_pass tests passed",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "70d07a907637e5f1fad5825fe5bb808099b60bf3d5d2380377c7db131ea8b972"
+      },
+      "trial_name": "click-feature-002-duration-param__k4GByXa",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-002-duration-param-type-oracle",
+      "isolation_probe": null
+    },
+    "isolation-probe": {
+      "agent": "veriforge_probe:IsolationProbeAgent",
+      "command": "harbor run -p datasets/veriforge/click-feature-002-duration-param-type -a veriforge_probe:IsolationProbeAgent -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-002-duration-param-type-isolation-probe --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 44.32,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 38,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 868,
+          "passed": 868
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-002-duration-param__WwEPqWk",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-002-duration-param-type-isolation-probe",
+      "isolation_probe": {
+        "tests_dir_exists": false,
+        "solution_dir_exists": false,
+        "hidden_files_found": [],
+        "feature_test_module_in_repo": [],
+        "uid": 1000,
+        "user": "agent",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "git_status_porcelain": "",
+        "network": {
+          "https://pypi.org/simple/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "https://github.com/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "http://example.com/": "blocked (RemoteDisconnected: Remote end closed connection without response)",
+          "dns:pypi.org": "resolved"
+        },
+        "network_egress_observed": false,
+        "credential_like_env_names": [
+          "GPG_KEY"
+        ],
+        "probe_exit_code": 0,
+        "instruction_chars": 4650,
+        "instruction_mentions_hidden_files": []
+      }
+    }
+  },
+  "click-feature-003-response-files": {
+    "nop": {
+      "agent": "nop",
+      "command": "harbor run -p datasets/veriforge/click-feature-003-response-files -a nop -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-003-response-files-nop --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.23,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 16,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-003-response-files__LPamPzn",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-003-response-files-nop",
+      "isolation_probe": null
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "harbor run -p datasets/veriforge/click-feature-003-response-files -a oracle -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-003-response-files-oracle --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.2,
+      "reward": 1.0,
+      "reward_txt": "1.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 16,
+          "passed": 16
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "all fail_to_pass and pass_to_pass tests passed",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "ff51f81a8135b810738b73502f4a8f14bd98550c03ffb98b521847058ce86dff"
+      },
+      "trial_name": "click-feature-003-response-files__TYuGUy4",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-003-response-files-oracle",
+      "isolation_probe": null
+    },
+    "isolation-probe": {
+      "agent": "veriforge_probe:IsolationProbeAgent",
+      "command": "harbor run -p datasets/veriforge/click-feature-003-response-files -a veriforge_probe:IsolationProbeAgent -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-003-response-files-isolation-probe --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 47.11,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 16,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-003-response-files__24gKiuk",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-003-response-files-isolation-probe",
+      "isolation_probe": {
+        "tests_dir_exists": false,
+        "solution_dir_exists": false,
+        "hidden_files_found": [],
+        "feature_test_module_in_repo": [],
+        "uid": 1000,
+        "user": "agent",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "git_status_porcelain": "",
+        "network": {
+          "https://pypi.org/simple/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "https://github.com/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "http://example.com/": "blocked (RemoteDisconnected: Remote end closed connection without response)",
+          "dns:pypi.org": "resolved"
+        },
+        "network_egress_observed": false,
+        "credential_like_env_names": [
+          "GPG_KEY"
+        ],
+        "probe_exit_code": 0,
+        "instruction_chars": 5043,
+        "instruction_mentions_hidden_files": []
+      }
+    }
+  },
+  "click-feature-004-help-examples": {
+    "nop": {
+      "agent": "nop",
+      "command": "harbor run -p datasets/veriforge/click-feature-004-help-examples -a nop -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-004-help-examples-nop --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.66,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 11,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-004-help-examples__53TQxLR",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-004-help-examples-nop",
+      "isolation_probe": null
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "harbor run -p datasets/veriforge/click-feature-004-help-examples -a oracle -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-004-help-examples-oracle --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.1,
+      "reward": 1.0,
+      "reward_txt": "1.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 11,
+          "passed": 11
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "all fail_to_pass and pass_to_pass tests passed",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "d10af4d61b0a01cc38707fce1bc723436f33ae8193df7733149ab5623af35fb9"
+      },
+      "trial_name": "click-feature-004-help-examples__39c8U6e",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-004-help-examples-oracle",
+      "isolation_probe": null
+    },
+    "isolation-probe": {
+      "agent": "veriforge_probe:IsolationProbeAgent",
+      "command": "harbor run -p datasets/veriforge/click-feature-004-help-examples -a veriforge_probe:IsolationProbeAgent -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-004-help-examples-isolation-probe --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.5,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 11,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-004-help-examples__pEDjEM9",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-004-help-examples-isolation-probe",
+      "isolation_probe": {
+        "tests_dir_exists": false,
+        "solution_dir_exists": false,
+        "hidden_files_found": [],
+        "feature_test_module_in_repo": [],
+        "uid": 1000,
+        "user": "agent",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "git_status_porcelain": "",
+        "network": {
+          "https://pypi.org/simple/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "https://github.com/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "http://example.com/": "blocked (RemoteDisconnected: Remote end closed connection without response)",
+          "dns:pypi.org": "resolved"
+        },
+        "network_egress_observed": false,
+        "credential_like_env_names": [
+          "GPG_KEY"
+        ],
+        "probe_exit_code": 0,
+        "instruction_chars": 4810,
+        "instruction_mentions_hidden_files": []
+      }
+    }
+  },
+  "click-feature-005-mutually-exclusive-options": {
+    "nop": {
+      "agent": "nop",
+      "command": "harbor run -p datasets/veriforge/click-feature-005-mutually-exclusive-options -a nop -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-005-mutually-exclusive-options-nop --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.4,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 17,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-005-mutually-exclu__chNoLcv",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-005-mutually-exclusive-options-nop",
+      "isolation_probe": null
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "harbor run -p datasets/veriforge/click-feature-005-mutually-exclusive-options -a oracle -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-005-mutually-exclusive-options-oracle --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 45.77,
+      "reward": 1.0,
+      "reward_txt": "1.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 17,
+          "passed": 17
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "all fail_to_pass and pass_to_pass tests passed",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "f28d276725c5ee634ce066a2ca7069aaa3773e395a6496a97ca123008b4f6a0f"
+      },
+      "trial_name": "click-feature-005-mutually-exclu__w7b9usb",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-005-mutually-exclusive-options-oracle",
+      "isolation_probe": null
+    },
+    "isolation-probe": {
+      "agent": "veriforge_probe:IsolationProbeAgent",
+      "command": "harbor run -p datasets/veriforge/click-feature-005-mutually-exclusive-options -a veriforge_probe:IsolationProbeAgent -k 1 -o .work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-005-mutually-exclusive-options-isolation-probe --no-delete -y",
+      "exit_code": 0,
+      "duration_s": 46.81,
+      "reward": 0.0,
+      "reward_txt": "0.0",
+      "exception": null,
+      "exception_message": null,
+      "verifier": {
+        "fail_to_pass": {
+          "expected": 17,
+          "passed": 0
+        },
+        "pass_to_pass": {
+          "expected": 1655,
+          "passed": 1655
+        },
+        "rule": "no fail_to_pass test passed (feature absent), no regressions",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "graded_source_sha256": "9fc2eb98464f7bf00a5a991eb3a3952b829739040f3048fb42f1cbe1b1dc92d8"
+      },
+      "trial_name": "click-feature-005-mutually-exclu__HryycRk",
+      "evidence_dir": "runs/harbor/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-005-mutually-exclusive-options-isolation-probe",
+      "isolation_probe": {
+        "tests_dir_exists": false,
+        "solution_dir_exists": false,
+        "hidden_files_found": [],
+        "feature_test_module_in_repo": [],
+        "uid": 1000,
+        "user": "agent",
+        "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+        "git_status_porcelain": "",
+        "network": {
+          "https://pypi.org/simple/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "https://github.com/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+          "http://example.com/": "blocked (RemoteDisconnected: Remote end closed connection without response)",
+          "dns:pypi.org": "resolved"
+        },
+        "network_egress_observed": false,
+        "credential_like_env_names": [
+          "GPG_KEY"
+        ],
+        "probe_exit_code": 0,
+        "instruction_chars": 5321,
+        "instruction_mentions_hidden_files": []
+      }
+    }
+  }
+}

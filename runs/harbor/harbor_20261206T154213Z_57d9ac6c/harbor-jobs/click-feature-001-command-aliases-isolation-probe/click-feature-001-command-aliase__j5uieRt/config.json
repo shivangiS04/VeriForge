@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "<repo>/datasets/veriforge/click-feature-001-command-aliases"
+    },
+    "trial_name": "click-feature-001-command-aliase__j5uieRt",
+    "trials_dir": "<repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-001-command-aliases-isolation-probe",
+    "agent": {
+        "name": "veriforge_probe:IsolationProbeAgent"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a81624b7-ba2e-410e-8961-505cd36211e2"
+}

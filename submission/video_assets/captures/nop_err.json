@@ -1,0 +1,5 @@
+{
+ "cmd": "grep -m1 '^E ' click-feature-001-command-aliase__kaMuTAS/verifier/fail_to_pass.log",
+ "out": "E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n",
+ "exit": 0
+}

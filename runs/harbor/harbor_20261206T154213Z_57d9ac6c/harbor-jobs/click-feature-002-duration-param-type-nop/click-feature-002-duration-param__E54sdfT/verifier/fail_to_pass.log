@@ -1,0 +1,328 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_duration_param_type.py
+
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_valid_durations[45-expected0] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_valid_durations[1.5-expected1] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_valid_durations[30s-expected2] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_valid_durations[15m-expected3] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_valid_durations[2h-expected4] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_valid_durations[3d-expected5] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_valid_durations[1w-expected6] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_valid_durations[250ms-expected7] _____________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_valid_durations[1h30m-expected8] _____________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_valid_durations[2d12h-expected9] _____________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________ test_valid_durations[1w2d3h4m5s6ms-expected10] ________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_valid_durations[1.5h-expected11] _____________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_valid_durations[2H-expected12] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_valid_durations[1M30S-expected13] ____________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+___________________ test_valid_durations[  10m  -expected14] ___________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_valid_durations[0s-expected15] ______________________
+tests/test_duration_param_type.py:37: in test_valid_durations
+    assert click.Duration().convert(text, None, None) == expected
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________________ test_invalid_durations_fail[] _________________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_invalid_durations_fail[abc] _______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_invalid_durations_fail[10x] _______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_invalid_durations_fail[-5s] _______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_invalid_durations_fail[1h1h] _______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_invalid_durations_fail[30m1h] ______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_invalid_durations_fail[1h30] _______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_invalid_durations_fail[1.2.3s] ______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________________ test_invalid_durations_fail[h] ________________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_invalid_durations_fail[5 m] _______________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_invalid_durations_fail[1s500ms1m] ____________________
+tests/test_duration_param_type.py:46: in test_invalid_durations_fail
+    click.Duration().convert(text, None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+______________________ test_command_line_value_converted _______________________
+tests/test_duration_param_type.py:62: in test_command_line_value_converted
+    result = CliRunner().invoke(_timeout_command(), ["--timeout", "1h30m"])
+                                ^^^^^^^^^^^^^^^^^^
+tests/test_duration_param_type.py:52: in _timeout_command
+    @click.option("--timeout", type=click.Duration(**type_kwargs), default="30s",
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+________________________ test_string_default_converted _________________________
+tests/test_duration_param_type.py:68: in test_string_default_converted
+    result = CliRunner().invoke(_timeout_command(), [])
+                                ^^^^^^^^^^^^^^^^^^
+tests/test_duration_param_type.py:52: in _timeout_command
+    @click.option("--timeout", type=click.Duration(**type_kwargs), default="30s",
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_timedelta_default_passes_through _____________________
+tests/test_duration_param_type.py:75: in test_timedelta_default_passes_through
+    @click.option("--keep", type=click.Duration(), default=timedelta(days=7))
+                                 ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+___________________________ test_numbers_are_seconds ___________________________
+tests/test_duration_param_type.py:85: in test_numbers_are_seconds
+    assert click.Duration().convert(5, None, None) == timedelta(seconds=5)
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_____________________ test_environment_variable_converted ______________________
+tests/test_duration_param_type.py:90: in test_environment_variable_converted
+    result = CliRunner().invoke(_timeout_command(), [], env={"APP_TIMEOUT": "2m"})
+                                ^^^^^^^^^^^^^^^^^^
+tests/test_duration_param_type.py:52: in _timeout_command
+    @click.option("--timeout", type=click.Duration(**type_kwargs), default="30s",
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+__________________ test_invalid_value_is_usage_error_from_cli __________________
+tests/test_duration_param_type.py:96: in test_invalid_value_is_usage_error_from_cli
+    result = CliRunner().invoke(_timeout_command(), ["--timeout", "soon"])
+                                ^^^^^^^^^^^^^^^^^^
+tests/test_duration_param_type.py:52: in _timeout_command
+    @click.option("--timeout", type=click.Duration(**type_kwargs), default="30s",
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+__________________________ test_bounds_are_inclusive ___________________________
+tests/test_duration_param_type.py:105: in test_bounds_are_inclusive
+    assert runner.invoke(_timeout_command(**kwargs), ["--timeout", "10s"]).exit_code == 0
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_duration_param_type.py:52: in _timeout_command
+    @click.option("--timeout", type=click.Duration(**type_kwargs), default="30s",
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+___________________________ test_single_sided_bounds ___________________________
+tests/test_duration_param_type.py:116: in test_single_sided_bounds
+    assert click.Duration(max=timedelta(minutes=1)).convert("59s", None, None) == timedelta(seconds=59)
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+____________________ test_bounds_apply_to_timedelta_values _____________________
+tests/test_duration_param_type.py:124: in test_bounds_apply_to_timedelta_values
+    click.Duration(max=timedelta(seconds=1)).convert(timedelta(seconds=2), None, None)
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_help_shows_duration_metavar _______________________
+tests/test_duration_param_type.py:128: in test_help_shows_duration_metavar
+    result = CliRunner().invoke(_timeout_command(), ["--help"])
+                                ^^^^^^^^^^^^^^^^^^
+tests/test_duration_param_type.py:52: in _timeout_command
+    @click.option("--timeout", type=click.Duration(**type_kwargs), default="30s",
+                                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+_______________________ test_exports_repr_and_info_dict ________________________
+tests/test_duration_param_type.py:134: in test_exports_repr_and_info_dict
+    assert click.Duration is click.types.Duration
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: Duration
+=========================== short test summary info ============================
+FAILED tests/test_duration_param_type.py::test_valid_durations[45-expected0]
+FAILED tests/test_duration_param_type.py::test_valid_durations[1.5-expected1]
+FAILED tests/test_duration_param_type.py::test_valid_durations[30s-expected2]
+FAILED tests/test_duration_param_type.py::test_valid_durations[15m-expected3]
+FAILED tests/test_duration_param_type.py::test_valid_durations[2h-expected4]
+FAILED tests/test_duration_param_type.py::test_valid_durations[3d-expected5]
+FAILED tests/test_duration_param_type.py::test_valid_durations[1w-expected6]
+FAILED tests/test_duration_param_type.py::test_valid_durations[250ms-expected7]
+FAILED tests/test_duration_param_type.py::test_valid_durations[1h30m-expected8]
+FAILED tests/test_duration_param_type.py::test_valid_durations[2d12h-expected9]
+FAILED tests/test_duration_param_type.py::test_valid_durations[1w2d3h4m5s6ms-expected10]
+FAILED tests/test_duration_param_type.py::test_valid_durations[1.5h-expected11]
+FAILED tests/test_duration_param_type.py::test_valid_durations[2H-expected12]
+FAILED tests/test_duration_param_type.py::test_valid_durations[1M30S-expected13]
+FAILED tests/test_duration_param_type.py::test_valid_durations[  10m  -expected14]
+FAILED tests/test_duration_param_type.py::test_valid_durations[0s-expected15]
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[] - Att...
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[abc] - ...
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[10x] - ...
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[-5s] - ...
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[1h1h]
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[30m1h]
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[1h30]
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[1.2.3s]
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[h] - At...
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[5 m] - ...
+FAILED tests/test_duration_param_type.py::test_invalid_durations_fail[1s500ms1m]
+FAILED tests/test_duration_param_type.py::test_command_line_value_converted
+FAILED tests/test_duration_param_type.py::test_string_default_converted - Att...
+FAILED tests/test_duration_param_type.py::test_timedelta_default_passes_through
+FAILED tests/test_duration_param_type.py::test_numbers_are_seconds - Attribut...
+FAILED tests/test_duration_param_type.py::test_environment_variable_converted
+FAILED tests/test_duration_param_type.py::test_invalid_value_is_usage_error_from_cli
+FAILED tests/test_duration_param_type.py::test_bounds_are_inclusive - Attribu...
+FAILED tests/test_duration_param_type.py::test_single_sided_bounds - Attribut...
+FAILED tests/test_duration_param_type.py::test_bounds_apply_to_timedelta_values
+FAILED tests/test_duration_param_type.py::test_help_shows_duration_metavar - ...
+FAILED tests/test_duration_param_type.py::test_exports_repr_and_info_dict - A...
+38 failed in 0.27s

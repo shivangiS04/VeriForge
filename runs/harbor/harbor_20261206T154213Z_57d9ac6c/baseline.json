@@ -1,0 +1,28 @@
+{
+  "repository": "pallets/click",
+  "repository_url": "https://github.com/pallets/click",
+  "expected_commit": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+  "commit": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+  "tree": "df31833cf09e896bc0cb3b38891c7dc10fe4b357",
+  "clean": true,
+  "origin_url": "https://github.com/pallets/click",
+  "version": "8.5.1",
+  "license": "BSD-3-Clause",
+  "describe": "57d9ac6",
+  "commit_date": "2026-11-06T09:37:26-08:00",
+  "commit_subject": "Release 8.5.1 (#3908)",
+  "content_hash": "9bdc327bd63d41c5591aa0cf11cb55ecb593f0563c585f01f7eb5d0b1d4dd787",
+  "file_count": 177,
+  "checkout_dir": ".work/checkouts/click-57d9ac6c2cf7",
+  "verification_command": "git -C <checkout> rev-parse HEAD  # must print 57d9ac6c2cf793217c7d7b5386281539f17d701c",
+  "verified_at": "2026-12-06T15:42:16Z",
+  "checks": {
+    "commit_matches_approved_sha": true,
+    "working_tree_clean": true,
+    "origin_is_designated_repository": true,
+    "version_matches": true,
+    "license_matches": true
+  },
+  "ok": true,
+  "upstream_ref_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+}

@@ -1,0 +1,129 @@
+{
+  "changed_symbols": {
+    "src/click/types.py": {
+      "added": [
+        "Duration",
+        "Duration.__init__",
+        "Duration.__repr__",
+        "Duration._describe_range",
+        "Duration._parse",
+        "Duration.convert",
+        "Duration.to_info_dict",
+        "DurationInfoDict"
+      ],
+      "modified": []
+    },
+    "src/click/__init__.py": {
+      "added": [],
+      "modified": []
+    }
+  },
+  "candidate_files": [
+    "tests/test_context.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_options.py",
+    "tests/test_shell_completion.py",
+    "tests/test_types/test_File.py",
+    "tests/test_types/test_FloatRange.py",
+    "tests/test_types/test_FuncParamType.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_types/test_Path.py",
+    "tests/test_types/test_convert_type.py"
+  ],
+  "rationale": {
+    "tests/test_context.py": [
+      "types"
+    ],
+    "tests/test_info_dict.py": [
+      "<invariant>",
+      "to_info_dict",
+      "types"
+    ],
+    "tests/test_options.py": [
+      "convert",
+      "types"
+    ],
+    "tests/test_shell_completion.py": [
+      "types"
+    ],
+    "tests/test_types/test_File.py": [
+      "convert"
+    ],
+    "tests/test_types/test_FloatRange.py": [
+      "convert"
+    ],
+    "tests/test_types/test_FuncParamType.py": [
+      "convert",
+      "types"
+    ],
+    "tests/test_types/test_IntRange.py": [
+      "convert"
+    ],
+    "tests/test_types/test_Path.py": [
+      "convert"
+    ],
+    "tests/test_types/test_convert_type.py": [
+      "convert",
+      "types"
+    ],
+    "tests/test_imports.py": [
+      "<invariant>"
+    ]
+  },
+  "pass_to_pass_per_file": {
+    "tests/test_context.py": 30,
+    "tests/test_imports.py": 1,
+    "tests/test_info_dict.py": 38,
+    "tests/test_options.py": 676,
+    "tests/test_shell_completion.py": 58,
+    "tests/test_types/test_File.py": 2,
+    "tests/test_types/test_FloatRange.py": 8,
+    "tests/test_types/test_FuncParamType.py": 2,
+    "tests/test_types/test_IntRange.py": 14,
+    "tests/test_types/test_Path.py": 9,
+    "tests/test_types/test_convert_type.py": 30
+  },
+  "excluded_skipped_or_xfail": 0,
+  "regressions": [],
+  "baseline_feature_outcomes": {
+    "tests/test_duration_param_type.py::test_bounds_apply_to_timedelta_values": "failed",
+    "tests/test_duration_param_type.py::test_bounds_are_inclusive": "failed",
+    "tests/test_duration_param_type.py::test_command_line_value_converted": "failed",
+    "tests/test_duration_param_type.py::test_environment_variable_converted": "failed",
+    "tests/test_duration_param_type.py::test_exports_repr_and_info_dict": "failed",
+    "tests/test_duration_param_type.py::test_help_shows_duration_metavar": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[-5s]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[1.2.3s]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[10x]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[1h1h]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[1h30]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[1s500ms1m]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[30m1h]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[5 m]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[abc]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_durations_fail[h]": "failed",
+    "tests/test_duration_param_type.py::test_invalid_value_is_usage_error_from_cli": "failed",
+    "tests/test_duration_param_type.py::test_numbers_are_seconds": "failed",
+    "tests/test_duration_param_type.py::test_single_sided_bounds": "failed",
+    "tests/test_duration_param_type.py::test_string_default_converted": "failed",
+    "tests/test_duration_param_type.py::test_timedelta_default_passes_through": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[  10m  -expected14]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[0s-expected15]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[1.5-expected1]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[1.5h-expected11]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[15m-expected3]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[1M30S-expected13]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[1h30m-expected8]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[1w-expected6]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[1w2d3h4m5s6ms-expected10]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[250ms-expected7]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[2H-expected12]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[2d12h-expected9]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[2h-expected4]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[30s-expected2]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[3d-expected5]": "failed",
+    "tests/test_duration_param_type.py::test_valid_durations[45-expected0]": "failed"
+  }
+}

@@ -286,6 +286,79 @@ def api_replay(req: ReplayRequest):
 
 
 # --------------------------------------------------------------------------- #
+# Harbor factory (read-only views of committed evidence and packages)
+# --------------------------------------------------------------------------- #
+REPO_ROOT = Path(__file__).resolve().parent.parent
+HARBOR_RUNS = REPO_ROOT / "runs" / "harbor"
+DATASET = REPO_ROOT / "datasets" / "veriforge"
+HARBOR_RUN_FILES = ("summary", "baseline", "baseline_suite", "toolchain", "screening",
+                    "harbor_static", "harbor_runs", "variation", "replay", "replay_harbor")
+PACKAGE_PREVIEW_LIMIT = 60_000
+
+
+def _harbor_run(run_id: str) -> Path:
+    path = HARBOR_RUNS / run_id
+    if not run_id.startswith("harbor_") or "/" in run_id or not (path / "summary.json").exists():
+        raise HTTPException(404, f"unknown harbor run {run_id}")
+    return path
+
+
+def _task_dir(task_id: str) -> Path:
+    known = {p.name: p for p in DATASET.iterdir() if (p / "task.toml").exists()} \
+        if DATASET.exists() else {}
+    if task_id not in known:
+        raise HTTPException(404, f"unknown task {task_id}")
+    return known[task_id]
+
+
+@app.get("/api/harbor/runs")
+def api_harbor_runs():
+    rows = []
+    for p in sorted(HARBOR_RUNS.glob("harbor_*"), reverse=True):
+        if (p / "summary.json").exists():
+            s = json.loads((p / "summary.json").read_text())
+            rows.append({"run_id": s["run_id"], "created_at": s["created_at"],
+                         "totals": s["totals"]})
+    return rows
+
+
+@app.get("/api/harbor/runs/{run_id}")
+def api_harbor_run(run_id: str):
+    path = _harbor_run(run_id)
+    out = {}
+    for name in HARBOR_RUN_FILES:
+        f = path / f"{name}.json"
+        out[name] = json.loads(f.read_text()) if f.exists() else None
+    return out
+
+
+@app.get("/api/harbor/runs/{run_id}/report", response_class=PlainTextResponse)
+def api_harbor_report(run_id: str):
+    return (_harbor_run(run_id) / "REPORT.md").read_text()
+
+
+@app.get("/api/harbor/tasks/{task_id}")
+def api_harbor_task(task_id: str):
+    tdir = _task_dir(task_id)
+    files = {}
+    for p in sorted(tdir.rglob("*")):
+        if not p.is_file() or "__pycache__" in p.parts:
+            continue
+        rel = str(p.relative_to(tdir))
+        text = p.read_text(errors="replace")
+        files[rel] = {"bytes": p.stat().st_size,
+                      "executable": bool(p.stat().st_mode & 0o111),
+                      "content": text[:PACKAGE_PREVIEW_LIMIT],
+                      "truncated": len(text) > PACKAGE_PREVIEW_LIMIT}
+    return {"task_id": task_id, "files": files}
+
+
+@app.get("/harbor")
+def harbor_page():
+    return FileResponse(STATIC / "harbor.html")
+
+
+# --------------------------------------------------------------------------- #
 # static
 # --------------------------------------------------------------------------- #
 @app.get("/")

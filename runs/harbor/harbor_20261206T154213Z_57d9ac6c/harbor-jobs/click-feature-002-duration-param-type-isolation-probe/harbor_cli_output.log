@@ -1,0 +1,24 @@
+$ harbor run -p <repo>/datasets/veriforge/click-feature-002-duration-param-type -a veriforge_probe:IsolationProbeAgent -k 1 -o <repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs --job-name click-feature-002-duration-param-type-isolation-probe --no-delete -y
+
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
+adhoc • veriforge-isolation-probe
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 37s
+Results written to <repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-002-duration-param-type-isolation-probe/result.json
+Inspect results by running `harbor view <repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs`
+Share results by running `harbor upload <repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-002-duration-param-type-isolation-probe`
+
+
+Agent 'veriforge-isolation-probe' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.

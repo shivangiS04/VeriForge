@@ -1,0 +1,170 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_response_files.py
+
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+______________________ test_response_file_replaces_token _______________________
+/app/tests/test_response_files.py:39: in test_response_file_replaces_token
+    result = runner.invoke(_greet(), ["@flags.txt"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+______________________ test_tokens_are_inserted_in_place _______________________
+/app/tests/test_response_files.py:47: in test_tokens_are_inserted_in_place
+    result = runner.invoke(_greet(), ["a", "@middle.txt", "d", "--loud"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+___________________________ test_quotes_and_comments ___________________________
+/app/tests/test_response_files.py:55: in test_quotes_and_comments
+    result = runner.invoke(_greet(), ["@flags.txt"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+___________________ test_nested_response_files_are_expanded ____________________
+/app/tests/test_response_files.py:64: in test_nested_response_files_are_expanded
+    result = runner.invoke(_greet(), ["@outer.txt"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+_______________ test_recursive_inclusion_is_a_usage_error[False] _______________
+/app/tests/test_response_files.py:77: in test_recursive_inclusion_is_a_usage_error
+    result = runner.invoke(_greet(), ["@a.txt"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+_______________ test_recursive_inclusion_is_a_usage_error[True] ________________
+/app/tests/test_response_files.py:77: in test_recursive_inclusion_is_a_usage_error
+    result = runner.invoke(_greet(), ["@a.txt"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+_________________ test_missing_response_file_is_a_usage_error __________________
+/app/tests/test_response_files.py:85: in test_missing_response_file_is_a_usage_error
+    result = runner.invoke(_greet(), ["@does-not-exist.txt"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+_______________________ test_double_dash_stops_expansion _______________________
+/app/tests/test_response_files.py:94: in test_double_dash_stops_expansion
+    result = runner.invoke(_greet(), ["@flags.txt", "--", "@flags.txt"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+_________________ test_double_dash_inside_file_stops_expansion _________________
+/app/tests/test_response_files.py:102: in test_double_dash_inside_file_stops_expansion
+    result = runner.invoke(_greet(), ["@flags.txt", "@also-literal"])
+                           ^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+____________________ test_bare_prefix_is_an_ordinary_value _____________________
+tests/test_response_files.py:108: in test_bare_prefix_is_an_ordinary_value
+    result = CliRunner().invoke(_greet(), ["@"])
+                                ^^^^^^^^
+tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+______________________________ test_custom_prefix ______________________________
+/app/tests/test_response_files.py:116: in test_custom_prefix
+    result = runner.invoke(_greet(prefix="+"), ["+flags.txt", "@flags.txt"])
+                           ^^^^^^^^^^^^^^^^^^
+/app/tests/test_response_files.py:14: in _greet
+    @click.command(response_file_prefix=prefix)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+__________________ test_group_expands_tokens_for_subcommands ___________________
+/app/tests/test_response_files.py:122: in test_group_expands_tokens_for_subcommands
+    @click.group(response_file_prefix="@")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+___________________________ test_attribute_is_stored ___________________________
+tests/test_response_files.py:140: in test_attribute_is_stored
+    assert click.Command("x", response_file_prefix="@").response_file_prefix == "@"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+________________________ test_invalid_prefix_rejected[] ________________________
+tests/test_response_files.py:147: in test_invalid_prefix_rejected
+    click.Command("x", response_file_prefix=prefix)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+_______________________ test_invalid_prefix_rejected[ ] ________________________
+tests/test_response_files.py:147: in test_invalid_prefix_rejected
+    click.Command("x", response_file_prefix=prefix)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+_______________________ test_invalid_prefix_rejected[@ ] _______________________
+tests/test_response_files.py:147: in test_invalid_prefix_rejected
+    click.Command("x", response_file_prefix=prefix)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'response_file_prefix'
+=========================== short test summary info ============================
+FAILED tests/test_response_files.py::test_response_file_replaces_token - Type...
+FAILED tests/test_response_files.py::test_tokens_are_inserted_in_place - Type...
+FAILED tests/test_response_files.py::test_quotes_and_comments - TypeError: Co...
+FAILED tests/test_response_files.py::test_nested_response_files_are_expanded
+FAILED tests/test_response_files.py::test_recursive_inclusion_is_a_usage_error[False]
+FAILED tests/test_response_files.py::test_recursive_inclusion_is_a_usage_error[True]
+FAILED tests/test_response_files.py::test_missing_response_file_is_a_usage_error
+FAILED tests/test_response_files.py::test_double_dash_stops_expansion - TypeE...
+FAILED tests/test_response_files.py::test_double_dash_inside_file_stops_expansion
+FAILED tests/test_response_files.py::test_bare_prefix_is_an_ordinary_value - ...
+FAILED tests/test_response_files.py::test_custom_prefix - TypeError: Command....
+FAILED tests/test_response_files.py::test_group_expands_tokens_for_subcommands
+FAILED tests/test_response_files.py::test_attribute_is_stored - TypeError: Co...
+FAILED tests/test_response_files.py::test_invalid_prefix_rejected[] - TypeErr...
+FAILED tests/test_response_files.py::test_invalid_prefix_rejected[ ] - TypeEr...
+FAILED tests/test_response_files.py::test_invalid_prefix_rejected[@ ] - TypeE...
+16 failed in 0.18s

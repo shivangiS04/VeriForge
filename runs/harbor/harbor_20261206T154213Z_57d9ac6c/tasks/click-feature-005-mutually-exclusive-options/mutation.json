@@ -1,0 +1,178 @@
+{
+  "mutants": [
+    {
+      "kind": "semantic",
+      "mutant_id": "defaults-count-as-supplied",
+      "description": "values coming from defaults/default_map are treated as user-supplied",
+      "status": "killed",
+      "reward": 0.411765,
+      "package_importable": true,
+      "fail_to_pass_failing": 10,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_default_map_values_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_defaults_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs",
+        "tests/test_mutually_exclusive_options.py::test_groups_are_independent",
+        "tests/test_mutually_exclusive_options.py::test_positional_arguments_can_be_members",
+        "tests/test_mutually_exclusive_options.py::test_unsupplied_members_are_not_named"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 7.62
+    },
+    {
+      "kind": "semantic",
+      "mutant_id": "environment-ignored",
+      "description": "values supplied through environment variables are not counted",
+      "status": "killed",
+      "reward": 0.941176,
+      "package_importable": true,
+      "fail_to_pass_failing": 1,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 7.72
+    },
+    {
+      "kind": "semantic",
+      "mutant_id": "no-declaration-validation",
+      "description": "unknown parameter names in a group are silently accepted",
+      "status": "killed",
+      "reward": 0.941176,
+      "package_importable": true,
+      "fail_to_pass_failing": 1,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_unknown_parameter_name_rejected"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 7.55
+    },
+    {
+      "kind": "semantic",
+      "mutant_id": "only-first-conflict-named",
+      "description": "the error message names only the first supplied member",
+      "status": "killed",
+      "reward": 0.764706,
+      "package_importable": true,
+      "fail_to_pass_failing": 4,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_groups_are_independent",
+        "tests/test_mutually_exclusive_options.py::test_members_listed_in_declaration_order",
+        "tests/test_mutually_exclusive_options.py::test_two_members_supplied_is_a_usage_error"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 7.37
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-1",
+      "description": "reference without edit 1 of 4 (src/click/core.py: 'hidden: bool = False,')",
+      "status": "killed",
+      "reward": 0.0,
+      "package_importable": true,
+      "fail_to_pass_failing": 17,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_default_map_values_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_defaults_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs",
+        "tests/test_mutually_exclusive_options.py::test_groups_are_independent",
+        "tests/test_mutually_exclusive_options.py::test_help_still_works"
+      ],
+      "pass_to_pass_failing": 1387,
+      "regression_detected_by": [
+        "tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]"
+      ],
+      "duration_s": 92.79
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-2",
+      "description": "reference without edit 2 of 4 (src/click/core.py: 'self.hidden = hidden')",
+      "status": "killed",
+      "reward": 0.0,
+      "package_importable": true,
+      "fail_to_pass_failing": 16,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_default_map_values_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_defaults_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs",
+        "tests/test_mutually_exclusive_options.py::test_groups_are_independent",
+        "tests/test_mutually_exclusive_options.py::test_members_listed_in_declaration_order"
+      ],
+      "pass_to_pass_failing": 945,
+      "regression_detected_by": [
+        "tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]"
+      ],
+      "duration_s": 37.33
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-3",
+      "description": "reference without edit 3 of 4 (src/click/core.py: 'for name, value in ctx.params.items():')",
+      "status": "killed",
+      "reward": 0.588235,
+      "package_importable": true,
+      "fail_to_pass_failing": 7,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs",
+        "tests/test_mutually_exclusive_options.py::test_groups_are_independent",
+        "tests/test_mutually_exclusive_options.py::test_members_listed_in_declaration_order",
+        "tests/test_mutually_exclusive_options.py::test_positional_arguments_can_be_members",
+        "tests/test_mutually_exclusive_options.py::test_two_members_supplied_is_a_usage_error"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 7.55
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-4",
+      "description": "reference without edit 4 of 4 (src/click/core.py: 'ctx.args = args')",
+      "status": "killed",
+      "reward": 0.235294,
+      "package_importable": true,
+      "fail_to_pass_failing": 13,
+      "fail_to_pass_total": 17,
+      "detected_by": [
+        "tests/test_mutually_exclusive_options.py::test_default_map_values_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_defaults_do_not_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied",
+        "tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs",
+        "tests/test_mutually_exclusive_options.py::test_groups_are_independent",
+        "tests/test_mutually_exclusive_options.py::test_members_listed_in_declaration_order"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 7.56
+    }
+  ],
+  "semantic": {
+    "total": 4,
+    "killed": 4,
+    "score": 1.0
+  },
+  "ablation": {
+    "total": 4,
+    "killed": 4,
+    "score": 1.0
+  }
+}

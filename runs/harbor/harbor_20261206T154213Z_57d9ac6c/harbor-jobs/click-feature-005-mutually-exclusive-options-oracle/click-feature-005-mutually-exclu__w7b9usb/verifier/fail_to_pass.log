@@ -1,0 +1,4 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_mutually_exclusive_options.py
+
+.................                                                        [100%]
+17 passed in 0.04s

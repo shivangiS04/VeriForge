@@ -1,0 +1,5 @@
+{
+ "cmd": "tail -n 3 click-feature-001-command-aliase__kaMuTAS/verifier/fail_to_pass.log",
+ "out": "FAILED tests/test_command_aliases.py::test_nested_group_alias - TypeError: Co...\nFAILED tests/test_command_aliases.py::test_info_dict_lists_registered_names_only\n20 failed in 0.49s\n",
+ "exit": 0
+}

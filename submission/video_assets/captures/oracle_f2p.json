@@ -1,0 +1,5 @@
+{
+ "cmd": "tail -n 3 click-feature-001-command-aliase__33e7gWP/verifier/fail_to_pass.log",
+ "out": "\n....................                                                     [100%]\n20 passed in 0.04s\n",
+ "exit": 0
+}

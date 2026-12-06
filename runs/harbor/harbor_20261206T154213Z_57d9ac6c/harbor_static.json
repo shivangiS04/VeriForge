@@ -1,0 +1,254 @@
+{
+  "lint_default": {
+    "command": "lint datasets/veriforge/click-feature-001-command-aliases datasets/veriforge/click-feature-002-duration-param-type datasets/veriforge/click-feature-003-response-files datasets/veriforge/click-feature-004-help-examples datasets/veriforge/click-feature-005-mutually-exclusive-options --json",
+    "exit_code": 0,
+    "findings": [],
+    "raw": "[]\n",
+    "selected": "default"
+  },
+  "lint_select_all": {
+    "command": "lint datasets/veriforge/click-feature-001-command-aliases datasets/veriforge/click-feature-002-duration-param-type datasets/veriforge/click-feature-003-response-files datasets/veriforge/click-feature-004-help-examples datasets/veriforge/click-feature-005-mutually-exclusive-options --json --select ALL",
+    "exit_code": 0,
+    "findings": [],
+    "raw": "[]\n",
+    "selected": "ALL"
+  },
+  "task_loader": [
+    {
+      "path": "datasets/veriforge/click-feature-001-command-aliases",
+      "ok": true,
+      "name": "veriforge/click-feature-001-command-aliases",
+      "schema_version": "1.4",
+      "verifier_mode": "separate",
+      "network_mode": "no-network",
+      "metadata_keys": [
+        "base_commit",
+        "base_tree",
+        "category",
+        "difficulty",
+        "estimated_minutes",
+        "fail_to_pass_count",
+        "feature_id",
+        "generation_mode",
+        "generator",
+        "harbor_version_required",
+        "integration_points",
+        "license",
+        "new_api",
+        "pass_to_pass_count",
+        "prompt_template_version",
+        "proposal_id",
+        "repository",
+        "repository_url",
+        "repository_version",
+        "selection_score",
+        "task_type",
+        "title"
+      ],
+      "instruction_chars": 5756,
+      "artifacts": [
+        {
+          "source": "/app/src",
+          "destination": null,
+          "exclude": [
+            "__pycache__",
+            "*.pyc"
+          ],
+          "service": null
+        }
+      ],
+      "agent_user": "agent",
+      "has_solution": true,
+      "has_test_script": true
+    },
+    {
+      "path": "datasets/veriforge/click-feature-002-duration-param-type",
+      "ok": true,
+      "name": "veriforge/click-feature-002-duration-param-type",
+      "schema_version": "1.4",
+      "verifier_mode": "separate",
+      "network_mode": "no-network",
+      "metadata_keys": [
+        "base_commit",
+        "base_tree",
+        "category",
+        "difficulty",
+        "estimated_minutes",
+        "fail_to_pass_count",
+        "feature_id",
+        "generation_mode",
+        "generator",
+        "harbor_version_required",
+        "integration_points",
+        "license",
+        "new_api",
+        "pass_to_pass_count",
+        "prompt_template_version",
+        "proposal_id",
+        "repository",
+        "repository_url",
+        "repository_version",
+        "selection_score",
+        "task_type",
+        "title"
+      ],
+      "instruction_chars": 4650,
+      "artifacts": [
+        {
+          "source": "/app/src",
+          "destination": null,
+          "exclude": [
+            "__pycache__",
+            "*.pyc"
+          ],
+          "service": null
+        }
+      ],
+      "agent_user": "agent",
+      "has_solution": true,
+      "has_test_script": true
+    },
+    {
+      "path": "datasets/veriforge/click-feature-003-response-files",
+      "ok": true,
+      "name": "veriforge/click-feature-003-response-files",
+      "schema_version": "1.4",
+      "verifier_mode": "separate",
+      "network_mode": "no-network",
+      "metadata_keys": [
+        "base_commit",
+        "base_tree",
+        "category",
+        "difficulty",
+        "estimated_minutes",
+        "fail_to_pass_count",
+        "feature_id",
+        "generation_mode",
+        "generator",
+        "harbor_version_required",
+        "integration_points",
+        "license",
+        "new_api",
+        "pass_to_pass_count",
+        "prompt_template_version",
+        "proposal_id",
+        "repository",
+        "repository_url",
+        "repository_version",
+        "selection_score",
+        "task_type",
+        "title"
+      ],
+      "instruction_chars": 5043,
+      "artifacts": [
+        {
+          "source": "/app/src",
+          "destination": null,
+          "exclude": [
+            "__pycache__",
+            "*.pyc"
+          ],
+          "service": null
+        }
+      ],
+      "agent_user": "agent",
+      "has_solution": true,
+      "has_test_script": true
+    },
+    {
+      "path": "datasets/veriforge/click-feature-004-help-examples",
+      "ok": true,
+      "name": "veriforge/click-feature-004-help-examples",
+      "schema_version": "1.4",
+      "verifier_mode": "separate",
+      "network_mode": "no-network",
+      "metadata_keys": [
+        "base_commit",
+        "base_tree",
+        "category",
+        "difficulty",
+        "estimated_minutes",
+        "fail_to_pass_count",
+        "feature_id",
+        "generation_mode",
+        "generator",
+        "harbor_version_required",
+        "integration_points",
+        "license",
+        "new_api",
+        "pass_to_pass_count",
+        "prompt_template_version",
+        "proposal_id",
+        "repository",
+        "repository_url",
+        "repository_version",
+        "selection_score",
+        "task_type",
+        "title"
+      ],
+      "instruction_chars": 4810,
+      "artifacts": [
+        {
+          "source": "/app/src",
+          "destination": null,
+          "exclude": [
+            "__pycache__",
+            "*.pyc"
+          ],
+          "service": null
+        }
+      ],
+      "agent_user": "agent",
+      "has_solution": true,
+      "has_test_script": true
+    },
+    {
+      "path": "datasets/veriforge/click-feature-005-mutually-exclusive-options",
+      "ok": true,
+      "name": "veriforge/click-feature-005-mutually-exclusive-options",
+      "schema_version": "1.4",
+      "verifier_mode": "separate",
+      "network_mode": "no-network",
+      "metadata_keys": [
+        "base_commit",
+        "base_tree",
+        "category",
+        "difficulty",
+        "estimated_minutes",
+        "fail_to_pass_count",
+        "feature_id",
+        "generation_mode",
+        "generator",
+        "harbor_version_required",
+        "integration_points",
+        "license",
+        "new_api",
+        "pass_to_pass_count",
+        "prompt_template_version",
+        "proposal_id",
+        "repository",
+        "repository_url",
+        "repository_version",
+        "selection_score",
+        "task_type",
+        "title"
+      ],
+      "instruction_chars": 5321,
+      "artifacts": [
+        {
+          "source": "/app/src",
+          "destination": null,
+          "exclude": [
+            "__pycache__",
+            "*.pyc"
+          ],
+          "service": null
+        }
+      ],
+      "agent_user": "agent",
+      "has_solution": true,
+      "has_test_script": true
+    }
+  ],
+  "ok": true
+}

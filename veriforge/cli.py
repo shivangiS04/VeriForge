@@ -65,6 +65,12 @@ def cmd_providers(args) -> int:
 
 
 def cmd_generate(args) -> int:
+    if args.format == "harbor":
+        from .harbor_cli_commands import cmd_generate as harbor_generate
+        if args.source != DEFAULT_SOURCE:
+            raise SystemExit("--format harbor takes --repository/--base-commit, not a source path")
+        args.target = "click"
+        return harbor_generate(args)
     print(f"VeriForge {__version__} - generating challenges from {args.source}\n")
     manifest = run_pipeline(
         source=args.source,
@@ -203,7 +209,23 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--timeout", type=int, default=180, help="per-suite timeout in seconds")
     s.add_argument("--no-validate", action="store_true",
                    help="skip execution validation (artefacts only)")
+    s.add_argument("--format", default="challenge", choices=["challenge", "harbor"],
+                   help="challenge: the original offline pipeline (default); harbor: Harbor "
+                        "v0.25.x feature tasks from the approved Click baseline")
+    s.add_argument("--repository", help="--format harbor: target repository, e.g. pallets/click")
+    s.add_argument("--base-commit", help="--format harbor: the approved 40-character SHA")
+    s.add_argument("--count", type=int, default=5, help="--format harbor: tasks to produce")
+    s.add_argument("--output", default="datasets/veriforge",
+                   help="--format harbor: dataset directory")
+    s.add_argument("--workspace", default=".work", help="--format harbor: scratch directory")
+    s.add_argument("--run-dir", help="--format harbor: evidence directory")
+    s.add_argument("--no-harbor-runs", action="store_true")
+    s.add_argument("--no-mutation", action="store_true")
+    s.add_argument("--no-probe", action="store_true")
     s.set_defaults(func=cmd_generate)
+
+    from .harbor_cli_commands import add_parser as add_harbor_parser
+    add_harbor_parser(sub)
 
     s = sub.add_parser("runs", help="list stored runs")
     s.set_defaults(func=cmd_runs)

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "<repo>/datasets/veriforge/click-feature-003-response-files"
+    },
+    "trial_name": "click-feature-003-response-files__24gKiuk",
+    "trials_dir": "<repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-003-response-files-isolation-probe",
+    "agent": {
+        "name": "veriforge_probe:IsolationProbeAgent"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "44cdbbd8-9e37-4e6a-9647-82812fba27dd"
+}

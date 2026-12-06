@@ -1,0 +1,5 @@
+{
+ "cmd": "tail -n 1 logs/baseline_upstream_suite.log",
+ "out": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.53s\n",
+ "exit": 0
+}

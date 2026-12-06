@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeriForge - Harbor task factory</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/harbor.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>VeriForge</h1>
+    <span class="tag">Harbor v0.25 feature tasks from the approved <em>pallets/click</em> baseline</span>
+  </div>
+  <div class="spacer"></div>
+  <a class="badge" href="/">offline challenge demo &rarr;</a>
+  <span class="badge" id="harborBadge">harbor -</span>
+  <label class="field compact"><select id="runSelect"></select></label>
+</header>
+
+<main class="single">
+  <div class="content">
+    <div class="panel" id="targetPanel">
+      <h3>Target repository and approved baseline</h3>
+      <div id="targetBody" class="empty">Loading&hellip;</div>
+    </div>
+
+    <div class="panel">
+      <h3>Run evidence</h3>
+      <div class="tiles" id="tiles"></div>
+      <p class="note" id="legendNote"></p>
+    </div>
+
+    <div class="panel">
+      <h3>Generated tasks <span class="badge">click a row for the Harbor package</span></h3>
+      <div id="tasksBody"></div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="panel">
+        <h3>Proposal screening</h3>
+        <div id="funnelBody"></div>
+      </div>
+      <div class="panel">
+        <h3>Isolation probe <span class="badge">inside Harbor's agent container</span></h3>
+        <div id="probeBody"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Variation between tasks <span class="badge">changed symbols &middot; test APIs &middot; acceptance text &middot; interactions &middot; category</span></h3>
+      <div id="variationBody"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Reproducibility</h3>
+      <div id="replayBody"></div>
+    </div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <header>
+    <h3 id="dTitle">Task</h3>
+    <button class="ghost" id="dClose">Close</button>
+  </header>
+  <div class="tabs" id="dTabs"></div>
+  <div class="body" id="dBody"></div>
+</div>
+
+<script src="/static/harbor.js"></script>
+</body>
+</html>

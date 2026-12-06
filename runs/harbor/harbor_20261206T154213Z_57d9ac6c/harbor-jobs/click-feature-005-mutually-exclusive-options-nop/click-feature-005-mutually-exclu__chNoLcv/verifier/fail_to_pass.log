@@ -1,0 +1,189 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_mutually_exclusive_options.py
+
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_two_members_supplied_is_a_usage_error __________________
+tests/test_mutually_exclusive_options.py:27: in test_two_members_supplied_is_a_usage_error
+    result = CliRunner().invoke(_export_command(), ["--json", "--yaml"])
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+____________________ test_unsupplied_members_are_not_named _____________________
+tests/test_mutually_exclusive_options.py:37: in test_unsupplied_members_are_not_named
+    result = CliRunner().invoke(_export_command(), ["--json", "--yaml"])
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+___________________ test_members_listed_in_declaration_order ___________________
+tests/test_mutually_exclusive_options.py:44: in test_members_listed_in_declaration_order
+    result = CliRunner().invoke(_export_command(), ["--csv", "--yaml", "--json"])
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+__________________ test_zero_or_one_member_is_accepted[args0] __________________
+tests/test_mutually_exclusive_options.py:52: in test_zero_or_one_member_is_accepted
+    result = CliRunner().invoke(_export_command(), args)
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+__________________ test_zero_or_one_member_is_accepted[args1] __________________
+tests/test_mutually_exclusive_options.py:52: in test_zero_or_one_member_is_accepted
+    result = CliRunner().invoke(_export_command(), args)
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+__________________ test_zero_or_one_member_is_accepted[args2] __________________
+tests/test_mutually_exclusive_options.py:52: in test_zero_or_one_member_is_accepted
+    result = CliRunner().invoke(_export_command(), args)
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+__________________ test_zero_or_one_member_is_accepted[args3] __________________
+tests/test_mutually_exclusive_options.py:52: in test_zero_or_one_member_is_accepted
+    result = CliRunner().invoke(_export_command(), args)
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+____________________ test_defaults_do_not_count_as_supplied ____________________
+tests/test_mutually_exclusive_options.py:58: in test_defaults_do_not_count_as_supplied
+    @click.command(mutually_exclusive=[("level", "quiet")])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+_______________ test_default_map_values_do_not_count_as_supplied _______________
+tests/test_mutually_exclusive_options.py:70: in test_default_map_values_do_not_count_as_supplied
+    command = _export_command(default_map={"as_yaml": True})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+__________________ test_environment_values_count_as_supplied ___________________
+tests/test_mutually_exclusive_options.py:77: in test_environment_values_count_as_supplied
+    result = CliRunner().invoke(_export_command(), ["--yaml"], env={"EXPORT_JSON": "1"})
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+_________________________ test_groups_are_independent __________________________
+tests/test_mutually_exclusive_options.py:84: in test_groups_are_independent
+    command = _export_command(groups=[("as_json", "as_yaml"), ("as_csv", "compress")])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+____________ test_group_enforces_constraint_before_subcommand_runs _____________
+tests/test_mutually_exclusive_options.py:95: in test_group_enforces_constraint_before_subcommand_runs
+    @click.group(mutually_exclusive=[("verbose", "quiet")])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+___________________ test_positional_arguments_can_be_members ___________________
+tests/test_mutually_exclusive_options.py:115: in test_positional_arguments_can_be_members
+    @click.command(mutually_exclusive=[("path", "stdin")])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+____________________________ test_help_still_works _____________________________
+tests/test_mutually_exclusive_options.py:128: in test_help_still_works
+    result = CliRunner().invoke(_export_command(), ["--json", "--yaml", "--help"])
+                                ^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+_______________________ test_normalised_groups_attribute _______________________
+tests/test_mutually_exclusive_options.py:134: in test_normalised_groups_attribute
+    command = _export_command(groups=[["as_json", "as_yaml"]])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mutually_exclusive_options.py:14: in _export_command
+    @click.command(mutually_exclusive=list(groups), context_settings=settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+_____________________ test_unknown_parameter_name_rejected _____________________
+tests/test_mutually_exclusive_options.py:141: in test_unknown_parameter_name_rejected
+    click.Command(
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+______________________ test_single_member_group_rejected _______________________
+tests/test_mutually_exclusive_options.py:150: in test_single_member_group_rejected
+    click.Command("cli", params=[click.Option(["--json"])], mutually_exclusive=[("json",)])
+E   TypeError: Command.__init__() got an unexpected keyword argument 'mutually_exclusive'
+=========================== short test summary info ============================
+FAILED tests/test_mutually_exclusive_options.py::test_two_members_supplied_is_a_usage_error
+FAILED tests/test_mutually_exclusive_options.py::test_unsupplied_members_are_not_named
+FAILED tests/test_mutually_exclusive_options.py::test_members_listed_in_declaration_order
+FAILED tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args0]
+FAILED tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args1]
+FAILED tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args2]
+FAILED tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args3]
+FAILED tests/test_mutually_exclusive_options.py::test_defaults_do_not_count_as_supplied
+FAILED tests/test_mutually_exclusive_options.py::test_default_map_values_do_not_count_as_supplied
+FAILED tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied
+FAILED tests/test_mutually_exclusive_options.py::test_groups_are_independent
+FAILED tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs
+FAILED tests/test_mutually_exclusive_options.py::test_positional_arguments_can_be_members
+FAILED tests/test_mutually_exclusive_options.py::test_help_still_works - Type...
+FAILED tests/test_mutually_exclusive_options.py::test_normalised_groups_attribute
+FAILED tests/test_mutually_exclusive_options.py::test_unknown_parameter_name_rejected
+FAILED tests/test_mutually_exclusive_options.py::test_single_member_group_rejected
+17 failed in 0.20s

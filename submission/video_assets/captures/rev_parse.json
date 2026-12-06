@@ -1,0 +1,5 @@
+{
+ "cmd": "git -C <checkout> rev-parse HEAD",
+ "out": "57d9ac6c2cf793217c7d7b5386281539f17d701c\n",
+ "exit": 0
+}

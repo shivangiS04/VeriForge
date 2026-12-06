@@ -1,0 +1,174 @@
+{
+  "mutants": [
+    {
+      "kind": "semantic",
+      "mutant_id": "double-dash-ignored",
+      "description": "tokens after a standalone -- are still expanded",
+      "status": "killed",
+      "reward": 0.875,
+      "package_importable": true,
+      "fail_to_pass_failing": 2,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_double_dash_inside_file_stops_expansion",
+        "tests/test_response_files.py::test_double_dash_stops_expansion"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 10.88
+    },
+    {
+      "kind": "semantic",
+      "mutant_id": "comments-not-stripped",
+      "description": "'#' comments inside response files become arguments",
+      "status": "killed",
+      "reward": 0.9375,
+      "package_importable": true,
+      "fail_to_pass_failing": 1,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_quotes_and_comments"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 10.71
+    },
+    {
+      "kind": "semantic",
+      "mutant_id": "not-recursive",
+      "description": "tokens read from a response file are not expanded again",
+      "status": "killed",
+      "reward": 0.75,
+      "package_importable": true,
+      "fail_to_pass_failing": 4,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_double_dash_inside_file_stops_expansion",
+        "tests/test_response_files.py::test_nested_response_files_are_expanded",
+        "tests/test_response_files.py::test_recursive_inclusion_is_a_usage_error[False]",
+        "tests/test_response_files.py::test_recursive_inclusion_is_a_usage_error[True]"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 10.0
+    },
+    {
+      "kind": "semantic",
+      "mutant_id": "bare-prefix-treated-as-file",
+      "description": "a token equal to the prefix alone is treated as a response file",
+      "status": "killed",
+      "reward": 0.9375,
+      "package_importable": true,
+      "fail_to_pass_failing": 1,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_bare_prefix_is_an_ordinary_value"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 10.12
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-1",
+      "description": "reference without edit 1 of 4 (src/click/core.py: 'hidden: bool = False,')",
+      "status": "killed",
+      "reward": 0.0,
+      "package_importable": true,
+      "fail_to_pass_failing": 16,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_attribute_is_stored",
+        "tests/test_response_files.py::test_bare_prefix_is_an_ordinary_value",
+        "tests/test_response_files.py::test_custom_prefix",
+        "tests/test_response_files.py::test_double_dash_inside_file_stops_expansion",
+        "tests/test_response_files.py::test_double_dash_stops_expansion",
+        "tests/test_response_files.py::test_group_expands_tokens_for_subcommands"
+      ],
+      "pass_to_pass_failing": 1387,
+      "regression_detected_by": [
+        "tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]"
+      ],
+      "duration_s": 100.88
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-2",
+      "description": "reference without edit 2 of 4 (src/click/core.py: 'self.hidden = hidden')",
+      "status": "killed",
+      "reward": 0.0,
+      "package_importable": true,
+      "fail_to_pass_failing": 16,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_attribute_is_stored",
+        "tests/test_response_files.py::test_bare_prefix_is_an_ordinary_value",
+        "tests/test_response_files.py::test_custom_prefix",
+        "tests/test_response_files.py::test_double_dash_inside_file_stops_expansion",
+        "tests/test_response_files.py::test_double_dash_stops_expansion",
+        "tests/test_response_files.py::test_group_expands_tokens_for_subcommands"
+      ],
+      "pass_to_pass_failing": 1204,
+      "regression_detected_by": [
+        "tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]",
+        "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]"
+      ],
+      "duration_s": 42.75
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-3",
+      "description": "reference without edit 3 of 4 (src/click/core.py: 'def parse_args(self, ctx: Context, args: list[str]) -> list[')",
+      "status": "killed",
+      "reward": 0.3125,
+      "package_importable": true,
+      "fail_to_pass_failing": 11,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_custom_prefix",
+        "tests/test_response_files.py::test_double_dash_inside_file_stops_expansion",
+        "tests/test_response_files.py::test_double_dash_stops_expansion",
+        "tests/test_response_files.py::test_group_expands_tokens_for_subcommands",
+        "tests/test_response_files.py::test_missing_response_file_is_a_usage_error",
+        "tests/test_response_files.py::test_nested_response_files_are_expanded"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 7.49
+    },
+    {
+      "kind": "ablation",
+      "mutant_id": "drop-edit-4",
+      "description": "reference without edit 4 of 4 (src/click/core.py: 'ctx.args = args')",
+      "status": "killed",
+      "reward": 0.25,
+      "package_importable": true,
+      "fail_to_pass_failing": 12,
+      "fail_to_pass_total": 16,
+      "detected_by": [
+        "tests/test_response_files.py::test_bare_prefix_is_an_ordinary_value",
+        "tests/test_response_files.py::test_custom_prefix",
+        "tests/test_response_files.py::test_double_dash_inside_file_stops_expansion",
+        "tests/test_response_files.py::test_double_dash_stops_expansion",
+        "tests/test_response_files.py::test_group_expands_tokens_for_subcommands",
+        "tests/test_response_files.py::test_missing_response_file_is_a_usage_error"
+      ],
+      "pass_to_pass_failing": 0,
+      "regression_detected_by": [],
+      "duration_s": 8.13
+    }
+  ],
+  "semantic": {
+    "total": 4,
+    "killed": 4,
+    "score": 1.0
+  },
+  "ablation": {
+    "total": 4,
+    "killed": 4,
+    "score": 1.0
+  }
+}

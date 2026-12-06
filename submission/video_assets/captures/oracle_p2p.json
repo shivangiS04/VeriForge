@@ -1,0 +1,5 @@
+{
+ "cmd": "tail -n 1 click-feature-001-command-aliase__33e7gWP/verifier/pass_to_pass.log",
+ "out": "1655 passed, 24 skipped, 30000 deselected, 1 xfailed in 4.28s\n",
+ "exit": 0
+}

@@ -1,0 +1,2385 @@
+{
+  "summary": {
+    "package": "click",
+    "modules": {
+      "__init__": {
+        "path": "src/click/__init__.py",
+        "loc": 145,
+        "classes": 0,
+        "functions": 1
+      },
+      "_compat": {
+        "path": "src/click/_compat.py",
+        "loc": 591,
+        "classes": 3,
+        "functions": 27
+      },
+      "_termui_impl": {
+        "path": "src/click/_termui_impl.py",
+        "loc": 971,
+        "classes": 3,
+        "functions": 9
+      },
+      "_textwrap": {
+        "path": "src/click/_textwrap.py",
+        "loc": 189,
+        "classes": 1,
+        "functions": 1
+      },
+      "_utils": {
+        "path": "src/click/_utils.py",
+        "loc": 46,
+        "classes": 1,
+        "functions": 0
+      },
+      "_winconsole": {
+        "path": "src/click/_winconsole.py",
+        "loc": 293,
+        "classes": 4,
+        "functions": 5
+      },
+      "core": {
+        "path": "src/click/core.py",
+        "loc": 3826,
+        "classes": 11,
+        "functions": 10
+      },
+      "decorators": {
+        "path": "src/click/decorators.py",
+        "loc": 626,
+        "classes": 0,
+        "functions": 22
+      },
+      "exceptions": {
+        "path": "src/click/exceptions.py",
+        "loc": 379,
+        "classes": 12,
+        "functions": 2
+      },
+      "formatting": {
+        "path": "src/click/formatting.py",
+        "loc": 321,
+        "classes": 1,
+        "functions": 4
+      },
+      "globals": {
+        "path": "src/click/globals.py",
+        "loc": 68,
+        "classes": 0,
+        "functions": 6
+      },
+      "parser": {
+        "path": "src/click/parser.py",
+        "loc": 534,
+        "classes": 4,
+        "functions": 4
+      },
+      "shell_completion": {
+        "path": "src/click/shell_completion.py",
+        "loc": 797,
+        "classes": 7,
+        "functions": 13
+      },
+      "termui": {
+        "path": "src/click/termui.py",
+        "loc": 1025,
+        "classes": 0,
+        "functions": 27
+      },
+      "testing": {
+        "path": "src/click/testing.py",
+        "loc": 797,
+        "classes": 7,
+        "functions": 2
+      },
+      "types": {
+        "path": "src/click/types.py",
+        "loc": 1438,
+        "classes": 24,
+        "functions": 6
+      },
+      "utils": {
+        "path": "src/click/utils.py",
+        "loc": 677,
+        "classes": 3,
+        "functions": 13
+      }
+    },
+    "public_api_count": 64,
+    "class_count": 81,
+    "function_count": 128,
+    "type_hierarchies": {
+      "ClickException": [
+        "exceptions.BadArgumentUsage",
+        "exceptions.BadOptionUsage",
+        "exceptions.BadParameter",
+        "exceptions.FileError",
+        "exceptions.MissingParameter",
+        "exceptions.NoArgsIsHelpError",
+        "exceptions.NoSuchCommand",
+        "exceptions.NoSuchOption",
+        "exceptions.UsageError"
+      ],
+      "Command": [
+        "core.CommandCollection",
+        "core.Group",
+        "core._BaseCommand",
+        "core._MultiCommand"
+      ],
+      "Exception": [
+        "exceptions.BadArgumentUsage",
+        "exceptions.BadOptionUsage",
+        "exceptions.BadParameter",
+        "exceptions.ClickException",
+        "exceptions.FileError",
+        "exceptions.MissingParameter",
+        "exceptions.NoArgsIsHelpError",
+        "exceptions.NoSuchCommand",
+        "exceptions.NoSuchOption",
+        "exceptions.UsageError"
+      ],
+      "ParamType": [
+        "types.BoolParamType",
+        "types.Choice",
+        "types.CompositeParamType",
+        "types.DateTime",
+        "types.FloatRange",
+        "types.FuncParamType",
+        "types.IntRange",
+        "types.StringParamType",
+        "types._NumberParamTypeBase",
+        "types._NumberRangeBase"
+      ],
+      "Parameter": [
+        "core.Argument",
+        "core.Option"
+      ]
+    },
+    "tests": {
+      "framework": "pytest",
+      "file_count": 43,
+      "test_function_count": 573,
+      "fixtures": [
+        "runner"
+      ],
+      "conventions": {
+        "uses_CliRunner": 5,
+        "uses_runner_fixture": 20,
+        "uses_isolated_filesystem": 2,
+        "uses_tmp_path": 9
+      }
+    },
+    "docs": {
+      "files": 38,
+      "headings": 268
+    },
+    "changelog": {
+      "file": "CHANGES.md",
+      "latest_versions": [],
+      "entries": 0
+    },
+    "build": {
+      "name": "click",
+      "version": "8.5.1",
+      "requires_python": ">=3.10",
+      "dependencies": [],
+      "build_backend": "flit_core.buildapi",
+      "build_requires": [
+        "flit_core>=3.11,<4"
+      ],
+      "pytest": {
+        "testpaths": [
+          "tests"
+        ],
+        "addopts": "-m 'not stress'",
+        "filterwarnings": [
+          "error"
+        ]
+      }
+    },
+    "maintenance_notes": 1
+  },
+  "public_api": {
+    "Argument": "core",
+    "Command": "core",
+    "CommandCollection": "core",
+    "Context": "core",
+    "Group": "core",
+    "Option": "core",
+    "Parameter": "core",
+    "ParameterSource": "core",
+    "argument": "decorators",
+    "command": "decorators",
+    "confirmation_option": "decorators",
+    "custom_version_option": "decorators",
+    "group": "decorators",
+    "help_option": "decorators",
+    "make_pass_decorator": "decorators",
+    "option": "decorators",
+    "pass_context": "decorators",
+    "pass_obj": "decorators",
+    "password_option": "decorators",
+    "version_option": "decorators",
+    "Abort": "exceptions",
+    "BadArgumentUsage": "exceptions",
+    "BadOptionUsage": "exceptions",
+    "BadParameter": "exceptions",
+    "ClickException": "exceptions",
+    "FileError": "exceptions",
+    "MissingParameter": "exceptions",
+    "NoSuchCommand": "exceptions",
+    "NoSuchOption": "exceptions",
+    "UsageError": "exceptions",
+    "HelpFormatter": "formatting",
+    "wrap_text": "formatting",
+    "get_current_context": "globals",
+    "clear": "termui",
+    "confirm": "termui",
+    "echo_via_pager": "termui",
+    "edit": "termui",
+    "get_pager_file": "termui",
+    "getchar": "termui",
+    "launch": "termui",
+    "pause": "termui",
+    "progressbar": "termui",
+    "prompt": "termui",
+    "secho": "termui",
+    "style": "termui",
+    "unstyle": "termui",
+    "BOOL": "types",
+    "Choice": "types",
+    "DateTime": "types",
+    "File": "types",
+    "FLOAT": "types",
+    "FloatRange": "types",
+    "INT": "types",
+    "IntRange": "types",
+    "ParamType": "types",
+    "Path": "types",
+    "STRING": "types",
+    "Tuple": "types",
+    "UNPROCESSED": "types",
+    "UUID": "types",
+    "echo": "utils",
+    "format_filename": "utils",
+    "get_app_dir": "utils",
+    "open_file": "utils"
+  },
+  "classes": {
+    "_compat._NonClosingTextIOWrapper": {
+      "qualname": "_NonClosingTextIOWrapper",
+      "module": "_compat",
+      "lineno": 59,
+      "bases": [
+        "io.TextIOWrapper"
+      ],
+      "methods": [
+        "__init__",
+        "__del__",
+        "isatty"
+      ],
+      "init_params": [
+        "stream",
+        "encoding",
+        "errors",
+        "force_readable",
+        "force_writable",
+        "**extra"
+      ],
+      "attributes": [
+        "_stream"
+      ],
+      "docstring": ""
+    },
+    "_compat._FixupStream": {
+      "qualname": "_FixupStream",
+      "module": "_compat",
+      "lineno": 85,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "__getattr__",
+        "read1",
+        "readable",
+        "writable",
+        "seekable"
+      ],
+      "init_params": [
+        "stream",
+        "force_readable",
+        "force_writable"
+      ],
+      "attributes": [
+        "_force_readable",
+        "_force_writable",
+        "_stream"
+      ],
+      "docstring": "The new io interface needs more from streams than streams\ntraditionally implement.  As such, this fix-up code is necessary in\nsome circumstances.\n\nThe forcing of readable and writable flags are there because some tools\nput badly patched objects on sys (one such offender are certain version\nof jupyte"
+    },
+    "_compat._AtomicFile": {
+      "qualname": "_AtomicFile",
+      "module": "_compat",
+      "lineno": 455,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "name",
+        "close",
+        "__getattr__",
+        "__enter__",
+        "__exit__",
+        "__repr__"
+      ],
+      "init_params": [
+        "f",
+        "tmp_filename",
+        "real_filename"
+      ],
+      "attributes": [
+        "_f",
+        "_real_filename",
+        "_tmp_filename",
+        "closed"
+      ],
+      "docstring": ""
+    },
+    "_termui_impl.ProgressBar": {
+      "qualname": "ProgressBar",
+      "module": "_termui_impl",
+      "lineno": 43,
+      "bases": [
+        "t.Generic[V]"
+      ],
+      "methods": [
+        "__init__",
+        "__enter__",
+        "__exit__",
+        "__iter__",
+        "__next__",
+        "render_finish",
+        "pct",
+        "time_per_iteration",
+        "eta",
+        "format_eta",
+        "format_pos",
+        "format_pct",
+        "format_bar",
+        "format_progress_line",
+        "render_progress",
+        "make_step",
+        "update",
+        "finish",
+        "generator"
+      ],
+      "init_params": [
+        "iterable",
+        "length",
+        "fill_char",
+        "empty_char",
+        "bar_template",
+        "info_sep",
+        "hidden",
+        "show_eta",
+        "show_percent",
+        "show_pos",
+        "item_show_func",
+        "label",
+        "file",
+        "color",
+        "update_min_steps",
+        "width"
+      ],
+      "attributes": [
+        "_completed_intervals",
+        "_is_atty",
+        "_last_line",
+        "autowidth",
+        "avg",
+        "bar_template",
+        "color",
+        "current_item",
+        "empty_char",
+        "entered",
+        "eta_known",
+        "file",
+        "fill_char",
+        "finished",
+        "hidden",
+        "info_sep",
+        "item_show_func",
+        "iter",
+        "label",
+        "last_eta",
+        "length",
+        "max_width",
+        "pos",
+        "show_eta",
+        "show_percent",
+        "show_pos",
+        "start",
+        "update_min_steps",
+        "width"
+      ],
+      "docstring": ""
+    },
+    "_termui_impl._PagerWriter": {
+      "qualname": "_PagerWriter",
+      "module": "_termui_impl",
+      "lineno": 383,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "write",
+        "writelines",
+        "flush",
+        "close",
+        "__getattr__"
+      ],
+      "init_params": [
+        "stream",
+        "color"
+      ],
+      "attributes": [
+        "_stream",
+        "color"
+      ],
+      "docstring": "Wrap a pager's output stream to strip ANSI styling when colors are\ndisabled.\n\nThe wrapped stream is owned by the pager strategy that produced it, so this\nwrapper never closes it: ``_pipepager`` closes its pipe to signal EOF to the\npager process, ``_tempfilepager`` closes and removes its temporary fi"
+    },
+    "_termui_impl.Editor": {
+      "qualname": "Editor",
+      "module": "_termui_impl",
+      "lineno": 681,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "get_editor",
+        "edit_files",
+        "edit",
+        "edit",
+        "edit"
+      ],
+      "init_params": [
+        "editor",
+        "env",
+        "require_save",
+        "extension"
+      ],
+      "attributes": [
+        "editor",
+        "env",
+        "extension",
+        "require_save"
+      ],
+      "docstring": ""
+    },
+    "_textwrap.TextWrapper": {
+      "qualname": "TextWrapper",
+      "module": "_textwrap",
+      "lineno": 38,
+      "bases": [
+        "textwrap.TextWrapper"
+      ],
+      "methods": [
+        "_handle_long_word",
+        "_wrap_chunks",
+        "extra_indent",
+        "indent_only"
+      ],
+      "init_params": [],
+      "attributes": [
+        "initial_indent",
+        "subsequent_indent"
+      ],
+      "docstring": "``textwrap.TextWrapper`` variant that measures widths by visible\ncharacter count.\n\nANSI escape sequences embedded in chunks, indents, or the placeholder are\nexcluded from the width budget. Without this, styled help text (a styled\n``Usage:`` prefix, a colorized option name, ...) would be wrapped earl"
+    },
+    "_utils.Sentinel": {
+      "qualname": "Sentinel",
+      "module": "_utils",
+      "lineno": 7,
+      "bases": [
+        "enum.Enum"
+      ],
+      "methods": [
+        "__repr__",
+        "__copy__",
+        "__deepcopy__",
+        "__reduce_ex__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "FLAG_NEEDS_VALUE",
+        "UNSET"
+      ],
+      "docstring": "Enum used to define sentinel values.\n\n.. seealso::\n\n    `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_."
+    },
+    "_winconsole._WindowsConsoleRawIOBase": {
+      "qualname": "_WindowsConsoleRawIOBase",
+      "module": "_winconsole",
+      "lineno": 114,
+      "bases": [
+        "io.RawIOBase"
+      ],
+      "methods": [
+        "__init__",
+        "isatty"
+      ],
+      "init_params": [
+        "handle"
+      ],
+      "attributes": [
+        "handle"
+      ],
+      "docstring": ""
+    },
+    "_winconsole._WindowsConsoleReader": {
+      "qualname": "_WindowsConsoleReader",
+      "module": "_winconsole",
+      "lineno": 123,
+      "bases": [
+        "_WindowsConsoleRawIOBase"
+      ],
+      "methods": [
+        "readable",
+        "readinto"
+      ],
+      "init_params": [],
+      "attributes": [],
+      "docstring": ""
+    },
+    "_winconsole._WindowsConsoleWriter": {
+      "qualname": "_WindowsConsoleWriter",
+      "module": "_winconsole",
+      "lineno": 158,
+      "bases": [
+        "_WindowsConsoleRawIOBase"
+      ],
+      "methods": [
+        "writable",
+        "_get_error_message",
+        "write"
+      ],
+      "init_params": [],
+      "attributes": [],
+      "docstring": ""
+    },
+    "_winconsole.ConsoleStream": {
+      "qualname": "ConsoleStream",
+      "module": "_winconsole",
+      "lineno": 190,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "name",
+        "write",
+        "writelines",
+        "__getattr__",
+        "isatty",
+        "__repr__"
+      ],
+      "init_params": [
+        "text_stream",
+        "byte_stream"
+      ],
+      "attributes": [
+        "_text_stream",
+        "buffer"
+      ],
+      "docstring": ""
+    },
+    "core.ParameterSource": {
+      "qualname": "ParameterSource",
+      "module": "core",
+      "lineno": 174,
+      "bases": [
+        "enum.IntEnum"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "COMMANDLINE",
+        "DEFAULT",
+        "DEFAULT_MAP",
+        "ENVIRONMENT",
+        "PROMPT"
+      ],
+      "docstring": "This is an :class:`~enum.IntEnum` that indicates the source of a\nparameter's value.\n\nUse :meth:`click.Context.get_parameter_source` to get the\nsource for a parameter by name.\n\nMembers are ordered from most explicit to least explicit source.\nThis allows comparison to check if a value was explicitly p"
+    },
+    "core.Context": {
+      "qualname": "Context",
+      "module": "core",
+      "lineno": 213,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "protected_args",
+        "to_info_dict",
+        "__enter__",
+        "__exit__",
+        "scope",
+        "meta",
+        "make_formatter",
+        "with_resource",
+        "call_on_close",
+        "close",
+        "_close_with_exception_info",
+        "command_path",
+        "find_root",
+        "find_object",
+        "ensure_object",
+        "_default_map_has",
+        "lookup_default",
+        "lookup_default",
+        "lookup_default",
+        "fail",
+        "abort",
+        "exit",
+        "get_usage",
+        "get_help",
+        "_make_sub_context",
+        "invoke",
+        "invoke",
+        "invoke",
+        "forward",
+        "set_parameter_source",
+        "get_parameter_source"
+      ],
+      "init_params": [
+        "command",
+        "parent",
+        "info_name",
+        "obj",
+        "auto_envvar_prefix",
+        "default_map",
+        "terminal_width",
+        "max_content_width",
+        "resilient_parsing",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "ignore_unknown_options",
+        "help_option_names",
+        "token_normalize_func",
+        "color",
+        "show_default"
+      ],
+      "attributes": [
+        "_close_callbacks",
+        "_depth",
+        "_exit_stack",
+        "_meta",
+        "_opt_prefixes",
+        "_param_default_explicit",
+        "_parameter_source",
+        "_protected_args",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "args",
+        "auto_envvar_prefix",
+        "color",
+        "command",
+        "default_map",
+        "formatter_class",
+        "help_option_names",
+        "ignore_unknown_options",
+        "info_name",
+        "invoked_subcommand",
+        "max_content_width",
+        "obj",
+        "params",
+        "parent",
+        "resilient_parsing",
+        "show_default",
+        "terminal_width",
+        "token_normalize_func"
+      ],
+      "docstring": "The context is a special internal object that holds state relevant\nfor the script execution at every single level.  It's normally invisible\nto commands unless they opt-in to getting access to it.\n\nThe context is useful as it can pass internal objects around and can\ncontrol special execution features"
+    },
+    "core.Command": {
+      "qualname": "Command",
+      "module": "core",
+      "lineno": 960,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "__repr__",
+        "get_usage",
+        "get_params",
+        "format_usage",
+        "collect_usage_pieces",
+        "get_help_option_names",
+        "get_help_option",
+        "make_parser",
+        "get_help",
+        "get_short_help_str",
+        "format_help",
+        "format_help_text",
+        "format_options",
+        "format_arguments",
+        "format_epilog",
+        "make_context",
+        "parse_args",
+        "invoke",
+        "shell_complete",
+        "main",
+        "main",
+        "main",
+        "_main_shell_completion",
+        "__call__"
+      ],
+      "init_params": [
+        "name",
+        "context_settings",
+        "callback",
+        "params",
+        "help",
+        "epilog",
+        "short_help",
+        "options_metavar",
+        "add_help_option",
+        "no_args_is_help",
+        "hidden",
+        "deprecated"
+      ],
+      "attributes": [
+        "_help_option",
+        "add_help_option",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "callback",
+        "context_class",
+        "context_settings",
+        "deprecated",
+        "epilog",
+        "help",
+        "hidden",
+        "ignore_unknown_options",
+        "name",
+        "no_args_is_help",
+        "options_metavar",
+        "params",
+        "short_help"
+      ],
+      "docstring": "Commands are the basic building block of command line interfaces in\nClick.  A basic command handles command line parsing and might dispatch\nmore parsing to commands nested below it.\n\n:param name: the name of the command to use unless a group overrides it.\n:param context_settings: an optional diction"
+    },
+    "core._FakeSubclassCheck": {
+      "qualname": "_FakeSubclassCheck",
+      "module": "core",
+      "lineno": 1656,
+      "bases": [
+        "type"
+      ],
+      "methods": [
+        "__subclasscheck__",
+        "__instancecheck__"
+      ],
+      "init_params": [],
+      "attributes": [],
+      "docstring": ""
+    },
+    "core._BaseCommand": {
+      "qualname": "_BaseCommand",
+      "module": "core",
+      "lineno": 1664,
+      "bases": [
+        "Command"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [],
+      "docstring": ".. deprecated:: 8.2\n    Will be removed in Click 9.0. Use ``Command`` instead."
+    },
+    "core.Group": {
+      "qualname": "Group",
+      "module": "core",
+      "lineno": 1671,
+      "bases": [
+        "Command"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "add_command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "result_callback",
+        "get_command",
+        "list_commands",
+        "collect_usage_pieces",
+        "format_options",
+        "format_commands",
+        "parse_args",
+        "invoke",
+        "resolve_command",
+        "shell_complete"
+      ],
+      "init_params": [
+        "name",
+        "commands",
+        "invoke_without_command",
+        "no_args_is_help",
+        "subcommand_metavar",
+        "chain",
+        "result_callback",
+        "**kwargs"
+      ],
+      "attributes": [
+        "_result_callback",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "chain",
+        "command_class",
+        "commands",
+        "group_class",
+        "invoke_without_command",
+        "no_args_is_help",
+        "subcommand_metavar"
+      ],
+      "docstring": "A group is a command that nests other commands (or more groups).\n\n:param name: The name of the group command.\n:param commands: Map names to :class:`Command` objects. Can be a list, which\n    will use :attr:`Command.name` as the keys.\n:param invoke_without_command: Invoke the group's callback even if"
+    },
+    "core._MultiCommand": {
+      "qualname": "_MultiCommand",
+      "module": "core",
+      "lineno": 2134,
+      "bases": [
+        "Group"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [],
+      "docstring": ".. deprecated:: 8.2\n    Will be removed in Click 9.0. Use ``Group`` instead."
+    },
+    "core.CommandCollection": {
+      "qualname": "CommandCollection",
+      "module": "core",
+      "lineno": 2141,
+      "bases": [
+        "Group"
+      ],
+      "methods": [
+        "__init__",
+        "add_source",
+        "get_command",
+        "list_commands"
+      ],
+      "init_params": [
+        "name",
+        "sources",
+        "**kwargs"
+      ],
+      "attributes": [
+        "sources"
+      ],
+      "docstring": "A :class:`Group` that looks up subcommands on other groups. If a command\nis not found on this group, each registered source is checked in order.\nParameters on a source are not added to this group, and a source's callback\nis not invoked when invoking its commands. In other words, this \"flattens\"\ncomm"
+    },
+    "core.Parameter": {
+      "qualname": "Parameter",
+      "module": "core",
+      "lineno": 2209,
+      "bases": [
+        "ABC"
+      ],
+      "methods": [
+        "__init__",
+        "_hide_unset",
+        "to_info_dict",
+        "__repr__",
+        "_parse_decls",
+        "human_readable_name",
+        "make_metavar",
+        "get_default",
+        "get_default",
+        "get_default",
+        "add_to_parser",
+        "consume_value",
+        "type_cast_value",
+        "value_is_missing",
+        "process_value",
+        "resolve_envvar_value",
+        "value_from_envvar",
+        "handle_parse_result",
+        "get_help_record",
+        "get_usage_pieces",
+        "get_error_hint",
+        "shell_complete"
+      ],
+      "init_params": [
+        "param_decls",
+        "type",
+        "required",
+        "default",
+        "callback",
+        "nargs",
+        "multiple",
+        "metavar",
+        "expose_value",
+        "is_eager",
+        "envvar",
+        "shell_complete",
+        "deprecated",
+        "help"
+      ],
+      "attributes": [
+        "_custom_shell_complete",
+        "_default_explicit",
+        "callback",
+        "default",
+        "deprecated",
+        "envvar",
+        "expose_value",
+        "help",
+        "is_eager",
+        "metavar",
+        "multiple",
+        "name",
+        "nargs",
+        "opts",
+        "param_type_name",
+        "required",
+        "secondary_opts",
+        "type"
+      ],
+      "docstring": "A parameter to a command comes in two versions: they are either\n:class:`Option`\\s or :class:`Argument`\\s.  Other subclasses are currently\nnot supported by design as some of the internals for parsing are\nintentionally not finalized.\n\nSome settings are supported by both options and arguments.\n\n:param "
+    },
+    "core.Option": {
+      "qualname": "Option",
+      "module": "core",
+      "lineno": 2891,
+      "bases": [
+        "Parameter"
+      ],
+      "methods": [
+        "__init__",
+        "is_bool_flag",
+        "flag_activation_value",
+        "_infer_flag_kind",
+        "_pick_type",
+        "_resolve_lazy_default",
+        "_validate",
+        "to_info_dict",
+        "get_default",
+        "get_error_hint",
+        "_parse_decls",
+        "add_to_parser",
+        "get_help_spec",
+        "get_help_record",
+        "get_help_extra",
+        "prompt_for_value",
+        "resolve_envvar_value",
+        "value_from_envvar",
+        "consume_value",
+        "process_value"
+      ],
+      "init_params": [
+        "param_decls",
+        "show_default",
+        "prompt",
+        "confirmation_prompt",
+        "prompt_required",
+        "hide_input",
+        "is_flag",
+        "flag_value",
+        "multiple",
+        "count",
+        "allow_from_autoenv",
+        "type",
+        "help",
+        "hidden",
+        "show_choices",
+        "show_envvar",
+        "deprecated",
+        "**attrs"
+      ],
+      "attributes": [
+        "_flag_needs_value",
+        "allow_from_autoenv",
+        "confirmation_prompt",
+        "count",
+        "default",
+        "flag_value",
+        "hidden",
+        "hide_input",
+        "is_flag",
+        "param_type_name",
+        "prompt",
+        "prompt_required",
+        "show_choices",
+        "show_default",
+        "show_envvar",
+        "type"
+      ],
+      "docstring": "Options are usually optional values on the command line and\nhave some extra features that arguments don't have.\n\nAll other parameters are passed onwards to the parameter constructor.\n\n:param show_default: Show the default value for this option in its\n    help text. Values are not shown by default, u"
+    },
+    "core.Argument": {
+      "qualname": "Argument",
+      "module": "core",
+      "lineno": 3698,
+      "bases": [
+        "Parameter"
+      ],
+      "methods": [
+        "__init__",
+        "human_readable_name",
+        "make_metavar",
+        "_parse_decls",
+        "get_usage_pieces",
+        "get_help_record",
+        "get_error_hint",
+        "add_to_parser"
+      ],
+      "init_params": [
+        "param_decls",
+        "required",
+        "help",
+        "**attrs"
+      ],
+      "attributes": [
+        "param_type_name"
+      ],
+      "docstring": "Arguments are positional parameters to a command.  They generally\nprovide fewer features than options but can have infinite ``nargs``\nand are required by default.\n\nAll parameters are passed onwards to the constructor of :class:`Parameter`.\n\n:param help: the help string.\n\n.. versionchanged:: 8.5.0\n  "
+    },
+    "exceptions.ClickException": {
+      "qualname": "ClickException",
+      "module": "exceptions",
+      "lineno": 35,
+      "bases": [
+        "Exception"
+      ],
+      "methods": [
+        "__init__",
+        "format_message",
+        "__str__",
+        "show"
+      ],
+      "init_params": [
+        "message"
+      ],
+      "attributes": [
+        "exit_code",
+        "message",
+        "show_color"
+      ],
+      "docstring": "An exception that Click can handle and show to the user."
+    },
+    "exceptions.UsageError": {
+      "qualname": "UsageError",
+      "module": "exceptions",
+      "lineno": 68,
+      "bases": [
+        "ClickException"
+      ],
+      "methods": [
+        "__init__",
+        "show"
+      ],
+      "init_params": [
+        "message",
+        "ctx"
+      ],
+      "attributes": [
+        "cmd",
+        "ctx",
+        "exit_code"
+      ],
+      "docstring": "An internal exception that signals a usage error.  This typically\naborts any further handling.\n\n:param message: the error message to display.\n:param ctx: optionally the context that caused this error.  Click will\n            fill in the context automatically in some situations."
+    },
+    "exceptions.BadParameter": {
+      "qualname": "BadParameter",
+      "module": "exceptions",
+      "lineno": 114,
+      "bases": [
+        "UsageError"
+      ],
+      "methods": [
+        "__init__",
+        "format_message"
+      ],
+      "init_params": [
+        "message",
+        "ctx",
+        "param",
+        "param_hint"
+      ],
+      "attributes": [
+        "param",
+        "param_hint"
+      ],
+      "docstring": "An exception that formats out a standardized error message for a\nbad parameter.  This is useful when thrown from a callback or type as\nClick will attach contextual information to it (for instance, which\nparameter it is).\n\n.. versionadded:: 2.0\n\n:param param: the parameter object that caused this err"
+    },
+    "exceptions.MissingParameter": {
+      "qualname": "MissingParameter",
+      "module": "exceptions",
+      "lineno": 159,
+      "bases": [
+        "BadParameter"
+      ],
+      "methods": [
+        "__init__",
+        "format_message",
+        "__str__"
+      ],
+      "init_params": [
+        "message",
+        "ctx",
+        "param",
+        "param_hint",
+        "param_type"
+      ],
+      "attributes": [
+        "param_type"
+      ],
+      "docstring": "Raised if click required an option or argument but it was not\nprovided when invoking the script.\n\n.. versionadded:: 4.0\n\n:param param_type: a string that indicates the type of the parameter.\n                   The default is to inherit the parameter type from\n                   the given `param`.  V"
+    },
+    "exceptions.NoSuchOption": {
+      "qualname": "NoSuchOption",
+      "module": "exceptions",
+      "lineno": 232,
+      "bases": [
+        "UsageError"
+      ],
+      "methods": [
+        "__init__",
+        "format_message"
+      ],
+      "init_params": [
+        "option_name",
+        "message",
+        "possibilities",
+        "ctx"
+      ],
+      "attributes": [
+        "option_name",
+        "possibilities"
+      ],
+      "docstring": "Raised if Click attempted to handle an option that does not exist.\n\n.. versionadded:: 4.0"
+    },
+    "exceptions.NoSuchCommand": {
+      "qualname": "NoSuchCommand",
+      "module": "exceptions",
+      "lineno": 268,
+      "bases": [
+        "UsageError"
+      ],
+      "methods": [
+        "__init__",
+        "format_message"
+      ],
+      "init_params": [
+        "command_name",
+        "message",
+        "possibilities",
+        "ctx"
+      ],
+      "attributes": [
+        "command_name",
+        "possibilities"
+      ],
+      "docstring": "Raised if Click attempted to handle a command that does not exist.\n\n.. versionadded:: 8.4.0"
+    },
+    "exceptions.BadOptionUsage": {
+      "qualname": "BadOptionUsage",
+      "module": "exceptions",
+      "lineno": 304,
+      "bases": [
+        "UsageError"
+      ],
+      "methods": [
+        "__init__"
+      ],
+      "init_params": [
+        "option_name",
+        "message",
+        "ctx"
+      ],
+      "attributes": [
+        "option_name"
+      ],
+      "docstring": "Raised if an option is generally supplied but the use of the option\nwas incorrect.  This is for instance raised if the number of arguments\nfor an option is not correct.\n\n.. versionadded:: 4.0\n\n:param option_name: the name of the option being used incorrectly."
+    },
+    "exceptions.BadArgumentUsage": {
+      "qualname": "BadArgumentUsage",
+      "module": "exceptions",
+      "lineno": 323,
+      "bases": [
+        "UsageError"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [],
+      "docstring": "Raised if an argument is generally supplied but the use of the argument\nwas incorrect.  This is for instance raised if the number of values\nfor an argument is not correct.\n\n.. versionadded:: 6.0"
+    },
+    "exceptions.NoArgsIsHelpError": {
+      "qualname": "NoArgsIsHelpError",
+      "module": "exceptions",
+      "lineno": 332,
+      "bases": [
+        "UsageError"
+      ],
+      "methods": [
+        "__init__",
+        "show"
+      ],
+      "init_params": [
+        "ctx"
+      ],
+      "attributes": [
+        "ctx"
+      ],
+      "docstring": ""
+    },
+    "exceptions.FileError": {
+      "qualname": "FileError",
+      "module": "exceptions",
+      "lineno": 342,
+      "bases": [
+        "ClickException"
+      ],
+      "methods": [
+        "__init__",
+        "format_message"
+      ],
+      "init_params": [
+        "filename",
+        "hint"
+      ],
+      "attributes": [
+        "filename",
+        "ui_filename"
+      ],
+      "docstring": "Raised if a file cannot be opened."
+    },
+    "exceptions.Abort": {
+      "qualname": "Abort",
+      "module": "exceptions",
+      "lineno": 362,
+      "bases": [
+        "RuntimeError"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [],
+      "docstring": "An internal signalling exception that signals Click to abort."
+    },
+    "exceptions.Exit": {
+      "qualname": "Exit",
+      "module": "exceptions",
+      "lineno": 366,
+      "bases": [
+        "RuntimeError"
+      ],
+      "methods": [
+        "__init__"
+      ],
+      "init_params": [
+        "code"
+      ],
+      "attributes": [
+        "__slots__",
+        "exit_code"
+      ],
+      "docstring": "An exception that indicates that the application should exit with some\nstatus code.\n\n:param code: the status code to exit with."
+    },
+    "formatting.HelpFormatter": {
+      "qualname": "HelpFormatter",
+      "module": "formatting",
+      "lineno": 110,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "write",
+        "indent",
+        "dedent",
+        "write_usage",
+        "write_heading",
+        "write_paragraph",
+        "write_text",
+        "write_dl",
+        "section",
+        "indentation",
+        "getvalue"
+      ],
+      "init_params": [
+        "indent_increment",
+        "width",
+        "max_width"
+      ],
+      "attributes": [
+        "buffer",
+        "current_indent",
+        "indent_increment",
+        "width"
+      ],
+      "docstring": "This class helps with formatting text-based help pages.  It's\nusually just needed for very special internal cases, but it's also\nexposed so that developers can write their own fancy outputs.\n\nAt present, it always writes into memory.\n\n:param indent_increment: the additional increment for each level."
+    },
+    "parser._Option": {
+      "qualname": "_Option",
+      "module": "parser",
+      "lineno": 127,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "takes_value",
+        "process"
+      ],
+      "init_params": [
+        "obj",
+        "opts",
+        "dest",
+        "action",
+        "nargs",
+        "const"
+      ],
+      "attributes": [
+        "_long_opts",
+        "_short_opts",
+        "action",
+        "const",
+        "dest",
+        "nargs",
+        "obj",
+        "prefixes"
+      ],
+      "docstring": ""
+    },
+    "parser._Argument": {
+      "qualname": "_Argument",
+      "module": "parser",
+      "lineno": 185,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "process"
+      ],
+      "init_params": [
+        "obj",
+        "dest",
+        "nargs"
+      ],
+      "attributes": [
+        "dest",
+        "nargs",
+        "obj"
+      ],
+      "docstring": ""
+    },
+    "parser._ParsingState": {
+      "qualname": "_ParsingState",
+      "module": "parser",
+      "lineno": 216,
+      "bases": [],
+      "methods": [
+        "__init__"
+      ],
+      "init_params": [
+        "rargs"
+      ],
+      "attributes": [
+        "largs",
+        "opts",
+        "order",
+        "rargs"
+      ],
+      "docstring": ""
+    },
+    "parser._OptionParser": {
+      "qualname": "_OptionParser",
+      "module": "parser",
+      "lineno": 224,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "add_option",
+        "add_argument",
+        "parse_args",
+        "_process_args_for_args",
+        "_process_args_for_options",
+        "_match_long_opt",
+        "_match_short_opt",
+        "_get_value_from_state",
+        "_process_opts"
+      ],
+      "init_params": [
+        "ctx"
+      ],
+      "attributes": [
+        "_args",
+        "_long_opt",
+        "_opt_prefixes",
+        "_short_opt",
+        "allow_interspersed_args",
+        "ctx",
+        "ignore_unknown_options"
+      ],
+      "docstring": "The option parser is an internal class that is ultimately used to\nparse options and arguments.  It's modelled after optparse and brings\na similar but vastly simplified API.  It should generally not be used\ndirectly as the high level Click classes wrap it for you.\n\nIt's not nearly as extensible as op"
+    },
+    "shell_completion.CompletionItem": {
+      "qualname": "CompletionItem",
+      "module": "shell_completion",
+      "lineno": 67,
+      "bases": [
+        "t.Generic[_ValueT_co]"
+      ],
+      "methods": [
+        "__init__",
+        "__getattr__"
+      ],
+      "init_params": [
+        "value",
+        "type",
+        "help",
+        "**kwargs"
+      ],
+      "attributes": [
+        "__slots__",
+        "_info",
+        "help",
+        "type",
+        "value"
+      ],
+      "docstring": "Represents a completion value and metadata about the value. The\ndefault metadata is ``type`` to indicate special shell handling,\nand ``help`` if a shell supports showing a help string next to the\nvalue.\n\nArbitrary parameters can be passed when creating the object, and\naccessed using ``item.attr``. I"
+    },
+    "shell_completion._SourceVarsDict": {
+      "qualname": "_SourceVarsDict",
+      "module": "shell_completion",
+      "lineno": 271,
+      "bases": [
+        "t.TypedDict"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "complete_func",
+        "complete_var",
+        "prog_name"
+      ],
+      "docstring": ""
+    },
+    "shell_completion.ShellComplete": {
+      "qualname": "ShellComplete",
+      "module": "shell_completion",
+      "lineno": 277,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "func_name",
+        "source_vars",
+        "source",
+        "get_completion_args",
+        "get_completions",
+        "format_completion",
+        "complete"
+      ],
+      "init_params": [
+        "cli",
+        "ctx_args",
+        "prog_name",
+        "complete_var"
+      ],
+      "attributes": [
+        "cli",
+        "complete_var",
+        "ctx_args",
+        "name",
+        "prog_name",
+        "source_template"
+      ],
+      "docstring": "Base class for providing shell completion support. A subclass for\na given shell will override attributes and methods to implement the\ncompletion instructions (``source`` and ``complete``).\n\n:param cli: Command being called.\n:param prog_name: Name of the executable in the shell.\n:param complete_var: "
+    },
+    "shell_completion.BashComplete": {
+      "qualname": "BashComplete",
+      "module": "shell_completion",
+      "lineno": 388,
+      "bases": [
+        "ShellComplete"
+      ],
+      "methods": [
+        "_check_version",
+        "source",
+        "get_completion_args",
+        "format_completion"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name",
+        "source_template"
+      ],
+      "docstring": "Shell completion for Bash."
+    },
+    "shell_completion.ZshComplete": {
+      "qualname": "ZshComplete",
+      "module": "shell_completion",
+      "lineno": 447,
+      "bases": [
+        "ShellComplete"
+      ],
+      "methods": [
+        "get_completion_args",
+        "format_completion"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name",
+        "source_template"
+      ],
+      "docstring": "Shell completion for Zsh."
+    },
+    "shell_completion.FishComplete": {
+      "qualname": "FishComplete",
+      "module": "shell_completion",
+      "lineno": 479,
+      "bases": [
+        "ShellComplete"
+      ],
+      "methods": [
+        "get_completion_args",
+        "format_completion"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name",
+        "source_template"
+      ],
+      "docstring": "Shell completion for Fish."
+    },
+    "shell_completion.PowerShellComplete": {
+      "qualname": "PowerShellComplete",
+      "module": "shell_completion",
+      "lineno": 516,
+      "bases": [
+        "ShellComplete"
+      ],
+      "methods": [
+        "get_completion_args",
+        "format_completion"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name",
+        "source_template"
+      ],
+      "docstring": "Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).\n\n.. versionadded:: 8.5.0"
+    },
+    "testing.EchoingStdin": {
+      "qualname": "EchoingStdin",
+      "module": "testing",
+      "lineno": 32,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "__getattr__",
+        "_echo",
+        "read",
+        "read1",
+        "readline",
+        "readlines",
+        "__iter__",
+        "__repr__"
+      ],
+      "init_params": [
+        "input",
+        "output"
+      ],
+      "attributes": [
+        "_input",
+        "_output",
+        "_paused"
+      ],
+      "docstring": ""
+    },
+    "testing._FDCapture": {
+      "qualname": "_FDCapture",
+      "module": "testing",
+      "lineno": 80,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "start",
+        "stop"
+      ],
+      "init_params": [
+        "targetfd"
+      ],
+      "attributes": [
+        "_targetfd",
+        "_tmpfile",
+        "saved_fd"
+      ],
+      "docstring": "Redirect a file descriptor to a temporary file for capture.\n\nSaves the current target of *targetfd* via :func:`os.dup`, then\nredirects it to a temporary file via :func:`os.dup2`. On\n:meth:`stop`, restores the original ``fd`` and returns the captured\nbytes. Inspired by Pytest's ``FDCapture``.\n\n.. ver"
+    },
+    "testing.BytesIOCopy": {
+      "qualname": "BytesIOCopy",
+      "module": "testing",
+      "lineno": 117,
+      "bases": [
+        "io.BytesIO"
+      ],
+      "methods": [
+        "__init__",
+        "flush",
+        "write"
+      ],
+      "init_params": [
+        "copy_to"
+      ],
+      "attributes": [
+        "copy_to"
+      ],
+      "docstring": "Patch ``io.BytesIO`` to let the written stream be copied to another.\n\n.. versionadded:: 8.2"
+    },
+    "testing.StreamMixer": {
+      "qualname": "StreamMixer",
+      "module": "testing",
+      "lineno": 138,
+      "bases": [],
+      "methods": [
+        "__init__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "output",
+        "stderr",
+        "stdout"
+      ],
+      "docstring": "Mixes `<stdout>` and `<stderr>` streams.\n\nThe result is available in the ``output`` attribute.\n\n.. versionadded:: 8.2"
+    },
+    "testing._NamedTextIOWrapper": {
+      "qualname": "_NamedTextIOWrapper",
+      "module": "testing",
+      "lineno": 156,
+      "bases": [
+        "io.TextIOWrapper"
+      ],
+      "methods": [
+        "__init__",
+        "close",
+        "fileno",
+        "name",
+        "mode"
+      ],
+      "init_params": [
+        "buffer",
+        "name",
+        "mode",
+        "**kwargs"
+      ],
+      "attributes": [
+        "_mode",
+        "_name",
+        "_original_fd"
+      ],
+      "docstring": "A :class:`~io.TextIOWrapper` with custom ``name`` and ``mode``\nthat does not close its underlying buffer.\n\nWhen ``CliRunner`` runs in ``fd`` mode, ``_original_fd`` is patched to\npoint at the saved (pre-redirection) ``fd``, so C-level consumers that call\n:meth:`fileno` (like ``faulthandler`` or ``sub"
+    },
+    "testing.Result": {
+      "qualname": "Result",
+      "module": "testing",
+      "lineno": 231,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "output",
+        "stdout",
+        "stderr",
+        "__repr__"
+      ],
+      "init_params": [
+        "runner",
+        "stdout_bytes",
+        "stderr_bytes",
+        "output_bytes",
+        "return_value",
+        "exit_code",
+        "exception",
+        "exc_info"
+      ],
+      "attributes": [
+        "exc_info",
+        "exception",
+        "exit_code",
+        "output_bytes",
+        "return_value",
+        "runner",
+        "stderr_bytes",
+        "stdout_bytes"
+      ],
+      "docstring": "Holds the captured result of an invoked CLI script.\n\n:param runner: The runner that created the result\n:param stdout_bytes: The standard output as bytes.\n:param stderr_bytes: The standard error as bytes.\n:param output_bytes: A mix of ``stdout_bytes`` and ``stderr_bytes``, as the\n    user would see  "
+    },
+    "testing.CliRunner": {
+      "qualname": "CliRunner",
+      "module": "testing",
+      "lineno": 317,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "get_default_prog_name",
+        "make_env",
+        "isolation",
+        "invoke",
+        "isolated_filesystem"
+      ],
+      "init_params": [
+        "charset",
+        "env",
+        "echo_stdin",
+        "catch_exceptions",
+        "capture"
+      ],
+      "attributes": [
+        "capture",
+        "catch_exceptions",
+        "charset",
+        "echo_stdin",
+        "env"
+      ],
+      "docstring": "The CLI runner provides functionality to invoke a Click command line\nscript for unittesting purposes in a isolated environment.  This only\nworks in single-threaded systems without any concurrency as it changes the\nglobal interpreter state.\n\n:param charset: the character set for the input and output "
+    },
+    "types.ParamTypeInfoDict": {
+      "qualname": "ParamTypeInfoDict",
+      "module": "types",
+      "lineno": 60,
+      "bases": [
+        "t.TypedDict"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "name",
+        "param_type"
+      ],
+      "docstring": ""
+    },
+    "types.ParamType": {
+      "qualname": "ParamType",
+      "module": "types",
+      "lineno": 65,
+      "bases": [
+        "t.Generic[_ValueT_co, _InputT_contra]",
+        "abc.ABC"
+      ],
+      "methods": [
+        "to_info_dict",
+        "__call__",
+        "__call__",
+        "__call__",
+        "get_metavar",
+        "get_missing_message",
+        "convert",
+        "split_envvar_value",
+        "fail",
+        "shell_complete"
+      ],
+      "init_params": [],
+      "attributes": [
+        "arity",
+        "envvar_list_splitter",
+        "is_composite",
+        "name"
+      ],
+      "docstring": "Represents the type of a parameter. Validates and converts values\nfrom the command line or Python into the correct type.\n\nTo implement a custom type, subclass and implement at least the\nfollowing:\n\n-   The :attr:`name` class attribute must be set.\n-   Calling an instance of the type with ``None`` mu"
+    },
+    "types.CompositeParamType": {
+      "qualname": "CompositeParamType",
+      "module": "types",
+      "lineno": 242,
+      "bases": [
+        "ParamType[_ValueT_co]"
+      ],
+      "methods": [
+        "arity"
+      ],
+      "init_params": [],
+      "attributes": [
+        "is_composite"
+      ],
+      "docstring": ""
+    },
+    "types.FuncParamType": {
+      "qualname": "FuncParamType",
+      "module": "types",
+      "lineno": 264,
+      "bases": [
+        "ParamType[_ValueT_co]",
+        "t.Generic[_ValueT_contra, _ValueT_co]"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "convert"
+      ],
+      "init_params": [
+        "func"
+      ],
+      "attributes": [
+        "func",
+        "name"
+      ],
+      "docstring": ""
+    },
+    "types.UnprocessedParamType": {
+      "qualname": "UnprocessedParamType",
+      "module": "types",
+      "lineno": 292,
+      "bases": [
+        "ParamType[t.Any]"
+      ],
+      "methods": [
+        "convert",
+        "__repr__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name"
+      ],
+      "docstring": ""
+    },
+    "types.StringParamType": {
+      "qualname": "StringParamType",
+      "module": "types",
+      "lineno": 304,
+      "bases": [
+        "ParamType[str]"
+      ],
+      "methods": [
+        "convert",
+        "__repr__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name"
+      ],
+      "docstring": ""
+    },
+    "types.Choice": {
+      "qualname": "Choice",
+      "module": "types",
+      "lineno": 342,
+      "bases": [
+        "ParamType[_ValueT_co]",
+        "t.Generic[_ValueT_co]"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "_normalized_mapping",
+        "normalize_choice",
+        "get_metavar",
+        "get_missing_message",
+        "convert",
+        "get_invalid_choice_message",
+        "__repr__",
+        "shell_complete"
+      ],
+      "init_params": [
+        "choices",
+        "case_sensitive"
+      ],
+      "attributes": [
+        "case_sensitive",
+        "choices",
+        "name"
+      ],
+      "docstring": "The choice type allows a value to be checked against a fixed set\nof supported values.\n\nYou may pass any iterable value which will be converted to a tuple\nand thus will only be iterated once.\n\nThe resulting value will always be one of the originally passed choices.\nSee :meth:`normalize_choice` for mo"
+    },
+    "types.DateTimeInfoDict": {
+      "qualname": "DateTimeInfoDict",
+      "module": "types",
+      "lineno": 518,
+      "bases": [
+        "ParamTypeInfoDict"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "formats"
+      ],
+      "docstring": ""
+    },
+    "types.DateTime": {
+      "qualname": "DateTime",
+      "module": "types",
+      "lineno": 522,
+      "bases": [
+        "ParamType[datetime]"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "get_metavar",
+        "_try_to_convert_date",
+        "convert",
+        "__repr__"
+      ],
+      "init_params": [
+        "formats"
+      ],
+      "attributes": [
+        "formats",
+        "name"
+      ],
+      "docstring": "The DateTime type converts date strings into `datetime` objects.\n\nThe format strings which are checked are configurable, but default to some\ncommon (non-timezone aware) ISO 8601 formats.\n\nWhen specifying *DateTime* formats, you should only pass a list or a tuple.\nOther iterables, like generators, ma"
+    },
+    "types._NumberParamTypeBase": {
+      "qualname": "_NumberParamTypeBase",
+      "module": "types",
+      "lineno": 593,
+      "bases": [
+        "ParamType[_ValueT_co]",
+        "t.Generic[_ValueT_contra, _ValueT_co]"
+      ],
+      "methods": [
+        "convert"
+      ],
+      "init_params": [],
+      "attributes": [
+        "_number_class"
+      ],
+      "docstring": ""
+    },
+    "types._NumberRangeBase": {
+      "qualname": "_NumberRangeBase",
+      "module": "types",
+      "lineno": 632,
+      "bases": [
+        "_NumberParamTypeBase[_ValueT_contra, _FloatValueT_co]",
+        "t.Generic[_ValueT_contra, _FloatValueT_co]"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "convert",
+        "_clamp",
+        "_describe_range",
+        "__repr__"
+      ],
+      "init_params": [
+        "min",
+        "max",
+        "min_open",
+        "max_open",
+        "clamp"
+      ],
+      "attributes": [
+        "clamp",
+        "max",
+        "max_open",
+        "min",
+        "min_open"
+      ],
+      "docstring": ""
+    },
+    "types.IntParamType": {
+      "qualname": "IntParamType",
+      "module": "types",
+      "lineno": 736,
+      "bases": [
+        "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+      ],
+      "methods": [
+        "__repr__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "_number_class",
+        "name"
+      ],
+      "docstring": ""
+    },
+    "types.IntRange": {
+      "qualname": "IntRange",
+      "module": "types",
+      "lineno": 744,
+      "bases": [
+        "_NumberRangeBase[int, int]",
+        "IntParamType"
+      ],
+      "methods": [
+        "_clamp"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name"
+      ],
+      "docstring": "Restrict an :data:`click.INT` value to a range of accepted\nvalues. See :ref:`ranges`.\n\nIf ``min`` or ``max`` are not passed, any value is accepted in that\ndirection. If ``min_open`` or ``max_open`` are enabled, the\ncorresponding boundary is not included in the range.\n\nIf ``clamp`` is enabled, a valu"
+    },
+    "types.FloatParamType": {
+      "qualname": "FloatParamType",
+      "module": "types",
+      "lineno": 768,
+      "bases": [
+        "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+      ],
+      "methods": [
+        "__repr__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "_number_class",
+        "name"
+      ],
+      "docstring": ""
+    },
+    "types.FloatRange": {
+      "qualname": "FloatRange",
+      "module": "types",
+      "lineno": 776,
+      "bases": [
+        "_NumberRangeBase[float, float]",
+        "FloatParamType"
+      ],
+      "methods": [
+        "__init__",
+        "_clamp"
+      ],
+      "init_params": [
+        "min",
+        "max",
+        "min_open",
+        "max_open",
+        "clamp"
+      ],
+      "attributes": [
+        "name"
+      ],
+      "docstring": "Restrict a :data:`click.FLOAT` value to a range of accepted\nvalues. See :ref:`ranges`.\n\nIf ``min`` or ``max`` are not passed, any value is accepted in that\ndirection. If ``min_open`` or ``max_open`` are enabled, the\ncorresponding boundary is not included in the range.\n\nIf ``clamp`` is enabled, a val"
+    },
+    "types.BoolParamType": {
+      "qualname": "BoolParamType",
+      "module": "types",
+      "lineno": 819,
+      "bases": [
+        "ParamType[bool]"
+      ],
+      "methods": [
+        "str_to_bool",
+        "convert",
+        "__repr__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "bool_states",
+        "name"
+      ],
+      "docstring": ""
+    },
+    "types.UUIDParameterType": {
+      "qualname": "UUIDParameterType",
+      "module": "types",
+      "lineno": 888,
+      "bases": [
+        "ParamType[uuid.UUID]"
+      ],
+      "methods": [
+        "convert",
+        "__repr__"
+      ],
+      "init_params": [],
+      "attributes": [
+        "name"
+      ],
+      "docstring": ""
+    },
+    "types.FileInfoDict": {
+      "qualname": "FileInfoDict",
+      "module": "types",
+      "lineno": 910,
+      "bases": [
+        "ParamTypeInfoDict"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "encoding",
+        "mode"
+      ],
+      "docstring": ""
+    },
+    "types.File": {
+      "qualname": "File",
+      "module": "types",
+      "lineno": 915,
+      "bases": [
+        "ParamType[t.IO[t.Any]]"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "resolve_lazy_flag",
+        "convert",
+        "shell_complete"
+      ],
+      "init_params": [
+        "mode",
+        "encoding",
+        "errors",
+        "lazy",
+        "atomic"
+      ],
+      "attributes": [
+        "atomic",
+        "encoding",
+        "envvar_list_splitter",
+        "errors",
+        "lazy",
+        "mode",
+        "name"
+      ],
+      "docstring": "Declares a parameter to be a file for reading or writing.  The file\nis automatically closed once the context tears down (after the command\nfinished working).\n\nFiles can be opened for reading or writing.  The special value ``-``\nindicates stdin or stdout depending on the mode.\n\nBy default, the file i"
+    },
+    "types.PathInfoDict": {
+      "qualname": "PathInfoDict",
+      "module": "types",
+      "lineno": 1050,
+      "bases": [
+        "ParamTypeInfoDict"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "allow_dash",
+        "dir_okay",
+        "exists",
+        "file_okay",
+        "readable",
+        "writable"
+      ],
+      "docstring": ""
+    },
+    "types.Path": {
+      "qualname": "Path",
+      "module": "types",
+      "lineno": 1059,
+      "bases": [
+        "ParamType[_PathT_co, str | os.PathLike[str]]",
+        "t.Generic[_PathT_co]"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "coerce_path_result",
+        "convert",
+        "shell_complete"
+      ],
+      "init_params": [
+        "exists",
+        "file_okay",
+        "dir_okay",
+        "writable",
+        "readable",
+        "resolve_path",
+        "allow_dash",
+        "path_type",
+        "executable"
+      ],
+      "attributes": [
+        "allow_dash",
+        "dir_okay",
+        "envvar_list_splitter",
+        "executable",
+        "exists",
+        "file_okay",
+        "name",
+        "readable",
+        "resolve_path",
+        "type",
+        "writable"
+      ],
+      "docstring": "The ``Path`` type is similar to the :class:`File` type, but\nreturns the filename instead of an open file. Various checks can be\nenabled to validate the type of file and permissions.\n\n:param exists: The file or directory needs to exist for the value to\n    be valid. If this is not set to ``True``, an"
+    },
+    "types.TupleInfoDict": {
+      "qualname": "TupleInfoDict",
+      "module": "types",
+      "lineno": 1254,
+      "bases": [
+        "ParamTypeInfoDict"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "types"
+      ],
+      "docstring": ""
+    },
+    "types.Tuple": {
+      "qualname": "Tuple",
+      "module": "types",
+      "lineno": 1258,
+      "bases": [
+        "CompositeParamType[tuple[t.Any, ...]]"
+      ],
+      "methods": [
+        "__init__",
+        "to_info_dict",
+        "name",
+        "arity",
+        "convert"
+      ],
+      "init_params": [
+        "types"
+      ],
+      "attributes": [
+        "types"
+      ],
+      "docstring": "The default behavior of Click is to apply a type on a value directly.\nThis works well in most cases, except for when `nargs` is set to a fixed\ncount and different types should be used for different items.  In this\ncase the :class:`Tuple` type can be used.  This type can only be used\nif `nargs` is se"
+    },
+    "types.OptionHelpExtra": {
+      "qualname": "OptionHelpExtra",
+      "module": "types",
+      "lineno": 1433,
+      "bases": [
+        "t.TypedDict"
+      ],
+      "methods": [],
+      "init_params": [],
+      "attributes": [
+        "default",
+        "envvars",
+        "range",
+        "required"
+      ],
+      "docstring": ""
+    },
+    "utils._LazyFile": {
+      "qualname": "_LazyFile",
+      "module": "utils",
+      "lineno": 103,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "__getattr__",
+        "__repr__",
+        "open",
+        "close",
+        "close_intelligently",
+        "__enter__",
+        "__exit__",
+        "__iter__"
+      ],
+      "init_params": [
+        "filename",
+        "mode",
+        "encoding",
+        "errors",
+        "atomic"
+      ],
+      "attributes": [
+        "_f",
+        "atomic",
+        "encoding",
+        "errors",
+        "mode",
+        "name",
+        "should_close"
+      ],
+      "docstring": "A lazy file works like a regular file but it does not fully open\nthe file but it does perform some basic checks early to see if the\nfilename parameter does make sense.  This is useful for safely opening\nfiles for writing.\n\n:meta private:"
+    },
+    "utils._KeepOpenFile": {
+      "qualname": "_KeepOpenFile",
+      "module": "utils",
+      "lineno": 199,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "__getattr__",
+        "__enter__",
+        "__exit__",
+        "__repr__",
+        "__iter__"
+      ],
+      "init_params": [
+        "file"
+      ],
+      "attributes": [
+        "_file"
+      ],
+      "docstring": "Proxy a file object but keep it open across a ``with`` block.\n\nWraps a borrowed file (such as ``sys.stdin`` or ``sys.stdout``) so that\nleaving a ``with`` block does not close it, as used by :func:`open_file`\nfor the ``-`` filename. The caller stays responsible for the file: an\nexplicit :meth:`close`"
+    },
+    "utils._PacifyFlushWrapper": {
+      "qualname": "_PacifyFlushWrapper",
+      "module": "utils",
+      "lineno": 521,
+      "bases": [],
+      "methods": [
+        "__init__",
+        "flush",
+        "__getattr__"
+      ],
+      "init_params": [
+        "wrapped"
+      ],
+      "attributes": [
+        "wrapped"
+      ],
+      "docstring": "This wrapper is used to catch and suppress BrokenPipeErrors resulting\nfrom ``.flush()`` being called on broken pipe during the shutdown/final-GC\nof the Python interpreter. Notably ``.flush()`` is always called on\n``sys.stdout`` and ``sys.stderr``. So as to have minimal impact on any\nother cleanup co"
+    }
+  },
+  "maintenance_notes": [
+    {
+      "module": "core",
+      "path": "src/click/core.py",
+      "lineno": 2333,
+      "tag": "XXX",
+      "text": "The default historically embed two concepts:"
+    }
+  ],
+  "tests": {
+    "framework": "pytest",
+    "file_count": 43,
+    "test_function_count": 573,
+    "files": {
+      "tests/test_abort_interrupt.py": 4,
+      "tests/test_arguments.py": 43,
+      "tests/test_basic.py": 42,
+      "tests/test_chain.py": 9,
+      "tests/test_command_decorators.py": 5,
+      "tests/test_commands.py": 29,
+      "tests/test_compat.py": 12,
+      "tests/test_context.py": 25,
+      "tests/test_custom_classes.py": 6,
+      "tests/test_defaults.py": 17,
+      "tests/test_deprecations.py": 4,
+      "tests/test_exceptions/test_FileError.py": 1,
+      "tests/test_formatting.py": 23,
+      "tests/test_imports.py": 1,
+      "tests/test_info_dict.py": 8,
+      "tests/test_normalization.py": 3,
+      "tests/test_options.py": 106,
+      "tests/test_parser.py": 3,
+      "tests/test_shell_completion.py": 38,
+      "tests/test_stream_lifecycle.py": 27,
+      "tests/test_termui.py": 65,
+      "tests/test_testing.py": 42,
+      "tests/test_types/test_Choice.py": 1,
+      "tests/test_types/test_File.py": 1,
+      "tests/test_types/test_FloatRange.py": 3,
+      "tests/test_types/test_FuncParamType.py": 1,
+      "tests/test_types/test_IntRange.py": 2,
+      "tests/test_types/test_ParamType.py": 2,
+      "tests/test_types/test_Path.py": 6,
+      "tests/test_types/test_convert_type.py": 5,
+      "tests/test_utils/test_KeepOpenFile.py": 1,
+      "tests/test_utils/test_LazyFile.py": 1,
+      "tests/test_utils/test__detect_program_name.py": 1,
+      "tests/test_utils/test__expand_args.py": 1,
+      "tests/test_utils/test_confirm.py": 3,
+      "tests/test_utils/test_echo.py": 6,
+      "tests/test_utils/test_echo_via_pager.py": 3,
+      "tests/test_utils/test_format_filename.py": 1,
+      "tests/test_utils/test_make_default_short_help.py": 1,
+      "tests/test_utils/test_open_file.py": 8,
+      "tests/test_utils/test_prompt.py": 6,
+      "tests/test_utils/test_sentinel.py": 3,
+      "tests/test_utils/test_style.py": 4
+    },
+    "fixtures": [
+      "runner"
+    ],
+    "conventions": {
+      "uses_CliRunner": 5,
+      "uses_runner_fixture": 20,
+      "uses_isolated_filesystem": 2,
+      "uses_tmp_path": 9
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[
+  "tests/test_help_examples.py::test_description_precedes_its_invocation",
+  "tests/test_help_examples.py::test_empty_examples_render_no_section",
+  "tests/test_help_examples.py::test_examples_attribute_is_normalised",
+  "tests/test_help_examples.py::test_examples_do_not_leak_into_command_listing",
+  "tests/test_help_examples.py::test_examples_section_lists_invocations_in_order",
+  "tests/test_help_examples.py::test_format_examples_is_public_and_silent_without_examples",
+  "tests/test_help_examples.py::test_group_examples_follow_commands_section",
+  "tests/test_help_examples.py::test_invocation_is_indented_below_its_description",
+  "tests/test_help_examples.py::test_long_invocations_are_not_wrapped",
+  "tests/test_help_examples.py::test_section_is_after_options_and_before_epilog",
+  "tests/test_help_examples.py::test_subcommand_examples_use_full_command_path"
+]

@@ -1,0 +1,19 @@
+[
+  "tests/test_mutually_exclusive_options.py::test_default_map_values_do_not_count_as_supplied",
+  "tests/test_mutually_exclusive_options.py::test_defaults_do_not_count_as_supplied",
+  "tests/test_mutually_exclusive_options.py::test_environment_values_count_as_supplied",
+  "tests/test_mutually_exclusive_options.py::test_group_enforces_constraint_before_subcommand_runs",
+  "tests/test_mutually_exclusive_options.py::test_groups_are_independent",
+  "tests/test_mutually_exclusive_options.py::test_help_still_works",
+  "tests/test_mutually_exclusive_options.py::test_members_listed_in_declaration_order",
+  "tests/test_mutually_exclusive_options.py::test_normalised_groups_attribute",
+  "tests/test_mutually_exclusive_options.py::test_positional_arguments_can_be_members",
+  "tests/test_mutually_exclusive_options.py::test_single_member_group_rejected",
+  "tests/test_mutually_exclusive_options.py::test_two_members_supplied_is_a_usage_error",
+  "tests/test_mutually_exclusive_options.py::test_unknown_parameter_name_rejected",
+  "tests/test_mutually_exclusive_options.py::test_unsupplied_members_are_not_named",
+  "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args0]",
+  "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args1]",
+  "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args2]",
+  "tests/test_mutually_exclusive_options.py::test_zero_or_one_member_is_accepted[args3]"
+]

@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-06T16:10:27Z",
+  "note": "Run after the factory run completed (this check was added to factory.py during the run, so it is recorded separately).",
+  "commit": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+  "tree": "df31833cf09e896bc0cb3b38891c7dc10fe4b357",
+  "clean": true,
+  "content_hash_unchanged": true,
+  "ok": true
+}

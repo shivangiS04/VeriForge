@@ -1,0 +1,5 @@
+{
+ "cmd": "cat click-feature-001-command-aliase__kaMuTAS/verifier/test-stdout.txt",
+ "out": "[veriforge] reward=0.0 fail_to_pass=0/20 pass_to_pass=1655/1655\n",
+ "exit": 0
+}

@@ -1,0 +1,4 @@
+$ /usr/local/bin/python -m pytest -p vf_report -p no:cacheprovider --continue-on-collection-errors -rfE --color=no --tb=short -q tests/test_command_aliases.py
+
+....................                                                     [100%]
+20 passed in 0.04s

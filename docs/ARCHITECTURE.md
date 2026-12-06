@@ -1,5 +1,175 @@
 # VeriForge architecture
 
+VeriForge has two layers. **Part I** is the Harbor v0.25.x coding-task factory that the
+competition submission is built on: it reads `pallets/click` at the organiser-approved
+commit and emits Harbor-native feature tasks. **Part II** is the original
+verification-first engine (ingestion, AST analysis, anchored patches, variation, the
+ShopCart demo), which Part I reuses and which remains available as an offline demo.
+
+---
+
+# Part I — Harbor task factory (`veriforge/harbor_factory/`)
+
+## Pipeline
+
+```
+ configs/targets/click.json          (repository, approved SHA, license, pinned runtime)
+            │
+            ▼
+ ┌──────────────────────┐   harbor --version == 0.25.x (separate Python 3.12 venv)
+ │ 1 toolchain gate     │   docker server reachable
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐   git fetch --depth 1 origin <SHA>; checkout --detach
+ │ 2 exact baseline     │   rev-parse HEAD == SHA, tree clean, origin, version 8.5.1,
+ │   baseline.py        │   BSD-3-Clause; content hash; upstream main fetched to a
+ └──────────┬───────────┘   separate ref for the novelty screen only
+            ▼
+ ┌──────────────────────┐   build environment/Dockerfile (pinned python:3.12-slim
+ │ 3 environment image  │   digest, pinned pytest); run the full upstream suite inside
+ │   + upstream suite   │   it, network off: must be 0 failed / 0 errors
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐   AST only (never imports Click): public API, classes,
+ │ 4 repository map     │   methods, __init__ parameters, instance attributes, type
+ │   repo_map.py        │   hierarchies, test conventions, docs headings, changelog,
+ └──────────┬───────────┘   build config, TODO/FIXME/XXX notes
+            ▼
+ ┌──────────────────────┐   capability catalog (+ maintenance notes, + optional LLM
+ │ 5 proposals          │   proposals as structured JSON); each grounded against the
+ │   catalog.py         │   map: its integration points must exist
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐   grounding → scope (features only) → novelty at baseline
+ │ 6 screening          │   and upstream (AST) → ranked, diversity-aware selection:
+ │   screening.py       │   near-duplicates and unimplementable proposals rejected;
+ └──────────┬───────────┘   exactly N selected or the run stops (no padding)
+            ▼  per selected task, each from a fresh export of the same baseline
+ ┌──────────────────────┐   anchored edits → git diff → reference.patch, re-applied
+ │ 7 reference + tests  │   with `git apply` and compared byte-for-byte; static
+ │   features/*.py      │   pass_to_pass candidates from changed symbols; baseline and
+ │   localval.py        │   reference runs in the image decide both manifests
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐   `harbor task init` scaffold, then instruction.md,
+ │ 8 Harbor package     │   task.toml, environment/Dockerfile, solution/{solve.sh,
+ │   package.py         │   reference.patch}, tests/{test.sh, grade.py, vf_report.py,
+ └──────────┬───────────┘   test_<feature>.py, fail_to_pass.json, pass_to_pass.json}
+            ▼
+ ┌──────────────────────┐   the package's own verifier in the image: baseline → 0.0,
+ │ 9 local proof        │   reference → 1.0 twice (identical per-test outcomes);
+ │   + mutation testing │   semantic mutants and every single-edit ablation of the
+ └──────────┬───────────┘   reference must score < 1.0
+            ▼
+ ┌──────────────────────┐   harbor lint (default and --select ALL); Harbor's own
+ │ 10 Harbor static     │   Task() / TaskConfig / TaskPaths loader
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐   harbor run -p <task> -a nop    -k 1 -o <jobs> --no-delete -y
+ │ 11 Harbor execution  │   harbor run -p <task> -a oracle -k 1 -o <jobs> --no-delete -y
+ │   harbor_cli.py      │   harbor run -p <task> -a veriforge_probe:IsolationProbeAgent …
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐   variation from artefacts (changed symbols, test API usage,
+ │ 12 reports           │   acceptance text, interactions, category); summary.json,
+ └──────────────────────┘   REPORT.md, dataset_manifest.json; replay.py
+```
+
+## Key design decisions
+
+**One approved commit, fetched by SHA.** `baseline.py` never clones a branch: it
+initialises an empty repository, fetches exactly the approved SHA with `--depth 1`, and
+checks it out detached. A mismatch on HEAD, a dirty tree, a different origin, version or
+license fails the run. The CLI refuses a `--base-commit` that differs from the one in
+`configs/targets/click.json`. The task Dockerfile does the same inside the image and
+drops the remote, so no later upstream history is present for an agent to read.
+
+**Harbor is a tool, not a library.** Harbor 0.25.0 requires Python ≥ 3.12; VeriForge
+runs on 3.11. Harbor is installed in `.venv-harbor/` and driven only through its CLI and
+its own interpreter (`harbor task init`, `harbor lint`, `Task(path)` for validation,
+`harbor run`). Nothing in `veriforge/` imports `harbor`.
+
+**Separate-mode verifier.** Read in the 0.25.0 source: in `shared` mode the verifier runs
+in the agent's sandbox, and `harbor lint` flags that (`shared-verifier`). Tasks use
+`environment_mode = "separate"` with no `tests/Dockerfile`, so Harbor starts a *fresh*
+container from the same environment image, then re-materialises only the collected
+artifact (`/app/src`, `__pycache__` excluded) through its sanitising tar filter. The
+agent cannot modify the upstream regression tests, the grader or the installed packages
+that the verifier uses.
+
+**What the agent can see.** Only `instruction.md` and the image built from
+`environment/`. Harbor uploads `solution/` only for the oracle and `tests/` only to the
+verifier container. The image runs the agent as uid 1000 (`agent`), with
+`network_mode = "no-network"` enforced by Harbor's egress sidecar. All of this is
+measured from inside Harbor's agent container by a probe agent (see AUDIT).
+
+**Manifests are measured, not declared.** `fail_to_pass.json` lists the feature tests
+that fail on the baseline and pass with the reference in the task image. A feature test
+that passes on the baseline rejects the task. `pass_to_pass.json` lists every upstream
+test in the statically selected files that passes both before and after. Selection
+matches the AST identifiers of the symbols the patch changes against every upstream test
+module, plus the target's invariant tests (`tests/test_imports.py`,
+`tests/test_info_dict.py`). Node ids are pytest's own, recorded by a 61-line pytest plugin
+(`vf_report.py`) rather than reconstructed from JUnit XML.
+
+**Reward = the official rule, computed in one place.** `tests/test.sh` calls
+`tests/grade.py`, which runs pass_to_pass and fail_to_pass separately (each with its own
+log and per-test outcome JSON):
+
+| Situation | Reward |
+| --- | --- |
+| any pass_to_pass test not passing | 0.0 |
+| all pass_to_pass pass, k of n fail_to_pass pass | k / n (1.0 when k = n) |
+| the candidate's package no longer imports | 0.0 (scored, not excused) |
+| pytest unusable, manifests invalid, pytest internal/usage error | **no reward file**, exit 3 → Harbor records no reward |
+
+**Reproducible packages.** Packages contain no timestamps or run ids. `replay.py`
+regenerates every package from the recipe, manifests and metadata and compares SHA-256
+digests with the committed files, then re-grades baseline and reference in the image, and
+optionally repeats the Harbor runs.
+
+## The automated part and the authored part, stated plainly
+
+| Stage | How it is produced |
+| --- | --- |
+| Baseline acquisition and verification | automated |
+| Repository map | automated (AST) |
+| Proposals | automated: catalog entries are instantiated only when grounded in the map; maintenance notes are mined from the source; optional LLM proposals |
+| Already-implemented / upstream / scope / duplicate / implementability rejections | automated, with evidence per decision |
+| Selection of exactly five | automated (score + diversity) |
+| Reference implementation, hidden tests, mutants, instruction text | **authored feature recipes** (offline), or **LLM-synthesised** as anchored edits + tests (`--provider anthropic`), both untrusted until proved |
+| fail_to_pass / pass_to_pass manifests | automated, measured in the task image |
+| Packaging, linting, Harbor runs, mutation testing, variation, reports | automated |
+
+The offline factory has five implementation strategies, written against Click 8.5.1 and
+bound to exact source anchors. A recipe that does not bind is never guessed at. No live
+LLM run was performed for the committed dataset (no API key was available); the LLM
+path is unit-tested with a stubbed transport only.
+
+## Module map
+
+| Module | Responsibility |
+| --- | --- |
+| `baseline.py` | target config, exact-SHA checkout, verification record |
+| `repo_map.py` | static repository map, upstream API identifiers via `git show` |
+| `catalog.py` | capability catalog, grounding, proposals |
+| `screening.py` | gates, scoring, behavioural similarity, selection |
+| `features/` | five feature recipes + `DynamicRecipe` for LLM-synthesised ones |
+| `templates.py` | Dockerfile, solve.sh, instruction.md, task.toml renderers |
+| `localval.py` | trees, reference.patch, manifest measurement, grading, mutation testing |
+| `container.py` | docker client resolution, image build, network-less runs |
+| `package.py` | `harbor task init` scaffold + package files |
+| `harbor_cli.py` | Harbor version gate, lint, loader, `harbor run`, job parsing |
+| `factory.py` | orchestration and evidence |
+| `variation_report.py` | artefact-based variation |
+| `replay.py` | byte-identical regeneration + re-proof |
+| `assets/` | `test.sh`, `grade.py`, `vf_report.py` copied into every package |
+| `harbor_agents/veriforge_probe.py` | Harbor agent that measures isolation from inside the sandbox |
+
+---
+
+# Part II — offline challenge engine (reused components)
+
 ## The problem this design solves
 
 Generating a plausible coding task is easy. Generating one that is *known to be a real,

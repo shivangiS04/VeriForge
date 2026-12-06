@@ -27,7 +27,9 @@ from typing import Dict, List, Optional
 from ..models import TaskSpec
 
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
-DEFAULT_MODEL = "claude-sonnet-5-5"
+#: Generation model; override with VERIFORGE_MODEL or --model.
+DEFAULT_MODEL = os.environ.get("VERIFORGE_MODEL", "claude-opus-5-5")
+FEATURE_PROMPT_VERSION = "vf-harbor-features/2026.12.1"
 
 
 class ProviderError(RuntimeError):
@@ -152,6 +154,94 @@ class AnthropicProvider(Provider):
         spec.prose_source = f"{self.name}:{self.model} (live model call; prose fields only)"
         return spec
 
+    # ---- Harbor factory: structured feature proposal and synthesis ---------------
+    def _call(self, system: str, user: str, max_tokens: int) -> str:
+        payload = {"model": self.model, "max_tokens": max_tokens, "system": system,
+                   "messages": [{"role": "user", "content": user}]}
+        req = urllib.request.Request(
+            ANTHROPIC_URL, data=json.dumps(payload).encode(), method="POST",
+            headers={"content-type": "application/json", "x-api-key": self.api_key,
+                     "anthropic-version": "2023-06-01"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            body = json.loads(resp.read().decode())
+        return "".join(block.get("text", "") for block in body.get("content", []))
+
+    @staticmethod
+    def _json(text: str):
+        start = min([i for i in (text.find("["), text.find("{")) if i >= 0], default=-1)
+        if start < 0:
+            raise ValueError("model reply contains no JSON")
+        end = max(text.rfind("]"), text.rfind("}"))
+        return json.loads(text[start:end + 1])
+
+    PROPOSAL_SYSTEM = (
+        "You propose realistic NEW FEATURES for an existing open-source Python library, for "
+        "use as coding tasks. Never propose bug fixes, refactors, security exploits, features "
+        "needing network access or credentials, or anything already present in the API "
+        "summary you are given. Ground every proposal in symbols that exist in the summary. "
+        "Reply with a JSON array only. Each item has keys: capability_id (snake_case), "
+        "title, category, behaviour_class, capability, motivation, observable, "
+        "integration_points (dotted names such as click.core.Group.get_command), "
+        "probes (identifiers the feature would add to the public API), "
+        "interaction_kinds (e.g. cli-invoke, help-output, usage-error)."
+    )
+
+    def propose_features(self, repo_summary: Dict, repository: str, limit: int = 8):
+        """Ask the model for grounded feature proposals (structured JSON).
+
+        Returns (proposals, info). Proposals are *candidates only*: they pass through the
+        same grounding, scope, novelty and duplicate gates as catalog proposals, and none
+        can become a task without an implementation proved by execution.
+        """
+        from ..harbor_factory.catalog import CapabilityEntry, Proposal
+
+        info = {"provider": self.name, "model": self.model, "mode": "llm-assisted",
+                "live_model_calls": True, "prompt_version": FEATURE_PROMPT_VERSION}
+        user = json.dumps({"repository": repository, "api_summary": repo_summary,
+                           "max_proposals": limit}, default=str)[:60000]
+        try:
+            items = self._json(self._call(self.PROPOSAL_SYSTEM, user, 4000))
+        except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
+            info.update(live_model_calls=False, error=f"{type(exc).__name__}: {exc}"[:300],
+                        proposals_returned=0)
+            return [], info
+        proposals = []
+        for item in items[:limit] if isinstance(items, list) else []:
+            try:
+                entry = CapabilityEntry(
+                    capability_id="llm_" + str(item["capability_id"])[:40],
+                    title=str(item["title"])[:120], kind="feature",
+                    category=str(item.get("category", "feature")),
+                    behaviour_class=str(item.get("behaviour_class", "unspecified")),
+                    capability=str(item["capability"]), motivation=str(item.get("motivation", "")),
+                    observable=str(item.get("observable", "")),
+                    integration_points=[str(x) for x in item.get("integration_points", [])],
+                    probes=[str(x) for x in item.get("probes", [])],
+                    interaction_kinds=[str(x) for x in item.get("interaction_kinds", [])])
+            except (KeyError, TypeError):
+                continue
+            proposals.append(Proposal(proposal_id="", source=f"llm:{self.model}", entry=entry))
+        info["proposals_returned"] = len(proposals)
+        return proposals, info
+
+    SYNTHESIS_SYSTEM = (
+        "You implement one feature in an existing Python library and write hidden pytest "
+        "tests for it. Reply with JSON only, keys: title, summary, difficulty, category, "
+        "slug, keywords, new_api, edits (list of {path, old, new}: each `old` must be copied "
+        "verbatim from the provided file and occur exactly once), test_source (a pytest "
+        "module that fails on the original code and passes with your edits, testing only "
+        "public behaviour), instruction {objective, context, current_behaviour, "
+        "requirements[], expected_behaviour, acceptance_criteria[], constraints[], "
+        "compatibility[]}, mutants (list of {mutant_id, description, edits[]}: plausible "
+        "incomplete implementations, applied on top of your edits, that your tests must "
+        "detect). Do not modify existing tests."
+    )
+
+    def synthesize_feature(self, proposal: Dict, files: Dict[str, str]) -> Dict:
+        """Ask the model for an implementation as anchored edits plus tests (JSON)."""
+        user = json.dumps({"proposal": proposal, "files": files})[:180000]
+        return self._json(self._call(self.SYNTHESIS_SYSTEM, user, 16000))
+
 
 def provider_status() -> Dict:
     return {
@@ -159,6 +249,7 @@ def provider_status() -> Dict:
         "anthropic": {
             "available": bool(os.environ.get("ANTHROPIC_API_KEY")),
             "live_model_calls": True,
+            "default_model": DEFAULT_MODEL,
             "reason": None if os.environ.get("ANTHROPIC_API_KEY") else "ANTHROPIC_API_KEY not set",
         },
     }

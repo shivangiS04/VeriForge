@@ -1,0 +1,106 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..52756e9 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        response_file_prefix: str | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1077,6 +1078,19 @@ class Command:
+         self.hidden = hidden
+         self.deprecated = deprecated
+ 
++        if response_file_prefix is not None and (
++            not response_file_prefix
++            or any(ch.isspace() for ch in response_file_prefix)
++        ):
++            raise ValueError(
++                "'response_file_prefix' must be a non-empty string without"
++                " whitespace."
++            )
++
++        #: When set, arguments starting with this prefix name response
++        #: files whose contents replace them before parsing.
++        self.response_file_prefix = response_file_prefix
++
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+             "name": self.name,
+@@ -1365,6 +1379,9 @@ class Command:
+         return ctx
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
++        if self.response_file_prefix is not None:
++            args = self._expand_response_files(ctx, args)
++
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
+@@ -1397,6 +1414,63 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _expand_response_files(self, ctx: Context, args: list[str]) -> list[str]:
++        """Replace every ``<prefix><path>`` token with the shell-split
++        contents of ``path``, recursively. Tokens after a standalone ``--``
++        are left alone."""
++        import shlex  # Imported lazily to keep ``import click`` light.
++
++        prefix = t.cast(str, self.response_file_prefix)
++        expanded: list[str] = []
++        literal = False
++
++        def expand(tokens: cabc.Iterable[str], active: tuple[str, ...]) -> None:
++            nonlocal literal
++
++            for token in tokens:
++                if literal:
++                    expanded.append(token)
++                    continue
++
++                if token == "--":
++                    literal = True
++                    expanded.append(token)
++                    continue
++
++                if not (
++                    isinstance(token, str)
++                    and token.startswith(prefix)
++                    and len(token) > len(prefix)
++                ):
++                    expanded.append(token)
++                    continue
++
++                path = token[len(prefix) :]
++                key = os.path.realpath(path)
++
++                if key in active:
++                    raise UsageError(
++                        _("Response file {name!r} includes itself recursively.")
++                        .format(name=path),
++                        ctx=ctx,
++                    )
++
++                try:
++                    with open(path, encoding="utf-8") as f:
++                        content = f.read()
++                except OSError as e:
++                    raise UsageError(
++                        _("Could not read response file {name!r}: {error}").format(
++                            name=path, error=e.strerror or e
++                        ),
++                        ctx=ctx,
++                    ) from None
++
++                expand(shlex.split(content, comments=True), (*active, key))
++
++        expand(args, ())
++        return expanded
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.

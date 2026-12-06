@@ -1,0 +1,18 @@
+{
+    "job_name": "click-feature-004-help-examples-nop",
+    "jobs_dir": "<repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "<repo>/datasets/veriforge/click-feature-004-help-examples"
+        }
+    ]
+}

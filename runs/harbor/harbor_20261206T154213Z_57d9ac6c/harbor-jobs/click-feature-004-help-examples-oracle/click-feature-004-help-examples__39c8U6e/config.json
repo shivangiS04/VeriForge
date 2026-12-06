@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "<repo>/datasets/veriforge/click-feature-004-help-examples"
+    },
+    "trial_name": "click-feature-004-help-examples__39c8U6e",
+    "trials_dir": "<repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-004-help-examples-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "42abeb33-85b3-4e60-ae70-54bd689fee0f"
+}

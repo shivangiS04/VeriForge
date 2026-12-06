@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "<repo>/datasets/veriforge/click-feature-001-command-aliases"
+    },
+    "trial_name": "click-feature-001-command-aliase__33e7gWP",
+    "trials_dir": "<repo>/.work/runs/harbor_20261206T154213Z_57d9ac6c/harbor-jobs/click-feature-001-command-aliases-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1a201842-2235-4ca7-a46e-a4fb013caf76"
+}

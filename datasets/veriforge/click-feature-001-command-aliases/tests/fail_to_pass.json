@@ -1,0 +1,22 @@
+[
+  "tests/test_command_aliases.py::test_add_command_registers_aliases_including_explicit_name",
+  "tests/test_command_aliases.py::test_alias_conflicting_with_existing_command_name_is_rejected",
+  "tests/test_command_aliases.py::test_alias_passes_arguments_through",
+  "tests/test_command_aliases.py::test_alias_used_by_two_commands_is_rejected",
+  "tests/test_command_aliases.py::test_aliases_attribute_defaults_to_empty_list",
+  "tests/test_command_aliases.py::test_aliases_do_not_get_their_own_help_rows",
+  "tests/test_command_aliases.py::test_command_runs_under_name_and_every_alias[l]",
+  "tests/test_command_aliases.py::test_command_runs_under_name_and_every_alias[list]",
+  "tests/test_command_aliases.py::test_command_runs_under_name_and_every_alias[ls]",
+  "tests/test_command_aliases.py::test_get_command_resolves_aliases_but_list_commands_does_not_include_them",
+  "tests/test_command_aliases.py::test_group_constructor_registers_aliases[False]",
+  "tests/test_command_aliases.py::test_group_constructor_registers_aliases[True]",
+  "tests/test_command_aliases.py::test_help_shows_aliases_next_to_the_command",
+  "tests/test_command_aliases.py::test_info_dict_lists_registered_names_only",
+  "tests/test_command_aliases.py::test_invoked_subcommand_is_the_registered_name",
+  "tests/test_command_aliases.py::test_name_that_is_already_an_alias_is_rejected",
+  "tests/test_command_aliases.py::test_nested_group_alias",
+  "tests/test_command_aliases.py::test_reregistering_same_command_is_allowed",
+  "tests/test_command_aliases.py::test_single_string_aliases_rejected_but_sequences_accepted",
+  "tests/test_command_aliases.py::test_usage_line_uses_registered_name_when_alias_typed"
+]

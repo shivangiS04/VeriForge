@@ -1,0 +1,5 @@
+{
+ "cmd": "cat click-feature-001-command-aliase__33e7gWP/verifier/test-stdout.txt",
+ "out": "[veriforge] reward=1.0 fail_to_pass=20/20 pass_to_pass=1655/1655\n",
+ "exit": 0
+}

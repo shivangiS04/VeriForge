@@ -1,0 +1,23 @@
+{
+ "tests_dir_exists": false,
+ "solution_dir_exists": false,
+ "hidden_files_found": [],
+ "feature_test_module_in_repo": [],
+ "uid": 1000,
+ "user": "agent",
+ "git_head": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+ "git_status_porcelain": "",
+ "network": {
+  "https://pypi.org/simple/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+  "https://github.com/": "blocked (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )",
+  "http://example.com/": "blocked (RemoteDisconnected: Remote end closed connection without response)",
+  "dns:pypi.org": "resolved"
+ },
+ "network_egress_observed": false,
+ "credential_like_env_names": [
+  "GPG_KEY"
+ ],
+ "probe_exit_code": 0,
+ "instruction_chars": 5756,
+ "instruction_mentions_hidden_files": []
+}

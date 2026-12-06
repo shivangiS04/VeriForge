@@ -1,0 +1,62 @@
+{
+  "dataset": "veriforge/click-features",
+  "generator": "veriforge-harbor-factory 2.0.0",
+  "repository": "pallets/click",
+  "repository_version": "8.5.1",
+  "base_commit": "57d9ac6c2cf793217c7d7b5386281539f17d701c",
+  "base_tree": "df31833cf09e896bc0cb3b38891c7dc10fe4b357",
+  "license": "BSD-3-Clause",
+  "harbor_version_required": "0.25.x",
+  "tasks": [
+    {
+      "task_id": "click-feature-001-command-aliases",
+      "task_name": "veriforge/click-feature-001-command-aliases",
+      "title": "First-class command aliases for groups",
+      "category": "command-groups",
+      "difficulty": "hard",
+      "fail_to_pass": 20,
+      "pass_to_pass": 1655,
+      "package_sha256": "53d13ea8a21076c8ea3e2f508309789458cc8ef738505ed2ab20b87631919455"
+    },
+    {
+      "task_id": "click-feature-002-duration-param-type",
+      "task_name": "veriforge/click-feature-002-duration-param-type",
+      "title": "Duration parameter type returning datetime.timedelta",
+      "category": "type-conversion",
+      "difficulty": "medium",
+      "fail_to_pass": 38,
+      "pass_to_pass": 868,
+      "package_sha256": "9df6d2948b95b3242709f89d1a3e9ffcae2c86724a58a57736576ca72c58160a"
+    },
+    {
+      "task_id": "click-feature-003-response-files",
+      "task_name": "veriforge/click-feature-003-response-files",
+      "title": "Opt-in response files for command-line arguments",
+      "category": "argument-parsing",
+      "difficulty": "hard",
+      "fail_to_pass": 16,
+      "pass_to_pass": 1655,
+      "package_sha256": "0c679a5af89372af9efc0c335a31a95b51f5616f1594594ef9a8d1634e2d69bb"
+    },
+    {
+      "task_id": "click-feature-004-help-examples",
+      "task_name": "veriforge/click-feature-004-help-examples",
+      "title": "Usage examples section in command help",
+      "category": "help-formatting",
+      "difficulty": "easy",
+      "fail_to_pass": 11,
+      "pass_to_pass": 1655,
+      "package_sha256": "57117e762e336e3d58e36e8eb0b8135855c54ad8bb51792fb7bd8c840ddeca92"
+    },
+    {
+      "task_id": "click-feature-005-mutually-exclusive-options",
+      "task_name": "veriforge/click-feature-005-mutually-exclusive-options",
+      "title": "Declarative mutually exclusive parameter groups",
+      "category": "parameter-constraints",
+      "difficulty": "medium",
+      "fail_to_pass": 17,
+      "pass_to_pass": 1655,
+      "package_sha256": "5815fa3f85326c7db33e458fd1c4157dacc5cef0bfa1aee11776958e0f1f0304"
+    }
+  ]
+}

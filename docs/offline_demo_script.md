@@ -164,7 +164,7 @@ python3 -m pytest tests/test_validate.py -v
 That "deletes inconvenient tests" case was a **real hole** we found auditing ourselves
 before submitting — a reference patch that implemented the feature and silently dropped
 two of three passing tests used to be marked VALIDATED. It is fixed, and five more
-defects are written up in [docs/AUDIT.md](docs/AUDIT.md).
+defects are written up in [docs/audit.md](docs/audit.md).
 
 ---
 
@@ -232,7 +232,7 @@ python3 -m veriforge report      # the full machine-generated validation report
 > *"Everything you saw is in the committed run directory: candidate bundles, reference
 > patches, hidden tests, per-test validation records, quality components and the
 > variation report, each pinned to the exact repository commit and content hash. Known
-> limitations are in the README and docs/AUDIT.md. The two biggest: isolation is
+> limitations are in the README and docs/audit.md. The two biggest: isolation is
 > process-level, not a security sandbox — we say so rather than calling a subprocess a
 > sandbox; and the six recipes are coupled to verbatim source anchors, so an unrelated
 > repository yields zero challenges plus a rejection table naming every missing module

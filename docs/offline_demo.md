@@ -1,6 +1,6 @@
 > **Note:** this is the original VeriForge README, describing the offline challenge engine
 > and its ShopCart demo. It is kept as-is for reference. The competition submission (Harbor
-> v0.25 tasks from `pallets/click`) is described in the top-level [README](../README.md).
+> v0.25 tasks from `pallets/click`) is described in the top-level [README](../readme.md).
 > Relative links below were written for the repository root.
 
 # VeriForge
@@ -106,7 +106,7 @@ repository (path | git URL | archive)
      evaluation runner  — run a candidate's patch against the hidden suite
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design in detail.
+See [docs/architecture.md](docs/architecture.md) for the design in detail.
 
 ---
 
@@ -205,7 +205,7 @@ denylist applied to a real environment, not an allowlist inside a sandbox.
 
 **No live model call was exercised in the committed evidence**: no API key was available,
 so every stored artefact was produced by the offline deterministic provider and says so
-in its `prose_source` field. See [docs/AUDIT.md](docs/AUDIT.md) §4 for the full trace of
+in its `prose_source` field. See [docs/audit.md](docs/audit.md) §4 for the full trace of
 which pipeline steps can and cannot involve a model.
 
 ---
@@ -312,7 +312,7 @@ These are stated plainly because the alternative is overclaiming.
 | 4 | Reference implementations | `…/reference/patch.json`, `patch.diff` | all 6 apply and pass: `make demo` |
 | 5 | Automated tests | `…/reference/tests/*.py` | 95 functions / 109 cases; 73 fail on baseline, 109 pass on reference |
 | 6 | Validation evidence | `runs/<run_id>/REPORT.md`, `validation.json` | `make prove` prints the raw pytest output |
-| 7 | Technical explanation | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/AUDIT.md](docs/AUDIT.md) | — |
+| 7 | Technical explanation | [docs/architecture.md](docs/architecture.md), [docs/audit.md](docs/audit.md) | — |
 | 8 | Live demonstration instructions | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (90-second and 5-minute) | — |
 
 What is **implemented and executed in this repository**: the full pipeline, all five
@@ -322,13 +322,13 @@ What is **optional**: the live Anthropic prose provider (needs `ANTHROPIC_API_KE
 **not exercised** in the committed evidence).
 What is **not present**: any organiser-supplied starter repository or task-interface
 specification — none was found in this workspace, so none was integrated against; see
-[docs/AUDIT.md](docs/AUDIT.md) §5 and [docs/CHALLENGE_PACKAGE.md](docs/CHALLENGE_PACKAGE.md).
+[docs/audit.md](docs/audit.md) §5 and [docs/challenge_package.md](docs/challenge_package.md).
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design, data model, decisions
-- [docs/AUDIT.md](docs/AUDIT.md) — independent reproduction, six defects found and fixed,
+- [docs/architecture.md](docs/architecture.md) — design, data model, decisions
+- [docs/audit.md](docs/audit.md) — independent reproduction, six defects found and fixed,
   the measured generalisation boundary, and exactly what is model-generated
-- [docs/CHALLENGE_PACKAGE.md](docs/CHALLENGE_PACKAGE.md) — the challenge package schema
+- [docs/challenge_package.md](docs/challenge_package.md) — the challenge package schema
 - [OFFLINE_DEMO_SCRIPT.md](OFFLINE_DEMO_SCRIPT.md) — a five-minute walkthrough
-- [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) — problem, solution, differentiation
+- [HACKATHON_submission.md](HACKATHON_submission.md) — problem, solution, differentiation

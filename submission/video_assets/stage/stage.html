@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VeriForge video stage</title>
+<!--
+  Title cards and terminal replays for the walkthrough video. Every shot is a pure function
+  render(t) of time in seconds, so render.js can capture it frame by frame at 30 fps.
+  Terminal shots replay real command output stored in ../captures/*.json (via data.js);
+  numbers on the cards come from data.js, which build_data.py reads from the stored evidence.
+-->
+<style>
+@font-face { font-family: "League Spartan"; src: url(../fonts/LeagueSpartan.ttf); font-weight: 100 900; }
+@font-face { font-family: "Roboto"; src: url(../fonts/Roboto.ttf); font-weight: 100 900; }
+:root {
+  --ink: #0F1016; --blue: #176EB8; --orange: #DC8335; --grey: #4A5160; --muted: #6B7280;
+  --card: #F2F5F9; --line: #D8DFE8; --green: #1E8A4C; --red: #C2412D; --blue-tint: #E4EFF9;
+  --orange-tint: #FBEEE2; --dark2: #1E222C;
+  --mono: Menlo, "SF Mono", Monaco, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+body { font-family: Roboto, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.shot { position: absolute; inset: 0; display: none; overflow: hidden; }
+.shot.on { display: block; }
+.hdr { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 5; }
+.rule { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, var(--blue) 0 72%, var(--orange) 72%); z-index: 5; }
+.kicker { position: absolute; left: 110px; top: 160px; font: 700 22px Roboto; letter-spacing: .12em; color: var(--blue); text-transform: uppercase; }
+.title { position: absolute; left: 110px; top: 196px; right: 110px; font: 600 54px/1.12 "League Spartan"; color: var(--ink); }
+.mono { font-family: var(--mono); }
+.o { color: var(--orange); } .b { color: var(--blue); } .g { color: var(--green); } .r { color: var(--red); } .m { color: var(--muted); }
+
+/* terminal */
+.term { position: absolute; background: #0E1117; border-radius: 14px; box-shadow: 0 24px 60px #0F101640, 0 0 0 1px #0F101620; overflow: hidden; }
+.term .bar { height: 44px; background: #1B1F28; display: flex; align-items: center; padding: 0 18px; gap: 9px; }
+.term .bar i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.term .bar span { margin-left: 14px; color: #8A93A6; font: 500 17px Roboto; }
+.term .scr { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; padding: 18px 26px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34px); }
+.term pre { margin: 0; font-family: var(--mono); color: #D6DBE4; white-space: pre-wrap; word-break: break-all; }
+.term .p { color: #5AA9F0; font-weight: 700; } .term .c { color: #FFFFFF; font-weight: 700; }
+.term .hs { color: #F2A35E; font-weight: 700; } .term .ok { color: #4FD17E; font-weight: 700; }
+.term .bad { color: #FF7B6B; font-weight: 700; } .term .dim { color: #6E7787; } .term .key { color: #9CC7F2; }
+.term .cur { background: #D6DBE4; color: #0E1117; }
+
+/* cards */
+.card { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.num { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--blue); color: #fff; font: 700 26px "League Spartan"; }
+.pill { display: inline-block; padding: 4px 14px; border-radius: 99px; font: 700 17px Roboto; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+
+<!-- 1 INTRO -->
+<section class="shot" id="intro">
+  <div style="position:absolute;left:0;top:0;width:1920px;height:578px;overflow:hidden">
+    <img id="introImg" src="../brand/title_banner.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:70% 30%">
+  </div>
+  <div class="rule" style="top:578px;bottom:auto;height:8px"></div>
+  <div data-at="0.5" style="position:absolute;left:110px;top:628px;font:700 132px/1 'League Spartan';letter-spacing:.05em">VERIFORGE</div>
+  <div data-at="1.2" style="position:absolute;left:114px;top:784px;width:1080px;font:400 40px/1.3 Roboto;color:var(--grey)">From Existing Codebases to Execution-Verified Coding Challenges.</div>
+  <div data-at="1.9" data-fx="grow" style="position:absolute;left:114px;top:908px;width:260px;height:6px;background:linear-gradient(90deg,var(--blue),var(--orange));transform-origin:left"></div>
+  <div data-at="2.2" style="position:absolute;left:114px;top:940px;font:700 34px Roboto"><span class="b">Innodata AI Hackathon 2026</span></div>
+  <div data-at="2.6" style="position:absolute;left:114px;top:990px;font:500 30px Roboto;color:var(--ink)">Track 1 <span class="m">—</span> <span class="o" style="font-weight:700">Coding Task Factory</span></div>
+  <div class="card" data-at="3.2" style="left:1290px;top:640px;width:520px;height:380px;padding:30px 36px">
+    <div style="font:700 18px Roboto;letter-spacing:.12em;color:var(--blue);margin-bottom:18px">THIS DEMO</div>
+    <div id="introRows" style="font:400 26px/2.05 Roboto"></div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="shot" id="problem">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0.2">The problem</div>
+  <div data-at="0.7" style="position:absolute;left:110px;top:230px;font:600 66px 'League Spartan';color:var(--muted)">Generating coding tasks is easy.</div>
+  <div data-at="3.0" style="position:absolute;left:110px;top:340px;width:1700px;font:600 60px/1.16 'League Spartan'">
+    Generating genuinely <span class="o">different</span>, <span class="o">solvable</span>, <span class="o">testable</span> and <span class="o">reproducible</span> engineering challenges is <span style="color:var(--blue)">hard</span>.
+  </div>
+  <div id="probCards"></div>
+  <div data-at="11.0" style="position:absolute;left:110px;top:930px;font:700 38px Roboto;color:var(--blue)">VeriForge proves each of these by execution — not by asking a model.</div>
+</section>
+
+<!-- 3a BASELINE TERMINAL -->
+<section class="shot" id="term_baseline">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">Baseline repository</div>
+  <div class="title" data-at="0.1">pallets/click &nbsp;·&nbsp; Click 8.5.1</div>
+  <div data-at="0.3" style="position:absolute;left:110px;top:266px;font:400 22px Roboto;color:var(--muted)">approved baseline commit &nbsp;<span class="mono o" style="font-size:30px;font-weight:700">57d9ac6c2cf793217c7d7b5386281539f17d701c</span></div>
+  <div class="term" style="left:110px;top:330px;width:1700px;height:705px" data-term="baseline" data-font="21"></div>
+</section>
+
+<!-- 4a DISCOVERY TERMINAL -->
+<section class="shot" id="term_propose">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">Automated discovery</div>
+  <div class="title" data-at="0.1">Repository map <span class="m">→</span> grounded proposals <span class="m">→</span> screening</div>
+  <div class="term" style="left:80px;top:290px;width:1760px;height:750px" data-term="propose" data-font="17.5"></div>
+</section>
+
+<!-- 4b FUNNEL -->
+<section class="shot" id="funnel">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">Feature screening</div>
+  <div class="title" data-at="0.1">19 candidates evaluated <span class="o">→</span> 5 selected feature tasks</div>
+  <div id="funnelBars" style="position:absolute;left:110px;top:320px;width:640px"></div>
+  <div id="featCards" style="position:absolute;left:820px;top:300px;width:990px"></div>
+</section>
+
+<!-- 6 NOP -->
+<section class="shot" id="nop">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">NOP validation &nbsp;·&nbsp; harbor run -a nop</div>
+  <div class="title" data-at="0.1">Original repository — <span class="r">untouched</span></div>
+  <div class="term" style="left:80px;top:290px;width:1100px;height:750px" data-term="nop" data-font="16.5"></div>
+  <div class="verdict" data-kind="nop" style="position:absolute;left:1220px;top:290px;width:620px;height:750px"></div>
+</section>
+
+<!-- 7a ORACLE -->
+<section class="shot" id="oracle">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">ORACLE validation &nbsp;·&nbsp; harbor run -a oracle</div>
+  <div class="title" data-at="0.1">Reference solution <span class="g">applied</span></div>
+  <div class="term" style="left:80px;top:290px;width:1100px;height:750px" data-term="oracle" data-font="16.5"></div>
+  <div class="verdict" data-kind="oracle" style="position:absolute;left:1220px;top:290px;width:620px;height:750px"></div>
+</section>
+
+<!-- 7b COMPARE -->
+<section class="shot" id="compare">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">NOP vs ORACLE &nbsp;·&nbsp; all five tasks, rewards recorded by Harbor</div>
+  <div class="title" data-at="0.1">Same tests, same container. Only the solution changes.</div>
+  <div id="cmpTable" style="position:absolute;left:110px;top:300px;width:1700px"></div>
+</section>
+
+<!-- 8a REWARDS TERMINAL -->
+<section class="shot" id="term_rewards">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">Reliability</div>
+  <div class="title" data-at="0.1">Ten required Harbor runs, and VeriForge's own test suite</div>
+  <div class="term" style="left:110px;top:300px;width:1700px;height:600px" data-term="rewards" data-font="22"></div>
+</section>
+
+<!-- 8c METRICS -->
+<section class="shot" id="metrics">
+  <img class="hdr" src="../brand/header_overlay.png"><div class="rule"></div>
+  <div class="kicker" data-at="0">Reliability and mutation testing</div>
+  <div class="title" data-at="0.1">The tests reject wrong code. The factory reproduces itself.</div>
+  <div id="metricTiles"></div>
+  <div data-at="5.5" style="position:absolute;left:110px;top:1010px;font:400 19px Roboto;color:var(--muted)">Read from runs/harbor/harbor_20261206T154213Z_57d9ac6c/ (summary, replay_harbor, variation) and a live <span class="mono">pytest</span> run of VeriForge's tests.</div>
+</section>
+
+<!-- 9 OUTRO -->
+<section class="shot" id="outro" style="background:var(--ink)">
+  <div id="outroA" style="position:absolute;inset:0">
+    <div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--blue) 0 72%,var(--orange) 72%)"></div>
+    <div id="outroLines" style="position:absolute;left:150px;top:230px"></div>
+  </div>
+  <div id="outroB" style="position:absolute;inset:0;opacity:0">
+    <img id="outroImg" src="../brand/closing_bg.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:85% 50%">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0F1016 0,#0F1016 50%,#0F1016E6 58%,#0F101600 78%)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--blue) 0 72%,var(--orange) 72%)"></div>
+    <div data-at="10.4" style="position:absolute;left:140px;top:300px;font:700 150px/1 'League Spartan';color:#fff;letter-spacing:.05em">VERIFORGE</div>
+    <div data-at="11.2" style="position:absolute;left:146px;top:500px;font:400 50px/1.3 Roboto;color:#fff">We don't just generate coding challenges.</div>
+    <div data-at="12.4" style="position:absolute;left:146px;top:575px;font:700 50px/1.3 Roboto;color:var(--orange)">We prove they work.</div>
+    <div data-at="13.4" data-fx="grow" style="position:absolute;left:146px;top:700px;width:260px;height:6px;background:linear-gradient(90deg,var(--blue),var(--orange));transform-origin:left"></div>
+    <div data-at="13.6" style="position:absolute;left:146px;top:735px;font:500 34px Roboto;color:#AEB6C2">Innodata AI Hackathon 2026 &nbsp;·&nbsp; Track 1 — Coding Task Factory</div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA, C = D.captures;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const NAMES = ["Command aliases", "click.Duration", "@file response files", "Examples section in --help", "Mutually exclusive options"];
+
+/* generic entrance animation for [data-at] */
+function animate(root, t) {
+  for (const el of $$("[data-at]", root)) {
+    const at = +el.dataset.at, e = ease((t - at) / 0.7), fx = el.dataset.fx || "up";
+    el.style.opacity = e;
+    if (fx === "up") el.style.transform = `translateY(${(1 - e) * 26}px)`;
+    if (fx === "left") el.style.transform = `translateX(${(1 - e) * -40}px)`;
+    if (fx === "grow") el.style.transform = `scaleX(${e})`;
+    if (fx === "pop") el.style.transform = `scale(${0.85 + 0.15 * e})`;
+  }
+}
+
+/* ---------------- terminal replay of captured output ---------------- */
+const RULES = [
+  [/\b(57d9ac6c2cf793217c7d7b5386281539f17d701c|57d9ac6)\b/g, "hs"],
+  [/\btrue\b|\bselected\b|\bpassed\b|\d+ passed|reward 1\.0|reward=1\.0|1\.000|\bok\b/g, "ok"],
+  [/\bFAILED\b|\d+ failed|TypeError[^\n]*|reward 0\.0|reward=0\.0|0\.000/g, "bad"],
+  [/\brejected\b/g, "dim"],
+  [/"[a-z_]+":/g, "key"],
+];
+function hl(line) {
+  let out = esc(line);
+  for (const [re, cls] of RULES) {
+    out = out.split(/(<[^>]+>)/).map((seg, i, arr) => {
+      if (seg.startsWith("<")) return seg;
+      const before = arr.slice(0, i).join("");
+      const open = before.split("<span").length - before.split("</span>").length;
+      return open > 0 ? seg : seg.replace(re, (m) => `<span class="${cls}">${m}</span>`);
+    }).join("");
+  }
+  return out;
+}
+function rowStyle(line) {
+  if (/^P0[1-5]-/.test(line)) return "ok";
+  if (/^P\d\d-.*rejected/.test(line)) return "dim";
+  return null;
+}
+const SCRIPTS = {
+  baseline: [["verify_baseline", 0.5, 30], ["rev_parse", 5.6], ["describe", 7.4], ["upstream_suite", 9.2]],
+  propose: [["inspect", 0.4, 75], ["propose", 5.2, 40]],
+  nop: [["nop_cli", 0.4, 40], ["nop_stdout", 4.4], ["nop_err", 6.2], ["nop_f2p", 7.8], ["nop_p2p", 9.6], ["nop_reward", 11.4]],
+  oracle: [["oracle_cli", 0.3, 45], ["oracle_agent", 3.0], ["oracle_stdout", 4.8], ["oracle_f2p", 6.2], ["oracle_p2p", 7.8], ["oracle_reward", 9.2]],
+  rewards: [["all_rewards", 0.3, 30], ["pytest", 3.0, 20]],
+};
+const termHTML = () => `<div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>zsh — veriforge</span></div><div class="scr"><pre></pre></div>`;
+function renderTerm(el, t) {
+  const steps = SCRIPTS[el.dataset.term];
+  const pre = $("pre", el), scr = $(".scr", el);
+  let html = [], cursor = true;
+  for (const [name, at, lps = 60] of steps) {
+    if (t < at) break;
+    const cap = C[name], cmd = cap.cmd;
+    const cps = Math.max(38, cmd.length / 1.2);
+    const typed = Math.min(cmd.length, Math.floor((t - at) * cps));
+    const typeEnd = at + cmd.length / cps;
+    const done = typed >= cmd.length;
+    html.push(`<span class="p">veriforge $</span> <span class="c">${esc(cmd.slice(0, typed))}</span>` + (!done ? `<span class="cur"> </span>` : ""));
+    if (!done) { cursor = false; break; }
+    const lines = cap.out.replace(/\n+$/, "").split("\n");
+    const start = typeEnd + 0.3;
+    if (t < start) { cursor = false; break; }
+    const n = Math.min(lines.length, Math.floor((t - start) * lps) + 1);
+    for (const ln of lines.slice(0, n)) {
+      const rs = rowStyle(ln);
+      html.push(rs ? `<span class="${rs}">${esc(ln)}</span>` : hl(ln));
+    }
+    if (n < lines.length) { cursor = false; break; }
+  }
+  if (cursor) html.push(`<span class="p">veriforge $</span> ` + ((Math.floor(t * 2) % 2 === 0) ? `<span class="cur"> </span>` : ""));
+  pre.innerHTML = html.join("\n");
+  scr.scrollTop = scr.scrollHeight;
+}
+
+/* ---------------- verdict panel (NOP / ORACLE) ---------------- */
+function verdictHTML(kind) {
+  const t = D.tasks[0], v = t[kind], nop = kind === "nop", ok = !nop;
+  const T = nop ? [1.8, 5.2, 9.8, 11.8] : [1.6, 4.8, 7.8, 9.6];
+  return `
+  <div data-at="${T[0]}" class="card" style="left:0;top:0;width:620px;padding:22px 28px;background:${nop ? "var(--card)" : "var(--blue-tint)"}">
+    <div style="font:700 17px Roboto;letter-spacing:.1em;color:var(--blue)">AGENT</div>
+    <div style="font:600 34px 'League Spartan';margin-top:6px">${nop ? "nop — makes no changes" : "oracle — applies the reference patch"}</div>
+    <div style="font:400 20px Roboto;color:var(--grey);margin-top:6px">task: ${t.id}</div>
+  </div>
+  <div data-at="${T[1]}" class="card" style="left:0;top:160px;width:620px;height:140px;padding:20px 28px;background:#fff">
+    <div style="font:500 22px Roboto;color:var(--grey)">Feature tests <span class="m">(fail_to_pass)</span></div>
+    <div style="display:flex;align-items:baseline;gap:20px;margin-top:6px">
+      <span style="font:700 58px 'League Spartan'" class="${ok ? "g" : "r"}">${v.f2p.passed} / ${v.f2p.expected}</span>
+      <span class="pill" style="background:${ok ? "#E3F4EA" : "#FBE7E3"};color:${ok ? "var(--green)" : "var(--red)"}">${ok ? "✓ PASS" : "✗ FAIL — as expected"}</span>
+    </div>
+  </div>
+  <div data-at="${T[2]}" class="card" style="left:0;top:320px;width:620px;height:140px;padding:20px 28px;background:#fff">
+    <div style="font:500 22px Roboto;color:var(--grey)">Regression tests <span class="m">(pass_to_pass)</span></div>
+    <div style="display:flex;align-items:baseline;gap:20px;margin-top:6px">
+      <span style="font:700 58px 'League Spartan'" class="g">${v.p2p.passed} / ${v.p2p.expected}</span>
+      <span class="pill" style="background:#E3F4EA;color:var(--green)">✓ PASS</span>
+    </div>
+  </div>
+  <div data-at="${T[3]}" data-fx="pop" style="position:absolute;left:0;top:490px;width:620px;height:260px;border-radius:16px;background:${nop ? "var(--red)" : "var(--green)"};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div style="font:700 26px Roboto;letter-spacing:.2em;opacity:.9">REWARD</div>
+    <div style="font:700 140px/1 'League Spartan';margin-top:10px">${v.reward.toFixed(1)}</div>
+  </div>`;
+}
+
+/* ---------------- builders ---------------- */
+function buildIntro() {
+  const rows = [["Target", "pallets/click 8.5.1"], ["Baseline", "57d9ac6c"], ["Harbor", "0.25.0"], ["Result", `${D.tasks.length} tasks · ${D.harbor_required[0]}/${D.harbor_required[1]} runs`]];
+  $("#introRows").innerHTML = rows.map(([k, v], i) => `<div data-at="${3.6 + i * 0.35}" style="display:flex"><span style="width:150px;color:var(--muted)">${k}</span><b>${v}</b></div>`).join("");
+}
+function buildProblem() {
+  const cards = [["Different", "not near-duplicates of each other or of features that already exist"],
+                 ["Solvable", "a working reference solution exists, and it passes"],
+                 ["Testable", "tests fail on the original code and pass on the solution"],
+                 ["Reproducible", "rebuilt byte-for-byte; re-run with the same result"]];
+  $("#probCards").innerHTML = cards.map(([k, v], i) => `
+    <div class="card" data-at="${6.0 + i * 0.8}" style="left:${110 + i * 430}px;top:560px;width:400px;height:300px;padding:30px">
+      <div class="num" style="width:52px;height:52px;background:var(--orange)">${i + 1}</div>
+      <div style="font:600 40px 'League Spartan';margin-top:22px">${k}</div>
+      <div style="font:400 25px/1.4 Roboto;color:var(--grey);margin-top:12px">${v}</div>
+    </div>`).join("");
+}
+function buildFunnel() {
+  const f = D.funnel;
+  const rows = [[f.novelty, "already implemented at the baseline", "#9AA3B0"],
+                [f.duplicate, "near-duplicate of a selected feature", "var(--orange)"],
+                [f.implementability, "no verified implementation strategy", "#E9B07E"],
+                [f.scope, "out of scope (maintenance, not a feature)", "var(--dark2)"],
+                [f.selected, "selected — passed every gate", "var(--blue)"]];
+  const total = rows.reduce((a, r) => a + r[0], 0);
+  $("#funnelBars").innerHTML = `
+    <div data-at="0.4" style="font:700 170px/1 'League Spartan'">${total}</div>
+    <div data-at="0.6" style="font:500 28px Roboto;color:var(--grey);margin:6px 0 30px">grounded proposals screened</div>` +
+    rows.map(([n, label, col], i) => `
+    <div data-at="${1.2 + i * 0.45}" data-fx="left" style="display:flex;align-items:center;gap:18px;margin:0 0 20px">
+      <div style="width:${60 + n * 34}px;height:46px;border-radius:8px;background:${col};color:#fff;font:700 28px 'League Spartan';display:flex;align-items:center;justify-content:flex-end;padding-right:14px">${n}</div>
+      <div style="font:${i === 4 ? 700 : 400} 24px Roboto;color:${i === 4 ? "var(--blue)" : "var(--grey)"}">${label}</div>
+    </div>`).join("");
+  const pal = { hard: ["var(--orange-tint)", "var(--orange)"], easy: ["#E3F4EA", "var(--green)"], medium: ["var(--blue-tint)", "var(--blue)"] };
+  $("#featCards").innerHTML = D.tasks.map((t, i) => `
+    <div class="card" data-at="${3.6 + i * 0.6}" data-fx="left" style="position:relative;height:122px;margin-bottom:18px;display:flex;align-items:center;gap:26px;padding:0 30px;background:#fff">
+      <div class="num" style="width:60px;height:60px;flex:none">${i + 1}</div>
+      <div style="flex:1">
+        <div style="font:600 40px 'League Spartan'">${esc(NAMES[i])}</div>
+        <div style="font:400 21px Roboto;color:var(--muted);margin-top:4px"><span class="mono" style="font-size:19px;white-space:nowrap">${t.id}</span></div>
+      </div>
+      <div style="text-align:right;flex:none">
+        <div style="font:700 32px 'League Spartan'" class="b">${t.f2p}</div>
+        <div style="font:400 18px Roboto;color:var(--muted)">feature tests</div>
+      </div>
+      <span class="pill" style="background:${pal[t.difficulty][0]};color:${pal[t.difficulty][1]};flex:none;width:110px;text-align:center">${t.difficulty}</span>
+    </div>`).join("");
+}
+function buildCompare() {
+  const th = (s, al = "left", c = "var(--muted)") => `<th style="text-align:${al};font:700 19px Roboto;letter-spacing:.08em;color:${c};padding:0 18px 16px">${s}</th>`;
+  const big = "font:700 32px 'League Spartan'";
+  const rows = D.tasks.map((t, i) => `
+    <tr data-at="${1.0 + i * 0.4}" style="border-top:1px solid var(--line)">
+      <td style="padding:16px 18px;font:600 32px 'League Spartan'">${esc(NAMES[i])}</td>
+      <td style="text-align:center;${big}" class="r">${t.nop.f2p.passed} / ${t.nop.f2p.expected}</td>
+      <td style="text-align:center;${big}" class="r">${t.nop.reward.toFixed(1)}</td>
+      <td style="text-align:center;${big};background:#F1F8F4" class="g">${t.oracle.f2p.passed} / ${t.oracle.f2p.expected}</td>
+      <td style="text-align:center;${big};background:#F1F8F4" class="g">${t.oracle.reward.toFixed(1)}</td>
+      <td style="text-align:center;font:500 26px Roboto" class="g">${t.nop.p2p.passed} ✓ &nbsp; ${t.oracle.p2p.passed} ✓</td>
+    </tr>`).join("");
+  $("#cmpTable").innerHTML = `
+    <table style="width:100%;border-collapse:collapse">
+      <tr>${th("")}${th("NOP · FEATURE TESTS", "center", "var(--red)")}${th("NOP · REWARD", "center", "var(--red)")}${th("ORACLE · FEATURE TESTS", "center", "var(--green)")}${th("ORACLE · REWARD", "center", "var(--green)")}${th("REGRESSION · NOP / ORACLE", "center")}</tr>
+      ${rows}
+    </table>
+    <div style="display:flex;gap:40px;margin-top:40px">
+      <div data-at="3.4" data-fx="pop" style="flex:1;height:150px;border-radius:16px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;gap:30px">
+        <span style="font:700 28px Roboto;letter-spacing:.15em">NOP</span><span style="font:700 96px 'League Spartan'">0.0 × 5</span></div>
+      <div data-at="3.9" data-fx="pop" style="flex:1;height:150px;border-radius:16px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:30px">
+        <span style="font:700 28px Roboto;letter-spacing:.15em">ORACLE</span><span style="font:700 96px 'League Spartan'">1.0 × 5</span></div>
+    </div>`;
+}
+function buildMetrics() {
+  const M = [
+    [`${D.mutation.caught}/${D.mutation.total}`, "deliberately broken implementations caught", `${D.mutation.semantic[1]} semantic mutants + ${D.mutation.ablation[1]} ablations`, "var(--orange)"],
+    [`${D.byte_identical[0]}/${D.byte_identical[1]}`, "packages reproduced byte-identically", "regenerated SHA-256 matches the recorded package", "var(--blue)"],
+    [`${D.harbor_required[0]}/${D.harbor_required[1]}`, "required Harbor runs with the expected reward", "nop 0.0 × 5 · oracle 1.0 × 5", "var(--green)"],
+    [`${D.pytest_passed}`, "VeriForge tests passed", "python3 -m pytest tests — 0 failed", "var(--ink)"],
+    [D.similarity.mean.toFixed(3), "mean pairwise similarity", "between the five tasks", "var(--blue)"],
+    [D.similarity.max.toFixed(3), "maximum similarity", `near-duplicate threshold ${D.similarity.threshold}`, "var(--blue)"],
+  ];
+  $("#metricTiles").innerHTML = M.map(([n, label, sub, col], i) => `
+    <div class="card" data-at="${0.6 + i * 0.45}" style="left:${110 + (i % 3) * 576}px;top:${300 + Math.floor(i / 3) * 345}px;width:548px;height:320px;padding:34px 38px;${i === 0 ? "background:var(--ink);border-color:var(--ink);color:#fff" : "background:#fff"}">
+      <div class="count" data-final="${n}" data-at2="${0.6 + i * 0.45}" style="font:700 108px/1 'League Spartan';color:${i === 0 ? "var(--orange)" : col}">${n}</div>
+      <div style="font:600 30px/1.2 'League Spartan';margin-top:22px">${label}</div>
+      <div style="font:400 21px Roboto;margin-top:12px;color:${i === 0 ? "#AEB6C2" : "var(--muted)"}">${sub}</div>
+    </div>`).join("");
+}
+function countUp(root, t) {
+  for (const el of $$(".count", root)) {
+    const fin = el.dataset.final, e = easeIO((t - +el.dataset.at2) / 1.4);
+    el.textContent = fin.replace(/\d+(\.\d+)?/g, (m) => {
+      const dec = (m.split(".")[1] || "").length, v = parseFloat(m) * e;
+      return dec ? v.toFixed(dec) : String(Math.round(v));
+    });
+  }
+}
+function buildOutro() {
+  const lines = [["Five", " feature challenges."], ["One", " verified baseline."], ["Ten", " Harbor validations."], ["Execution-based", " proof."]];
+  $("#outroLines").innerHTML = lines.map(([a, b], i) => `
+    <div data-at="${0.6 + i * 1.3}" style="font:600 92px/1.25 'League Spartan';color:#fff;margin-bottom:22px"><span class="o">${a}</span>${b}</div>`).join("");
+}
+
+/* ---------------- shot registry ---------------- */
+const withTerm = (t, r) => { animate(r, t); $$(".term", r).forEach((e) => renderTerm(e, t)); };
+const RENDER = {
+  intro(t, r) { animate(r, t); $("#introImg").style.transform = `scale(${1 + 0.035 * clamp(t / 15)})`; },
+  problem: (t, r) => animate(r, t),
+  term_baseline: withTerm, term_propose: withTerm, nop: withTerm, oracle: withTerm, term_rewards: withTerm,
+  funnel: (t, r) => animate(r, t),
+  compare: (t, r) => animate(r, t),
+  metrics(t, r) { animate(r, t); countUp(r, t); },
+  outro(t, r) {
+    animate(r, t);
+    const x = easeIO((t - 9.6) / 1.0);
+    $("#outroA").style.opacity = 1 - x; $("#outroB").style.opacity = x;
+    $("#outroImg").style.transform = `scale(${1.06 - 0.06 * clamp((t - 9.6) / 9)})`;
+  },
+};
+buildIntro(); buildProblem(); buildFunnel(); buildCompare(); buildMetrics(); buildOutro();
+$$(".term").forEach((el) => { el.innerHTML = termHTML(); $("pre", el).style.font = `${el.dataset.font}px/1.42 Menlo, "SF Mono", Monaco, monospace`; });
+$$(".verdict").forEach((el) => (el.innerHTML = verdictHTML(el.dataset.kind)));
+
+const shot = new URLSearchParams(location.search).get("shot") || "intro";
+const root = document.getElementById(shot);
+root.classList.add("on");
+window.render = (t) => RENDER[shot](t, root);
+window.render(0);
+</script>
+</body>
+</html>

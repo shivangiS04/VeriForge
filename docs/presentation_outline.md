@@ -25,7 +25,7 @@ Track 1: Coding Task Factory · target `pallets/click` 8.5.1 @ `57d9ac6c` · Har
 - Offline and deterministic: packages regenerate byte-identical.
 
 **4 · Architecture**
-Diagram (from `docs/ARCHITECTURE.md` Part I): toolchain gate → exact baseline → task image
+Diagram (from `docs/architecture.md` Part I): toolchain gate → exact baseline → task image
 and upstream suite → AST repository map → proposals → screening → per-task reference,
 tests and manifests → `harbor task init` package → local proof and mutation testing →
 `harbor lint` and loader → `harbor run` nop/oracle/probe → reports and replay.

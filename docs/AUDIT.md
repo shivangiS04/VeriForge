@@ -31,7 +31,7 @@ with `ast`, and each `validation.json`), **not** read out of `manifest.totals`.
 | Near-duplicate pairs | 0 of 15 pairs | reproduced |
 | Categories / difficulties / files touched | 6 / 3 / 9 | reproduced |
 | ShopCart's own suite | 30 passed | reproduced |
-| VeriForge's own suite | 89 before the audit, **108 after** (+19 audit tests) | reproduced |
+| VeriForge's own suite | 89 before the audit, **109 after** (+20 audit tests) | reproduced |
 
 Per-task distribution, so the 73 is never presented as a single undifferentiated number:
 

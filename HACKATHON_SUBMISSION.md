@@ -78,7 +78,7 @@ is a third verdict, `ENVIRONMENT_ERROR`, and is never counted as evidence.
 - **Dashboard** — FastAPI + vanilla JS, no build step: live pipeline, repository
   intelligence, challenge cards, a seven-tab evidence drawer, variation heatmap and the
   evaluation runner.
-- **108 tests of VeriForge itself**, including tests that prove the validator rejects
+- **109 tests of VeriForge itself**, including tests that prove the validator rejects
   broken challenges, that archive extraction cannot escape, and that credentials never
   reach sandboxed code.
 
@@ -141,7 +141,7 @@ tests). The machine-generated report is committed at `runs/<run_id>/REPORT.md`.
 | Categories / difficulties / files touched | **6 / 3 / 9** |
 | Distinct test scenario classes | **21** |
 | End-to-end wall clock | **~20 s** |
-| VeriForge's own test suite | **108 passing** (89 + 19 from the release audit) |
+| VeriForge's own test suite | **109 passing** (89 + 20 from the release audit) |
 
 | Challenge | Category | Diff. | Cases | Fail → Pass | Regression | Quality |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -217,7 +217,7 @@ python3 scripts/prove_one_challenge.py         # RAW pytest output behind one cl
 python3 -m veriforge generate                  # generate + validate + score + package
 python3 -m veriforge report                    # the machine-generated validation report
 python3 -m veriforge replay                    # re-execute stored artefacts
-python3 -m pytest tests/                       # 108 tests of VeriForge itself
+python3 -m pytest tests/                       # 109 tests of VeriForge itself
 python3 -m uvicorn web.server:app --port 8000  # dashboard
 ```
 

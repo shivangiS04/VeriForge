@@ -48,7 +48,7 @@ machine-generated version is committed at [`runs/<run_id>/REPORT.md`](runs).
 | Distinct engineering categories / difficulties | 6 / 3 |
 | Repository files touched across the set | 9 |
 | End-to-end wall clock | ~20 s |
-| VeriForge's own test suite | 108 passing (89 + 19 added by the release audit) |
+| VeriForge's own test suite | 109 passing (89 + 20 added by the release audit) |
 
 | Task | Category | Difficulty | Cases | Fail on baseline | Pass on reference | Quality |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -293,7 +293,7 @@ These are stated plainly because the alternative is overclaiming.
 | `veriforge/cli.py` | `python3 -m veriforge …` |
 | `web/` | FastAPI dashboard (no build step, vanilla JS) |
 | `fixtures/shopcart/` | The demo target repository: a Flask commerce API + 30 tests |
-| `tests/` | VeriForge's own suite — 108 tests |
+| `tests/` | VeriForge's own suite — 109 tests |
 | `demo/candidates/` | Deliberately partial solutions, for the evaluation demo |
 | `runs/` | Committed evidence from a real run |
 
@@ -301,7 +301,7 @@ These are stated plainly because the alternative is overclaiming.
 
 | # | Deliverable | Where | Verified |
 | --- | --- | --- | --- |
-| 1 | Runnable source code | `veriforge/`, `web/`, `fixtures/shopcart/` | `make test` — 108 passing |
+| 1 | Runnable source code | `veriforge/`, `web/`, `fixtures/shopcart/` | `make test` — 109 passing |
 | 2 | Setup and execution instructions | this README, `make help` | reproduced in a clean venv on pytest 9.2 / Flask 3.1 / FastAPI 0.165 |
 | 3 | Sample challenge packages | `runs/<run_id>/challenges/<TASK-ID>/` | 6 packages, each pinned to a commit + content hash |
 | 4 | Reference implementations | `…/reference/patch.json`, `patch.diff` | all 6 apply and pass: `make demo` |
@@ -312,7 +312,7 @@ These are stated plainly because the alternative is overclaiming.
 
 What is **implemented and executed in this repository**: the full pipeline, all five
 validation steps, deterministic replay, candidate evaluation, the dashboard, and the
-108-test suite — all reproduced from scratch in a clean virtualenv.
+109-test suite — all reproduced from scratch in a clean virtualenv.
 What is **optional**: the live Anthropic prose provider (needs `ANTHROPIC_API_KEY`;
 **not exercised** in the committed evidence).
 What is **not present**: any organiser-supplied starter repository or task-interface

@@ -244,8 +244,12 @@ def _git_info(root: str) -> Tuple[Optional[str], bool]:
         )
         if commit.returncode != 0:
             return None, False
+        # Scope dirtiness to the ingested tree. A checkout can be dirty for reasons
+        # that have nothing to do with the repository being analysed (VeriForge itself
+        # writes run artefacts), and reporting that as "the source is dirty" would be
+        # misleading provenance.
         dirty = subprocess.run(
-            ["git", "-C", root, "status", "--porcelain"],
+            ["git", "-C", root, "status", "--porcelain", "--", "."],
             capture_output=True, text=True, timeout=20,
         )
         return commit.stdout.strip(), bool(dirty.stdout.strip())

@@ -222,7 +222,7 @@ python3 -m veriforge replay
 ## 9 · Close
 
 ```bash
-python3 -m pytest tests/         # 108 passing
+python3 -m pytest tests/         # 109 passing
 python3 -m veriforge report      # the full machine-generated validation report
 ```
 

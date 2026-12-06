@@ -1,0 +1,909 @@
+{
+  "task_id": "VF-DISCOUNT-CODES-a0574ec0",
+  "verdict": "VALIDATED",
+  "reasons": [
+    "17 of 19 acceptance tests fail on the baseline and all pass on the reference; 30 pre-existing tests still pass"
+  ],
+  "checks": {
+    "baseline_suite_green": true,
+    "baseline_fails_as_expected": true,
+    "baseline_not_already_satisfied": true,
+    "reference_patch_applies": true,
+    "no_regressions": true,
+    "no_pre_existing_tests_removed": true,
+    "reference_passes_acceptance": true,
+    "deterministic_repeat": true,
+    "tests_have_meaningful_assertions": true
+  },
+  "baseline_suite": {
+    "label": "baseline_existing_suite",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.691,
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_cart::test_add_item_returns_line",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_cart::test_add_item_merges_same_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_cart::test_add_item_requires_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_unknown_sku_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_remove_item",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_unknown_cart_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_quote_matches_pricing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.007
+      },
+      {
+        "name": "test_catalog::test_catalog_is_seeded",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_known_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_unknown_sku_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_filter_by_category",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_products_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_catalog::test_product_endpoint_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_creates_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_checkout_empty_cart_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_commits_stock",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_checkout::test_order_is_persisted_and_retrievable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.007
+      },
+      {
+        "name": "test_checkout::test_unknown_order_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_health",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_inventory::test_reserve_reduces_available",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_rejects_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_beyond_on_hand_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_release_is_floored_at_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_commit_decrements_on_hand",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_inventory_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_pricing::test_subtotal_adds_line_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_tax_rounds_half_up",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_is_flat_below_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_free_at_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_price_cart_breakdown",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      }
+    ],
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-1ub2w6pd/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "baseline_acceptance": {
+    "label": "baseline_acceptance_tests",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_discount_codes.py"
+    ],
+    "exit_code": 1,
+    "duration_s": 0.643,
+    "passed": 2,
+    "failed": 17,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_discount_codes::test_percentage_discount_applied_to_subtotal",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.001
+      },
+      {
+        "name": "test_vf_discount_codes::test_fixed_discount_applied_to_subtotal",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.001
+      },
+      {
+        "name": "test_vf_discount_codes::test_tax_is_charged_on_the_discounted_base",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_total_equals_discounted_subtotal_plus_shipping_and_tax",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.001
+      },
+      {
+        "name": "test_vf_discount_codes::test_free_shipping_threshold_uses_the_discounted_subtotal",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_discount_is_capped_at_the_subtotal",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_minimum_subtotal_boundary_is_inclusive",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_code_is_case_and_whitespace_insensitive",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_unknown_code_is_rejected",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_expired_code_is_rejected",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_code_below_minimum_subtotal_is_rejected",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_blank_code_is_rejected",
+        "status": "failed",
+        "message": "TypeError: price_cart() got an unexpected keyword argument 'discount_code'",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_breakdown_without_a_code_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_endpoint_accepts_a_discount_code",
+        "status": "failed",
+        "message": "KeyError: 'discount_cents'",
+        "duration_s": 0.009
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_endpoint_rejects_invalid_code_with_422",
+        "status": "failed",
+        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_checkout_records_the_discount_on_the_order",
+        "status": "failed",
+        "message": "KeyError: 'discount_cents'",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_persisted_order_retains_the_discount",
+        "status": "failed",
+        "message": "KeyError: 'discount_cents'",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_checkout_with_invalid_code_does_not_create_an_order",
+        "status": "failed",
+        "message": "assert 201 == 422\n +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_is_repeatable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      }
+    ],
+    "stdout_tail": ":121: KeyError\n______________ test_quote_endpoint_rejects_invalid_code_with_422 _______________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_3a42308e7abf'\n\n    def test_quote_endpoint_rejects_invalid_code_with_422(client, cart_id):\n        _add(client, cart_id, \"SKU-TSHIRT\", 2)\n        resp = client.get(f\"/api/carts/{cart_id}/quote?discount_code=NOPE123\")\n>       assert resp.status_code == 422\nE       assert 200 == 422\nE        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code\n\ntests/test_vf_discount_codes.py:128: AssertionError\n_______________ test_checkout_records_the_discount_on_the_order ________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_fecbe1bbdeeb'\n\n    def test_checkout_records_the_discount_on_the_order(client, cart_id):\n        _add(client, cart_id, \"SKU-HOODIE\", 1)\n        resp = client.post(f\"/api/carts/{cart_id}/checkout\", json={\"discount_code\": \"BLACKFRIDAY20\"})\n        assert resp.status_code == 201\n        order = resp.get_json()\n>       assert order[\"discount_cents\"] == 1200\nE       KeyError: 'discount_cents'\n\ntests/test_vf_discount_codes.py:137: KeyError\n__________________ test_persisted_order_retains_the_discount ___________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_868defdd015e'\n\n    def test_persisted_order_retains_the_discount(client, cart_id):\n        _add(client, cart_id, \"SKU-HOODIE\", 1)\n        order_id = client.post(\n            f\"/api/carts/{cart_id}/checkout\", json={\"discount_code\": \"SAVE5\"}\n        ).get_json()[\"order_id\"]\n        stored = client.get(f\"/api/orders/{order_id}\").get_json()\n>       assert stored[\"discount_cents\"] == 500\nE       KeyError: 'discount_cents'\n\ntests/test_vf_discount_codes.py:148: KeyError\n___________ test_checkout_with_invalid_code_does_not_create_an_order ___________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_f8dbb6ad9ba8'\n\n    def test_checkout_with_invalid_code_does_not_create_an_order(client, cart_id):\n        _add(client, cart_id, \"SKU-HOODIE\", 1)\n        resp = client.post(f\"/api/carts/{cart_id}/checkout\", json={\"discount_code\": \"NOPE123\"})\n>       assert resp.status_code == 422\nE       assert 201 == 422\nE        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code\n\ntests/test_vf_discount_codes.py:154: AssertionError\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-gh9xa692/report.xml -\n=========================== short test summary info ============================\nFAILED tests/test_vf_discount_codes.py::test_percentage_discount_applied_to_subtotal\nFAILED tests/test_vf_discount_codes.py::test_fixed_discount_applied_to_subtotal\nFAILED tests/test_vf_discount_codes.py::test_tax_is_charged_on_the_discounted_base\nFAILED tests/test_vf_discount_codes.py::test_total_equals_discounted_subtotal_plus_shipping_and_tax\nFAILED tests/test_vf_discount_codes.py::test_free_shipping_threshold_uses_the_discounted_subtotal\nFAILED tests/test_vf_discount_codes.py::test_discount_is_capped_at_the_subtotal\nFAILED tests/test_vf_discount_codes.py::test_minimum_subtotal_boundary_is_inclusive\nFAILED tests/test_vf_discount_codes.py::test_code_is_case_and_whitespace_insensitive\nFAILED tests/test_vf_discount_codes.py::test_unknown_code_is_rejected - TypeE...\nFAILED tests/test_vf_discount_codes.py::test_expired_code_is_rejected - TypeE...\nFAILED tests/test_vf_discount_codes.py::test_code_below_minimum_subtotal_is_rejected\nFAILED tests/test_vf_discount_codes.py::test_blank_code_is_rejected - TypeErr...\nFAILED tests/test_vf_discount_codes.py::test_quote_endpoint_accepts_a_discount_code\nFAILED tests/test_vf_discount_codes.py::test_quote_endpoint_rejects_invalid_code_with_422\nFAILED tests/test_vf_discount_codes.py::test_checkout_records_the_discount_on_the_order\nFAILED tests/test_vf_discount_codes.py::test_persisted_order_retains_the_discount\nFAILED tests/test_vf_discount_codes.py::test_checkout_with_invalid_code_does_not_create_an_order\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "reference_acceptance": {
+    "label": "reference_acceptance_tests",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_discount_codes.py"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.519,
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_discount_codes::test_percentage_discount_applied_to_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_fixed_discount_applied_to_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_tax_is_charged_on_the_discounted_base",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_total_equals_discounted_subtotal_plus_shipping_and_tax",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_free_shipping_threshold_uses_the_discounted_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_discount_is_capped_at_the_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_minimum_subtotal_boundary_is_inclusive",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_code_is_case_and_whitespace_insensitive",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_unknown_code_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_expired_code_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_code_below_minimum_subtotal_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_blank_code_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_breakdown_without_a_code_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_endpoint_accepts_a_discount_code",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_endpoint_rejects_invalid_code_with_422",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_checkout_records_the_discount_on_the_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_persisted_order_retains_the_discount",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_checkout_with_invalid_code_does_not_create_an_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_is_repeatable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      }
+    ],
+    "stdout_tail": "...................                                                      [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-cu2c_wxe/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "reference_regression": {
+    "label": "reference_existing_suite",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.605,
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_cart::test_add_item_returns_line",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_cart::test_add_item_merges_same_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_add_item_requires_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_add_unknown_sku_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_cart::test_remove_item",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_unknown_cart_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_cart::test_quote_matches_pricing",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_catalog::test_catalog_is_seeded",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_known_sku",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_get_unknown_sku_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_filter_by_category",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_catalog::test_products_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_catalog::test_product_endpoint_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_creates_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_checkout_empty_cart_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_checkout_commits_stock",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.006
+      },
+      {
+        "name": "test_checkout::test_order_is_persisted_and_retrievable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_checkout::test_unknown_order_404",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_checkout::test_health",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_inventory::test_reserve_reduces_available",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_rejects_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_reserve_beyond_on_hand_raises",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_release_is_floored_at_zero",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_commit_decrements_on_hand",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_inventory::test_inventory_endpoint",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_pricing::test_subtotal_adds_line_totals",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_tax_rounds_half_up",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_is_flat_below_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_shipping_free_at_threshold",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_pricing::test_price_cart_breakdown",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      }
+    ],
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-74g0k_w0/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "repeat_acceptance": {
+    "label": "reference_acceptance_tests_repeat",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_discount_codes.py"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.541,
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcomes": [
+      {
+        "name": "test_vf_discount_codes::test_percentage_discount_applied_to_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_fixed_discount_applied_to_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_tax_is_charged_on_the_discounted_base",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_total_equals_discounted_subtotal_plus_shipping_and_tax",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_free_shipping_threshold_uses_the_discounted_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_discount_is_capped_at_the_subtotal",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_minimum_subtotal_boundary_is_inclusive",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_code_is_case_and_whitespace_insensitive",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_unknown_code_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_expired_code_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_code_below_minimum_subtotal_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_blank_code_is_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_breakdown_without_a_code_is_unchanged",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.0
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_endpoint_accepts_a_discount_code",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.008
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_endpoint_rejects_invalid_code_with_422",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_checkout_records_the_discount_on_the_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_persisted_order_retains_the_discount",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_checkout_with_invalid_code_does_not_create_an_order",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_discount_codes::test_quote_is_repeatable",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      }
+    ],
+    "stdout_tail": "...................                                                      [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-u0cdbaqy/report.xml -\n\n",
+    "environment_failure": false,
+    "note": ""
+  },
+  "failing_on_baseline": [
+    "test_vf_discount_codes::test_percentage_discount_applied_to_subtotal",
+    "test_vf_discount_codes::test_fixed_discount_applied_to_subtotal",
+    "test_vf_discount_codes::test_tax_is_charged_on_the_discounted_base",
+    "test_vf_discount_codes::test_total_equals_discounted_subtotal_plus_shipping_and_tax",
+    "test_vf_discount_codes::test_free_shipping_threshold_uses_the_discounted_subtotal",
+    "test_vf_discount_codes::test_discount_is_capped_at_the_subtotal",
+    "test_vf_discount_codes::test_minimum_subtotal_boundary_is_inclusive",
+    "test_vf_discount_codes::test_code_is_case_and_whitespace_insensitive",
+    "test_vf_discount_codes::test_unknown_code_is_rejected",
+    "test_vf_discount_codes::test_expired_code_is_rejected",
+    "test_vf_discount_codes::test_code_below_minimum_subtotal_is_rejected",
+    "test_vf_discount_codes::test_blank_code_is_rejected",
+    "test_vf_discount_codes::test_quote_endpoint_accepts_a_discount_code",
+    "test_vf_discount_codes::test_quote_endpoint_rejects_invalid_code_with_422",
+    "test_vf_discount_codes::test_checkout_records_the_discount_on_the_order",
+    "test_vf_discount_codes::test_persisted_order_retains_the_discount",
+    "test_vf_discount_codes::test_checkout_with_invalid_code_does_not_create_an_order"
+  ],
+  "deterministic": true,
+  "duration_s": 3.026,
+  "commands": [
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_discount_codes.py"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_discount_codes.py"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--junitxml=<tmp>",
+      "tests/test_vf_discount_codes.py"
+    ]
+  ]
+}

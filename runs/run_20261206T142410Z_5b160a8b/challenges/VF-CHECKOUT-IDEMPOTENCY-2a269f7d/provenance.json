@@ -1,0 +1,29 @@
+{
+  "binding": {
+    "key": "checkout+db+api",
+    "paths": {
+      "checkout": "shopcart/checkout.py",
+      "db": "shopcart/db.py",
+      "models": "shopcart/models.py",
+      "api": "shopcart/api.py"
+    },
+    "symbols": {
+      "place_order": "CheckoutService.place_order",
+      "save": "OrderStore.save",
+      "Order": "Order"
+    }
+  },
+  "repo_content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
+  "repo_git_commit": "b78f152bbe9fb7623ebe2cba1a4660987daff0d9",
+  "provider": {
+    "provider": "deterministic-analyzer",
+    "live_model_calls": false
+  },
+  "prompt_template_version": "vf-templates/2026.12.1",
+  "generated_at": "2026-12-06T14:24:10Z",
+  "patch_stats": {
+    "files": 4,
+    "lines_added": 60,
+    "lines_removed": 8
+  }
+}

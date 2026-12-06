@@ -166,6 +166,16 @@ def test_benign_archive_still_extracts(tmp_path):
     assert (dest / "proj" / "m.py").read_text() == "x = 1\n"
 
 
+def test_git_dirty_is_scoped_to_the_ingested_tree(ctx):
+    """Unrelated changes elsewhere in the checkout must not mark the source dirty."""
+    import subprocess
+    inside = subprocess.run(
+        ["git", "-C", ctx.root, "status", "--porcelain", "--", "."],
+        capture_output=True, text=True,
+    )
+    assert ctx.git_dirty == bool(inside.stdout.strip())
+
+
 def test_summary_is_json_serialisable(ctx):
     import json
     json.dumps(ctx.summary())

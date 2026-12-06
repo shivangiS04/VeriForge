@@ -1,29 +1,33 @@
 {
   "binding": {
-    "key": "checkout+db+api",
+    "key": "pricing+checkout",
     "paths": {
+      "pricing": "shopcart/pricing.py",
+      "cart": "shopcart/cart.py",
       "checkout": "shopcart/checkout.py",
-      "db": "shopcart/db.py",
       "models": "shopcart/models.py",
-      "api": "shopcart/api.py"
+      "api": "shopcart/api.py",
+      "discounts": "shopcart/discounts.py",
+      "db": "shopcart/db.py"
     },
     "symbols": {
+      "price_cart": "price_cart",
       "place_order": "CheckoutService.place_order",
-      "save": "OrderStore.save",
+      "quote": "CartService.quote",
       "Order": "Order"
     }
   },
   "repo_content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
-  "repo_git_commit": null,
+  "repo_git_commit": "9e2fbcfe65bceb7e200c934288cb48cea35e402f",
   "provider": {
     "provider": "deterministic-analyzer",
     "live_model_calls": false
   },
   "prompt_template_version": "vf-templates/2026.12.1",
-  "generated_at": "2026-12-06T10:09:37Z",
+  "generated_at": "2026-12-06T10:14:19Z",
   "patch_stats": {
-    "files": 4,
-    "lines_added": 60,
-    "lines_removed": 8
+    "files": 7,
+    "lines_added": 121,
+    "lines_removed": 15
   }
 }

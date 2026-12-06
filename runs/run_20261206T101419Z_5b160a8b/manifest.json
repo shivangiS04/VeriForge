@@ -1,14 +1,14 @@
 {
-  "run_id": "run_20261206T100937Z_5b160a8b",
-  "created_at": "2026-12-06T10:09:54Z",
+  "run_id": "run_20261206T101419Z_5b160a8b",
+  "created_at": "2026-12-06T10:14:36Z",
   "veriforge_version": "1.0.0",
   "source": {
     "requested": "/Users/shivangisingh/VeriForge/fixtures/shopcart",
     "resolved_root": "/Users/shivangisingh/VeriForge/fixtures/shopcart",
     "name": "shopcart",
     "content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
-    "git_commit": null,
-    "git_dirty": false
+    "git_commit": "9e2fbcfe65bceb7e200c934288cb48cea35e402f",
+    "git_dirty": true
   },
   "configuration": {
     "provider": {
@@ -42,7 +42,7 @@
   "repository": {
     "name": "shopcart",
     "content_hash": "5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce",
-    "git_commit": null,
+    "git_commit": "9e2fbcfe65bceb7e200c934288cb48cea35e402f",
     "languages": {
       "Python": 829
     },
@@ -111,7 +111,7 @@
       "deterministic": true,
       "quality_score": 87.97,
       "quality_band": "excellent",
-      "duration_s": 2.792
+      "duration_s": 2.992
     },
     {
       "task_id": "VF-QUANTITY-VALIDATION-304ba8dc",
@@ -136,7 +136,7 @@
       "deterministic": true,
       "quality_score": 96.32,
       "quality_band": "excellent",
-      "duration_s": 2.967
+      "duration_s": 2.951
     },
     {
       "task_id": "VF-INVENTORY-OVERSELL-6ee11f60",
@@ -161,7 +161,7 @@
       "deterministic": true,
       "quality_score": 95.35,
       "quality_band": "excellent",
-      "duration_s": 2.743
+      "duration_s": 2.692
     },
     {
       "task_id": "VF-PRODUCT-PAGINATION-c33fe4a6",
@@ -187,7 +187,7 @@
       "deterministic": true,
       "quality_score": 96.42,
       "quality_band": "excellent",
-      "duration_s": 2.951
+      "duration_s": 3.05
     },
     {
       "task_id": "VF-CHECKOUT-IDEMPOTENCY-2a269f7d",
@@ -215,7 +215,7 @@
       "deterministic": true,
       "quality_score": 93.92,
       "quality_band": "excellent",
-      "duration_s": 2.929
+      "duration_s": 2.933
     },
     {
       "task_id": "VF-DIGITAL-SHIPPING-f1536549",
@@ -242,7 +242,7 @@
       "deterministic": true,
       "quality_score": 93.8,
       "quality_band": "excellent",
-      "duration_s": 2.799
+      "duration_s": 2.791
     }
   ],
   "rejected": [],
@@ -273,11 +273,11 @@
     "difficulty_entropy": 0.7897,
     "modules_touched": 9,
     "module_distribution": {
+      "shopcart/models.py": 3,
       "shopcart/api.py": 3,
       "shopcart/cart.py": 3,
-      "shopcart/models.py": 3,
-      "shopcart/pricing.py": 2,
       "shopcart/db.py": 2,
+      "shopcart/pricing.py": 2,
       "shopcart/checkout.py": 2,
       "shopcart/discounts.py": 1,
       "shopcart/inventory.py": 1,
@@ -310,5 +310,5 @@
     "verdict": "no near-duplicates; 6 engineering categories across 9 repository files",
     "dropped_as_duplicates": []
   },
-  "duration_s": 17.59
+  "duration_s": 17.83
 }

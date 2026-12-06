@@ -1,4 +1,4 @@
-# VeriForge validation report - `run_20261206T100937Z_5b160a8b`
+# VeriForge validation report - `run_20261206T101419Z_5b160a8b`
 
 Every number below was produced by executing the generated artefacts in isolated snapshots during this run. Nothing here is estimated.
 
@@ -6,7 +6,7 @@ Every number below was produced by executing the generated artefacts in isolated
 
 - **Repository**: `shopcart` (`/Users/shivangisingh/VeriForge/fixtures/shopcart`)
 - **Content hash**: `5b160a8bf5ab7a42b5e7dc01f598fcb2ff4f73558e8e2c853d7a4d124f5ca0ce`
-- **Git commit**: `not a git repository`
+- **Git commit**: `9e2fbcfe65bceb7e200c934288cb48cea35e402f` (working tree dirty)
 - **Languages**: Python (829 LOC)
 - **Frameworks detected**: Flask, pytest
 - **Modules / symbols / routes analysed**: 10 / 72 / 12
@@ -32,7 +32,7 @@ Every number below was produced by executing the generated artefacts in isolated
 | Acceptance tests failing on baseline (confirmed absent behaviour) | 73 |
 | Pre-existing tests re-run against references | 180 |
 | Tasks with a matching repeat run | 6 |
-| Wall-clock duration | 17.59s |
+| Wall-clock duration | 17.83s |
 
 ## Per-task evidence
 

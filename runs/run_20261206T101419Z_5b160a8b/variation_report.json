@@ -25,11 +25,11 @@
   "difficulty_entropy": 0.7897,
   "modules_touched": 9,
   "module_distribution": {
+    "shopcart/models.py": 3,
     "shopcart/api.py": 3,
     "shopcart/cart.py": 3,
-    "shopcart/models.py": 3,
-    "shopcart/pricing.py": 2,
     "shopcart/db.py": 2,
+    "shopcart/pricing.py": 2,
     "shopcart/checkout.py": 2,
     "shopcart/discounts.py": 1,
     "shopcart/inventory.py": 1,

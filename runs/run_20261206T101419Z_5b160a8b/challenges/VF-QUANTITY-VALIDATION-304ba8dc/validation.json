@@ -1,8 +1,8 @@
 {
-  "task_id": "VF-PRODUCT-PAGINATION-c33fe4a6",
+  "task_id": "VF-QUANTITY-VALIDATION-304ba8dc",
   "verdict": "VALIDATED",
   "reasons": [
-    "19 of 21 acceptance tests fail on the baseline and all pass on the reference; 30 pre-existing tests still pass"
+    "10 of 22 acceptance tests fail on the baseline and all pass on the reference; 30 pre-existing tests still pass"
   ],
   "checks": {
     "baseline_suite_green": true,
@@ -26,7 +26,7 @@
       "--junitxml=<tmp>"
     ],
     "exit_code": 0,
-    "duration_s": 0.57,
+    "duration_s": 0.578,
     "passed": 30,
     "failed": 0,
     "errors": 0,
@@ -48,7 +48,7 @@
         "name": "test_cart::test_add_item_requires_sku",
         "status": "passed",
         "message": "",
-        "duration_s": 0.004
+        "duration_s": 0.005
       },
       {
         "name": "test_cart::test_add_unknown_sku_404",
@@ -126,7 +126,7 @@
         "name": "test_checkout::test_checkout_commits_stock",
         "status": "passed",
         "message": "",
-        "duration_s": 0.004
+        "duration_s": 0.005
       },
       {
         "name": "test_checkout::test_order_is_persisted_and_retrievable",
@@ -213,7 +213,7 @@
         "duration_s": 0.0
       }
     ],
-    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-s9f7jp6o/report.xml -\n\n",
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-xmdxiiy1/report.xml -\n\n",
     "environment_failure": false,
     "note": ""
   },
@@ -227,143 +227,149 @@
       "no:cacheprovider",
       "-q",
       "--junitxml=<tmp>",
-      "tests/test_vf_product_pagination.py"
+      "tests/test_vf_quantity_validation.py"
     ],
     "exit_code": 1,
-    "duration_s": 0.642,
-    "passed": 2,
-    "failed": 19,
+    "duration_s": 0.634,
+    "passed": 12,
+    "failed": 10,
     "errors": 0,
     "skipped": 0,
     "outcomes": [
       {
-        "name": "test_vf_product_pagination::test_default_page_metadata",
-        "status": "failed",
-        "message": "KeyError: 'pagination'",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[0]",
+        "status": "passed",
+        "message": "",
         "duration_s": 0.008
       },
       {
-        "name": "test_vf_product_pagination::test_products_key_is_preserved",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[-1]",
         "status": "passed",
         "message": "",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_per_page_limits_the_payload",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[-25]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[2]",
         "status": "failed",
-        "message": "AssertionError: assert 12 == 5\n +  where 12 = len(['SKU-BOTTLE', 'SKU-CABLE', 'SKU-COURSE', 'SKU-EBOOK', 'SKU-HOODIE', 'SKU-KEYBOARD', ...])\n +    where ['SKU-BOTTLE', 'SKU-CABLE', 'SKU-COURSE', 'SKU-EBOOK', 'SKU-HOODIE', 'SKU-KEYBOARD', ...] = _skus(<FlaskClient <Flask 'shopcart.app'>>, '?per_page=5')",
+        "message": "AssertionError: assert 500 == 422\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code\n +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_d69690371b01', quantity='2')",
+        "duration_s": 0.007
+      },
+      {
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[2.5]",
+        "status": "failed",
+        "message": "AssertionError: assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code\n +    where <WrapperTestResponse streamed [200 OK]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_950a28a3e3db', quantity=2.5)",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_total_pages_is_ceiling_division",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[None]",
         "status": "failed",
-        "message": "KeyError: 'pagination'",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_has_next_on_first_of_several_pages",
-        "status": "failed",
-        "message": "KeyError: 'pagination'",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_second_page_is_disjoint_from_the_first",
-        "status": "failed",
-        "message": "AssertionError: assert False\n +  where False = <built-in method isdisjoint of set object at 0x10304be60>(['SKU-BOTTLE', 'SKU-CABLE', 'SKU-COURSE', 'SKU-EBOOK', 'SKU-HOODIE', 'SKU-KEYBOARD', ...])\n +    where <built-in method isdisjoint of set object at 0x10304be60> = {'SKU-BOTTLE', 'SKU-CABLE', 'SKU-COURSE', 'SKU-EBOOK', 'SKU-HOODIE', 'SKU-KEYBOARD', ...}.isdisjoint\n +      where {'SKU-BOTTLE', 'SKU-CABLE', 'SKU-COURSE', 'SKU-EBOOK', 'SKU-HOODIE', 'SKU-KEYBOARD', ...} = set(['SKU-BOTTLE', 'SKU-CABLE', 'SKU-COURSE', 'SKU-EBOOK', 'SKU-HOODIE', 'SKU-KEYBOARD', ...])",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_last_page_is_partial_and_has_no_next",
-        "status": "failed",
-        "message": "KeyError: 'pagination'",
+        "message": "AssertionError: assert 500 == 422\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code\n +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_da33cc8f9bf3', quantity=None)",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_all_pages_reassemble_the_catalog_without_duplicates",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad3]",
         "status": "failed",
-        "message": "AssertionError: assert 36 == 12\n +  where 36 = len(['SKU-BOTTLE', 'SKU-CABLE', 'SKU-COURSE', 'SKU-EBOOK', 'SKU-HOODIE', 'SKU-KEYBOARD', ...])",
+        "message": "AssertionError: assert 500 == 422\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code\n +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_65af02364a93', quantity=[2])",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_page_beyond_the_last_is_empty",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad4]",
         "status": "failed",
-        "message": "AssertionError: assert ['SKU-BOTTLE'...EYBOARD', ...] == []\n  Left contains 12 more items, first extra item: 'SKU-BOTTLE'\n  Use -v to get more diff",
-        "duration_s": 0.006
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=0]",
-        "status": "failed",
-        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=-5]",
-        "status": "failed",
-        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=abc]",
-        "status": "failed",
-        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=2.5]",
-        "status": "failed",
-        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=0]",
-        "status": "failed",
-        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=-1]",
-        "status": "failed",
-        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
+        "message": "AssertionError: assert 500 == 422\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code\n +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_eb65367de57d', quantity={'n': 2})",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=abc]",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[True]",
         "status": "failed",
-        "message": "assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code",
+        "message": "AssertionError: assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code\n +    where <WrapperTestResponse streamed [200 OK]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_3b3c1efef61a', quantity=True)",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_per_page_above_the_cap_is_clamped",
+        "name": "test_vf_quantity_validation::test_quantity_above_line_maximum_rejected",
         "status": "failed",
-        "message": "KeyError: 'pagination'",
+        "message": "AssertionError: assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code\n +    where <WrapperTestResponse streamed [200 OK]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_04ba4fc1d64a', sku='SKU-STICKERS', quantity=100)",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_quantity_validation::test_quantity_of_one_is_accepted",
+        "status": "passed",
+        "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_category_filter_composes_with_pagination",
-        "status": "failed",
-        "message": "KeyError: 'pagination'",
+        "name": "test_vf_quantity_validation::test_line_maximum_is_accepted",
+        "status": "passed",
+        "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_unknown_category_yields_an_empty_page",
+        "name": "test_vf_quantity_validation::test_merged_quantity_beyond_maximum_rejected",
         "status": "failed",
-        "message": "KeyError: 'pagination'",
+        "message": "AssertionError: assert 200 == 422\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code\n +    where <WrapperTestResponse streamed [200 OK]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_2f95650396e5', sku='SKU-STICKERS', quantity=50)",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_catalog_exposes_a_paging_helper",
+        "name": "test_vf_quantity_validation::test_cart_unchanged_after_rejected_merge",
         "status": "failed",
-        "message": "AttributeError: 'Catalog' object has no attribute 'page_products'",
+        "message": "assert [110] == [60]\n  At index 0 diff: 110 != 60\n  Use -v to get more diff",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_quantity_reserves_no_inventory",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_string_quantity_reserves_no_inventory",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_request_leaves_cart_empty",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_quantity_validation::test_service_raises_validation_error",
+        "status": "passed",
+        "message": "",
         "duration_s": 0.003
       },
       {
-        "name": "test_vf_product_pagination::test_pagination_is_repeatable",
+        "name": "test_vf_quantity_validation::test_validation_precedes_sku_lookup",
+        "status": "failed",
+        "message": "shopcart.models.NotFoundError: unknown sku 'SKU-DOES-NOT-EXIST'",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_default_quantity_is_one",
         "status": "passed",
         "message": "",
-        "duration_s": 0.005
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_valid_merge_still_accumulates",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_missing_sku_still_422",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
       }
     ],
-    "stdout_tail": "ent):\n>       assert _meta(client, \"?per_page=500\")[\"per_page\"] == 100\n\ntests/test_vf_product_pagination.py:99: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nclient = <FlaskClient <Flask 'shopcart.app'>>, query = '?per_page=500'\n\n    def _meta(client, query=\"\"):\n>       return _get(client, query).get_json()[\"pagination\"]\nE       KeyError: 'pagination'\n\ntests/test_vf_product_pagination.py:19: KeyError\n________________ test_category_filter_composes_with_pagination _________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>\n\n    def test_category_filter_composes_with_pagination(client):\n>       meta = _meta(client, \"?category=digital&per_page=1\")\n\ntests/test_vf_product_pagination.py:104: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nclient = <FlaskClient <Flask 'shopcart.app'>>\nquery = '?category=digital&per_page=1'\n\n    def _meta(client, query=\"\"):\n>       return _get(client, query).get_json()[\"pagination\"]\nE       KeyError: 'pagination'\n\ntests/test_vf_product_pagination.py:19: KeyError\n__________________ test_unknown_category_yields_an_empty_page __________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>\n\n    def test_unknown_category_yields_an_empty_page(client):\n>       meta = _meta(client, \"?category=nope\")\n\ntests/test_vf_product_pagination.py:111: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nclient = <FlaskClient <Flask 'shopcart.app'>>, query = '?category=nope'\n\n    def _meta(client, query=\"\"):\n>       return _get(client, query).get_json()[\"pagination\"]\nE       KeyError: 'pagination'\n\ntests/test_vf_product_pagination.py:19: KeyError\n_____________________ test_catalog_exposes_a_paging_helper _____________________\n\napp = <Flask 'shopcart.app'>\n\n    def test_catalog_exposes_a_paging_helper(app):\n        catalog = app.extensions[\"shopcart\"][\"catalog\"]\n>       items, total = catalog.page_products(page=2, per_page=4)\nE       AttributeError: 'Catalog' object has no attribute 'page_products'\n\ntests/test_vf_product_pagination.py:121: AttributeError\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-o7gfpoxu/report.xml -\n=========================== short test summary info ============================\nFAILED tests/test_vf_product_pagination.py::test_default_page_metadata - KeyE...\nFAILED tests/test_vf_product_pagination.py::test_per_page_limits_the_payload\nFAILED tests/test_vf_product_pagination.py::test_total_pages_is_ceiling_division\nFAILED tests/test_vf_product_pagination.py::test_has_next_on_first_of_several_pages\nFAILED tests/test_vf_product_pagination.py::test_second_page_is_disjoint_from_the_first\nFAILED tests/test_vf_product_pagination.py::test_last_page_is_partial_and_has_no_next\nFAILED tests/test_vf_product_pagination.py::test_all_pages_reassemble_the_catalog_without_duplicates\nFAILED tests/test_vf_product_pagination.py::test_page_beyond_the_last_is_empty\nFAILED tests/test_vf_product_pagination.py::test_invalid_pagination_arguments_rejected[?per_page=0]\nFAILED tests/test_vf_product_pagination.py::test_invalid_pagination_arguments_rejected[?per_page=-5]\nFAILED tests/test_vf_product_pagination.py::test_invalid_pagination_arguments_rejected[?per_page=abc]\nFAILED tests/test_vf_product_pagination.py::test_invalid_pagination_arguments_rejected[?per_page=2.5]\nFAILED tests/test_vf_product_pagination.py::test_invalid_pagination_arguments_rejected[?page=0]\nFAILED tests/test_vf_product_pagination.py::test_invalid_pagination_arguments_rejected[?page=-1]\nFAILED tests/test_vf_product_pagination.py::test_invalid_pagination_arguments_rejected[?page=abc]\nFAILED tests/test_vf_product_pagination.py::test_per_page_above_the_cap_is_clamped\nFAILED tests/test_vf_product_pagination.py::test_category_filter_composes_with_pagination\nFAILED tests/test_vf_product_pagination.py::test_unknown_category_yields_an_empty_page\nFAILED tests/test_vf_product_pagination.py::test_catalog_exposes_a_paging_helper\n\n",
+    "stdout_tail": "st_quantity_above_line_maximum_rejected(client, cart_id):\n>       assert _add(client, cart_id, sku=\"SKU-STICKERS\", quantity=100).status_code == 422\nE       AssertionError: assert 200 == 422\nE        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code\nE        +    where <WrapperTestResponse streamed [200 OK]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_04ba4fc1d64a', sku='SKU-STICKERS', quantity=100)\n\ntests/test_vf_quantity_validation.py:38: AssertionError\n_________________ test_merged_quantity_beyond_maximum_rejected _________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_2f95650396e5'\n\n    def test_merged_quantity_beyond_maximum_rejected(client, cart_id):\n        assert _add(client, cart_id, sku=\"SKU-STICKERS\", quantity=60).status_code == 200\n>       assert _add(client, cart_id, sku=\"SKU-STICKERS\", quantity=50).status_code == 422\nE       AssertionError: assert 200 == 422\nE        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code\nE        +    where <WrapperTestResponse streamed [200 OK]> = _add(<FlaskClient <Flask 'shopcart.app'>>, 'cart_2f95650396e5', sku='SKU-STICKERS', quantity=50)\n\ntests/test_vf_quantity_validation.py:54: AssertionError\n___________________ test_cart_unchanged_after_rejected_merge ___________________\n\nclient = <FlaskClient <Flask 'shopcart.app'>>, cart_id = 'cart_caa966e7bda1'\n\n    def test_cart_unchanged_after_rejected_merge(client, cart_id):\n        _add(client, cart_id, sku=\"SKU-STICKERS\", quantity=60)\n        _add(client, cart_id, sku=\"SKU-STICKERS\", quantity=50)\n        body = client.get(f\"/api/carts/{cart_id}\").get_json()\n>       assert [i[\"quantity\"] for i in body[\"items\"]] == [60]\nE       assert [110] == [60]\nE         At index 0 diff: 110 != 60\nE         Use -v to get more diff\n\ntests/test_vf_quantity_validation.py:61: AssertionError\n_____________________ test_validation_precedes_sku_lookup ______________________\n\napp = <Flask 'shopcart.app'>\n\n    def test_validation_precedes_sku_lookup(app):\n        \"\"\"An invalid quantity is reported as a validation error, not a 404 on the sku.\"\"\"\n        carts = app.extensions[\"shopcart\"][\"carts\"]\n        cart = carts.create_cart()\n        with pytest.raises(ValidationError):\n>           carts.add_item(cart.cart_id, \"SKU-DOES-NOT-EXIST\", 0)\n\ntests/test_vf_quantity_validation.py:95: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nshopcart/cart.py:40: in add_item\n    product = self.catalog.get(sku)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <shopcart.catalog.Catalog object at 0x103c3add0>\nsku = 'SKU-DOES-NOT-EXIST'\n\n    def get(self, sku: str) -> Product:\n        product = self._products.get(sku)\n        if product is None:\n>           raise NotFoundError(f\"unknown sku {sku!r}\", sku=sku)\nE           shopcart.models.NotFoundError: unknown sku 'SKU-DOES-NOT-EXIST'\n\nshopcart/catalog.py:36: NotFoundError\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-ptxs24u0/report.xml -\n=========================== short test summary info ============================\nFAILED tests/test_vf_quantity_validation.py::test_non_integer_quantity_rejected[2]\nFAILED tests/test_vf_quantity_validation.py::test_non_integer_quantity_rejected[2.5]\nFAILED tests/test_vf_quantity_validation.py::test_non_integer_quantity_rejected[None]\nFAILED tests/test_vf_quantity_validation.py::test_non_integer_quantity_rejected[bad3]\nFAILED tests/test_vf_quantity_validation.py::test_non_integer_quantity_rejected[bad4]\nFAILED tests/test_vf_quantity_validation.py::test_non_integer_quantity_rejected[True]\nFAILED tests/test_vf_quantity_validation.py::test_quantity_above_line_maximum_rejected\nFAILED tests/test_vf_quantity_validation.py::test_merged_quantity_beyond_maximum_rejected\nFAILED tests/test_vf_quantity_validation.py::test_cart_unchanged_after_rejected_merge\nFAILED tests/test_vf_quantity_validation.py::test_validation_precedes_sku_lookup\n\n",
     "environment_failure": false,
     "note": ""
   },
@@ -377,143 +383,149 @@
       "no:cacheprovider",
       "-q",
       "--junitxml=<tmp>",
-      "tests/test_vf_product_pagination.py"
+      "tests/test_vf_quantity_validation.py"
     ],
     "exit_code": 0,
-    "duration_s": 0.572,
-    "passed": 21,
+    "duration_s": 0.574,
+    "passed": 22,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
     "outcomes": [
       {
-        "name": "test_vf_product_pagination::test_default_page_metadata",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[0]",
         "status": "passed",
         "message": "",
-        "duration_s": 0.007
+        "duration_s": 0.008
       },
       {
-        "name": "test_vf_product_pagination::test_products_key_is_preserved",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_per_page_limits_the_payload",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_total_pages_is_ceiling_division",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_has_next_on_first_of_several_pages",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_second_page_is_disjoint_from_the_first",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_last_page_is_partial_and_has_no_next",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[-1]",
         "status": "passed",
         "message": "",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_all_pages_reassemble_the_catalog_without_duplicates",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[-25]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_page_beyond_the_last_is_empty",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=0]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=-5]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=abc]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=2.5]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=0]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=-1]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=abc]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_per_page_above_the_cap_is_clamped",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_category_filter_composes_with_pagination",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_unknown_category_yields_an_empty_page",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_catalog_exposes_a_paging_helper",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[2]",
         "status": "passed",
         "message": "",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_pagination_is_repeatable",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[2.5]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[None]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad3]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad4]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[True]",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_quantity_above_line_maximum_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_quantity_validation::test_quantity_of_one_is_accepted",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_line_maximum_is_accepted",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_merged_quantity_beyond_maximum_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_cart_unchanged_after_rejected_merge",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_quantity_reserves_no_inventory",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_string_quantity_reserves_no_inventory",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_request_leaves_cart_empty",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_service_raises_validation_error",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.003
+      },
+      {
+        "name": "test_vf_quantity_validation::test_validation_precedes_sku_lookup",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.003
+      },
+      {
+        "name": "test_vf_quantity_validation::test_default_quantity_is_one",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_valid_merge_still_accumulates",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_missing_sku_still_422",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       }
     ],
-    "stdout_tail": ".....................                                                    [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-ufv2d5ly/report.xml -\n\n",
+    "stdout_tail": "......................                                                   [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-uc39ff12/report.xml -\n\n",
     "environment_failure": false,
     "note": ""
   },
@@ -529,7 +541,7 @@
       "--junitxml=<tmp>"
     ],
     "exit_code": 0,
-    "duration_s": 0.575,
+    "duration_s": 0.567,
     "passed": 30,
     "failed": 0,
     "errors": 0,
@@ -605,7 +617,7 @@
         "name": "test_catalog::test_products_endpoint",
         "status": "passed",
         "message": "",
-        "duration_s": 0.005
+        "duration_s": 0.004
       },
       {
         "name": "test_catalog::test_product_endpoint_404",
@@ -617,7 +629,7 @@
         "name": "test_checkout::test_checkout_creates_order",
         "status": "passed",
         "message": "",
-        "duration_s": 0.005
+        "duration_s": 0.004
       },
       {
         "name": "test_checkout::test_checkout_empty_cart_rejected",
@@ -635,7 +647,7 @@
         "name": "test_checkout::test_order_is_persisted_and_retrievable",
         "status": "passed",
         "message": "",
-        "duration_s": 0.004
+        "duration_s": 0.005
       },
       {
         "name": "test_checkout::test_unknown_order_404",
@@ -716,7 +728,7 @@
         "duration_s": 0.0
       }
     ],
-    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-jka9re4h/report.xml -\n\n",
+    "stdout_tail": "..............................                                           [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-i2181xc6/report.xml -\n\n",
     "environment_failure": false,
     "note": ""
   },
@@ -730,166 +742,163 @@
       "no:cacheprovider",
       "-q",
       "--junitxml=<tmp>",
-      "tests/test_vf_product_pagination.py"
+      "tests/test_vf_quantity_validation.py"
     ],
     "exit_code": 0,
-    "duration_s": 0.574,
-    "passed": 21,
+    "duration_s": 0.578,
+    "passed": 22,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
     "outcomes": [
       {
-        "name": "test_vf_product_pagination::test_default_page_metadata",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[0]",
         "status": "passed",
         "message": "",
         "duration_s": 0.008
       },
       {
-        "name": "test_vf_product_pagination::test_products_key_is_preserved",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_per_page_limits_the_payload",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_total_pages_is_ceiling_division",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_has_next_on_first_of_several_pages",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_second_page_is_disjoint_from_the_first",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_last_page_is_partial_and_has_no_next",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[-1]",
         "status": "passed",
         "message": "",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_all_pages_reassemble_the_catalog_without_duplicates",
+        "name": "test_vf_quantity_validation::test_non_positive_quantity_rejected[-25]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_page_beyond_the_last_is_empty",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[2]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=0]",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[2.5]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=-5]",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[None]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=abc]",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad3]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=2.5]",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad4]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=0]",
+        "name": "test_vf_quantity_validation::test_non_integer_quantity_rejected[True]",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       },
       {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=-1]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=abc]",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_per_page_above_the_cap_is_clamped",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_category_filter_composes_with_pagination",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_unknown_category_yields_an_empty_page",
-        "status": "passed",
-        "message": "",
-        "duration_s": 0.004
-      },
-      {
-        "name": "test_vf_product_pagination::test_catalog_exposes_a_paging_helper",
+        "name": "test_vf_quantity_validation::test_quantity_above_line_maximum_rejected",
         "status": "passed",
         "message": "",
         "duration_s": 0.005
       },
       {
-        "name": "test_vf_product_pagination::test_pagination_is_repeatable",
+        "name": "test_vf_quantity_validation::test_quantity_of_one_is_accepted",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_line_maximum_is_accepted",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_merged_quantity_beyond_maximum_rejected",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_cart_unchanged_after_rejected_merge",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_quantity_reserves_no_inventory",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_string_quantity_reserves_no_inventory",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.005
+      },
+      {
+        "name": "test_vf_quantity_validation::test_rejected_request_leaves_cart_empty",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_service_raises_validation_error",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.003
+      },
+      {
+        "name": "test_vf_quantity_validation::test_validation_precedes_sku_lookup",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.003
+      },
+      {
+        "name": "test_vf_quantity_validation::test_default_quantity_is_one",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_valid_merge_still_accumulates",
+        "status": "passed",
+        "message": "",
+        "duration_s": 0.004
+      },
+      {
+        "name": "test_vf_quantity_validation::test_missing_sku_still_422",
         "status": "passed",
         "message": "",
         "duration_s": 0.004
       }
     ],
-    "stdout_tail": ".....................                                                    [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-4dyqqi7x/report.xml -\n\n",
+    "stdout_tail": "......................                                                   [100%]\n- generated xml file: /var/folders/9t/ghlx10_x6hs400_5zd2jwbc00000gn/T/vf-junit-d6nwu8gr/report.xml -\n\n",
     "environment_failure": false,
     "note": ""
   },
   "failing_on_baseline": [
-    "test_vf_product_pagination::test_default_page_metadata",
-    "test_vf_product_pagination::test_per_page_limits_the_payload",
-    "test_vf_product_pagination::test_total_pages_is_ceiling_division",
-    "test_vf_product_pagination::test_has_next_on_first_of_several_pages",
-    "test_vf_product_pagination::test_second_page_is_disjoint_from_the_first",
-    "test_vf_product_pagination::test_last_page_is_partial_and_has_no_next",
-    "test_vf_product_pagination::test_all_pages_reassemble_the_catalog_without_duplicates",
-    "test_vf_product_pagination::test_page_beyond_the_last_is_empty",
-    "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=0]",
-    "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=-5]",
-    "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=abc]",
-    "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?per_page=2.5]",
-    "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=0]",
-    "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=-1]",
-    "test_vf_product_pagination::test_invalid_pagination_arguments_rejected[?page=abc]",
-    "test_vf_product_pagination::test_per_page_above_the_cap_is_clamped",
-    "test_vf_product_pagination::test_category_filter_composes_with_pagination",
-    "test_vf_product_pagination::test_unknown_category_yields_an_empty_page",
-    "test_vf_product_pagination::test_catalog_exposes_a_paging_helper"
+    "test_vf_quantity_validation::test_non_integer_quantity_rejected[2]",
+    "test_vf_quantity_validation::test_non_integer_quantity_rejected[2.5]",
+    "test_vf_quantity_validation::test_non_integer_quantity_rejected[None]",
+    "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad3]",
+    "test_vf_quantity_validation::test_non_integer_quantity_rejected[bad4]",
+    "test_vf_quantity_validation::test_non_integer_quantity_rejected[True]",
+    "test_vf_quantity_validation::test_quantity_above_line_maximum_rejected",
+    "test_vf_quantity_validation::test_merged_quantity_beyond_maximum_rejected",
+    "test_vf_quantity_validation::test_cart_unchanged_after_rejected_merge",
+    "test_vf_quantity_validation::test_validation_precedes_sku_lookup"
   ],
   "deterministic": true,
   "duration_s": 2.951,
@@ -911,7 +920,7 @@
       "no:cacheprovider",
       "-q",
       "--junitxml=<tmp>",
-      "tests/test_vf_product_pagination.py"
+      "tests/test_vf_quantity_validation.py"
     ],
     [
       "python3",
@@ -930,7 +939,7 @@
       "no:cacheprovider",
       "-q",
       "--junitxml=<tmp>",
-      "tests/test_vf_product_pagination.py"
+      "tests/test_vf_quantity_validation.py"
     ],
     [
       "python3",
@@ -940,7 +949,7 @@
       "no:cacheprovider",
       "-q",
       "--junitxml=<tmp>",
-      "tests/test_vf_product_pagination.py"
+      "tests/test_vf_quantity_validation.py"
     ]
   ]
 }

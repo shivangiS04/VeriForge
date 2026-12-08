@@ -26,7 +26,16 @@ pre.file { white-space: pre; overflow: auto; max-height: 70vh; font-size: 12px; 
 .hero-notice { margin: 12px 0 10px; border-left: 3px solid #a371f7; padding-left: 10px; }
 .hero-actions { gap: 12px; }
 @media (max-width: 760px) {
+  /* styles.css gives two-column panels a 340px minimum; on a phone that forces the whole
+     page wider than the screen. Stack them instead. */
+  .grid.cols-2, .grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .content { padding: 12px 10px 40px; }
+  .panel { padding: 12px; }
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   header.top { flex-wrap: wrap; }
+  header.top .tag { display: none; }
+  .panel > h3 { flex-wrap: wrap; }
+  .badge { white-space: normal; max-width: 100%; }
   .field.compact { min-width: 0; width: 100%; }
   table.hx { display: block; overflow-x: auto; white-space: nowrap; }
   .hero-title { font-size: 24px; }

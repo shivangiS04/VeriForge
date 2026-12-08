@@ -46,6 +46,20 @@ async function boot() {
   badge.className = "badge " + (ps.anthropic.available ? "ok" : "warn");
   badge.innerHTML = `<span class="dot"></span>${ps.anthropic.available
     ? "live LLM provider available" : "offline mode - no LLM key set"}`;
+  if (S.status.public_demo) {
+    // Public deployment is read-only: anything that would execute code is switched off.
+    const src = $("#source");
+    src.readOnly = true;
+    ["#btnGenerate", "#btnEvaluate", "#btnReplay"].forEach((id) => {
+      const b = $(id);
+      if (b) { b.disabled = true; b.title = "Disabled on the read-only public demo: this runs code."; }
+    });
+    const note = el("p", "note", "Read-only public demo: this page shows stored, already-executed runs. " +
+      "Generate, Evaluate and Replay execute code, so they only run when VeriForge is installed locally.");
+    note.style.margin = "8px 0 0";
+    src.closest("label").after(note);
+    $("#versionBadge").before(el("span", "badge", "read-only demo"));
+  }
   renderRail();
   await loadRuns();
   $("#btnIngest").click();          // show repository intelligence immediately

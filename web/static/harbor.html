@@ -21,6 +21,17 @@
 
 <main class="single">
   <div class="content">
+    <section class="panel hero" id="hero">
+      <div class="hero-title">VERIFORGE</div>
+      <div class="hero-sub">From existing codebases to execution-verified coding challenges.</div>
+      <div class="hero-facts" id="heroFacts"></div>
+      <p class="note hero-notice" id="heroNotice"></p>
+      <div class="row hero-actions">
+        <button id="btnReport">Open the validation report</button>
+        <a class="badge" href="#tasksAnchor">jump to the five tasks &darr;</a>
+      </div>
+    </section>
+
     <div class="panel" id="targetPanel">
       <h3>Target repository and approved baseline</h3>
       <div id="targetBody" class="empty">Loading&hellip;</div>
@@ -32,8 +43,8 @@
       <p class="note" id="legendNote"></p>
     </div>
 
-    <div class="panel">
-      <h3>Generated tasks <span class="badge">click a row for the Harbor package</span></h3>
+    <div class="panel" id="tasksAnchor">
+      <h3>Generated tasks <span class="badge">click a row: instructions, reference patch, tests, nop / oracle logs, mutation evidence</span></h3>
       <div id="tasksBody"></div>
     </div>
 

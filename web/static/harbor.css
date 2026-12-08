@@ -15,3 +15,19 @@ pre.file { white-space: pre; overflow: auto; max-height: 70vh; font-size: 12px; 
 .tree { font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.6; }
 .tree a { cursor: pointer; text-decoration: underline dotted; }
 .sim { display: inline-block; min-width: 42px; text-align: center; border-radius: 4px; padding: 1px 4px; }
+
+.hero { padding: 22px 22px 18px; }
+.hero-title { font-size: 30px; font-weight: 800; letter-spacing: .14em; }
+.hero-sub { font-size: 15px; color: var(--text-2, #c9d1d9); margin: 4px 0 14px; }
+.hero-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.hero-facts .fact { background: var(--surface-2, #1c2028); border: 1px solid var(--border-soft, #262b35); border-radius: 8px; padding: 10px 12px; }
+.hero-facts .fact .v { font-family: var(--mono, ui-monospace, monospace); font-size: 19px; font-weight: 700; }
+.hero-facts .fact .k { font-size: 11px; color: var(--text-3, #8a93a6); margin-top: 2px; }
+.hero-notice { margin: 12px 0 10px; border-left: 3px solid #a371f7; padding-left: 10px; }
+.hero-actions { gap: 12px; }
+@media (max-width: 760px) {
+  header.top { flex-wrap: wrap; }
+  .field.compact { min-width: 0; width: 100%; }
+  table.hx { display: block; overflow-x: auto; white-space: nowrap; }
+  .hero-title { font-size: 24px; }
+}

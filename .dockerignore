@@ -1,0 +1,25 @@
+# Only the paths COPY'd in the Dockerfile matter; this keeps the build context small
+# and guarantees nothing local, secret or bulky can be sent to the builder.
+.git
+.gitignore
+.work
+.venv*
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.mypy_cache
+**/.DS_Store
+.env
+.env.*
+**/*.pem
+**/*.key
+submission
+*.pptx
+*.pdf
+*.mp4
+*.mov
+tests
+harbor_agents
+scripts
+configs
+Makefile

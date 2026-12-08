@@ -1,0 +1,14 @@
+# Render Blueprint for the VeriForge read-only public demo.
+# Free web service built from ./Dockerfile; no databases, no persistent disks.
+services:
+  - type: web
+    name: veriforge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: VERIFORGE_PUBLIC_DEMO
+        value: "1"

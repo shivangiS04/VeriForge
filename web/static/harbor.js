@@ -11,9 +11,10 @@ const fmt = (v) => (v === null || v === undefined ? "—" : typeof v === "number
 const yes = (b) => (b ? `<span class="ok">yes</span>` : `<span class="bad">no</span>`);
 const reward = (v, want) => (v === null || v === undefined ? `<span class="muted">—</span>`
   : `<span class="${v === want ? "ok" : "bad"}">${fmt(v)}</span>`);
-const S = { run: null, task: null };
+const S = { run: null, task: null, status: null };
 
 async function boot() {
+  try { S.status = await api("/api/status"); } catch (e) { S.status = null; }
   const runs = await api("/api/harbor/runs");
   const sel = $("#runSelect");
   if (!runs.length) { $("#targetBody").textContent = "No Harbor factory run found. Run `veriforge harbor generate`."; return; }
@@ -24,7 +25,47 @@ async function boot() {
 
 async function load(runId) {
   S.run = await api(`/api/harbor/runs/${runId}`);
-  renderTarget(); renderTiles(); renderTasks(); renderFunnel(); renderProbe(); renderVariation(); renderReplay();
+  renderHero(); renderTarget(); renderTiles(); renderTasks(); renderFunnel(); renderProbe(); renderVariation(); renderReplay();
+}
+
+
+// Every figure here is computed from the loaded run's evidence; nothing is hard-coded.
+function renderHero() {
+  const { summary: s, toolchain: tc } = S.run;
+  const runs = S.run.harbor_runs || {};
+  const built = s.tasks.filter((t) => t.status === "BUILT");
+  const nop = built.map((t) => runs[t.task_id]?.nop?.reward);
+  const orc = built.map((t) => runs[t.task_id]?.oracle?.reward);
+  let k = 0, n = 0;
+  built.forEach((t) => {
+    const m = t.mutation || {};
+    ["semantic", "ablation"].forEach((x) => { if (m[x]) { k += m[x].killed; n += m[x].total; } });
+  });
+  const all = (xs, v) => xs.length && xs.every((x) => x === v);
+  const facts = [
+    [`${esc(s.target.repository)} ${esc(s.target.version)}`, "approved baseline"],
+    [String(built.length), "generated feature challenges"],
+    [`Harbor ${esc(tc.harbor.harbor_version)}`, "task format and runner"],
+    [`${nop.filter((x) => x === 0).length}/${built.length} × 0.0`, "NOP agent reward (task not solved by doing nothing)", all(nop, 0)],
+    [`${orc.filter((x) => x === 1).length}/${built.length} × 1.0`, "ORACLE agent reward (reference solution passes)", all(orc, 1)],
+    [`${k}/${n}`, "mutation cases caught by the tests", n > 0 && k === n],
+  ];
+  $("#heroFacts").innerHTML = facts.map(([v, k2, good]) =>
+    `<div class="fact"><div class="v ${good ? "ok" : ""}">${v}</div><div class="k">${k2}</div></div>`).join("");
+  const pub = S.status && S.status.public_demo;
+  $("#heroNotice").innerHTML = (pub
+    ? "<b>Read-only public demo.</b> Everything below is the stored evidence of Harbor runs that were executed beforehand on a developer machine (" +
+      `${esc(S.run.summary.created_at || "")}). Harbor is <b>not</b> executing on this server, and nothing here can run code.`
+    : "Everything below is read from the stored evidence of completed Harbor runs.") +
+    " Each task row opens the real package, the recorded NOP / ORACLE trial logs and the mutation results.";
+}
+
+async function openReport() {
+  const text = await api(`/api/harbor/runs/${S.run.summary.run_id}/report`);
+  $("#dTitle").textContent = "Validation report";
+  $("#dTabs").innerHTML = "";
+  $("#dBody").innerHTML = `<pre class="file" style="white-space:pre-wrap">${esc(text)}</pre>`;
+  $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
 }
 
 function renderTarget() {
@@ -128,14 +169,42 @@ function renderReplay() {
 
 const ORDER = ["instruction.md", "task.toml", "environment/Dockerfile", "solution/solve.sh", "solution/reference.patch", "tests/test.sh", "tests/fail_to_pass.json", "tests/pass_to_pass.json"];
 
+async function trialView(taskId, agent) {
+  const t = await api(`/api/harbor/runs/${S.run.summary.run_id}/trials/${taskId}/${agent}`);
+  const order = ["verifier/reward.txt", "verifier/test-stdout.txt", "verifier/fail_to_pass.log",
+                 "verifier/pass_to_pass.log", "agent/oracle.txt", "agent/isolation_probe.json",
+                 "result.json", "trial.log", "job/result.json", "job/job.log"];
+  const names = [...order.filter((n) => t.files[n]), ...Object.keys(t.files).filter((n) => !order.includes(n))];
+  return `<p class="note"><span class="pill harbor">harbor</span> recorded result of
+      <code>${esc(t.command || "")}</code> &mdash; reward <b>${fmt(t.reward)}</b>, exit code ${fmt(t.exit_code)},
+      ${fmt(t.duration_s)} s, exception: ${esc(t.exception || "none")}.
+      These are the stored files from that run; they were not produced on this server.</p>` +
+    names.map((n) => `<h4>${esc(n)} <span class="muted">${t.files[n].bytes} B${t.files[n].truncated ? ", preview truncated" : ""}</span></h4>
+      <pre class="file">${esc(t.files[n].content)}</pre>`).join("");
+}
+
+async function recordsView(taskId, key) {
+  const r = await api(`/api/harbor/runs/${S.run.summary.run_id}/tasks/${taskId}/records`);
+  return r[key] ? `<pre class="file">${esc(JSON.stringify(r[key], null, 2))}</pre>`
+                : `<p class="empty">No ${esc(key)} record for this task.</p>`;
+}
+
 async function openTask(taskId) {
   const pkg = await api(`/api/harbor/tasks/${taskId}`);
   $("#dTitle").textContent = taskId;
   const files = Object.keys(pkg.files);
   const ordered = [...ORDER.filter((f) => files.includes(f)), ...files.filter((f) => !ORDER.includes(f)).sort()];
   const tabs = $("#dTabs"); tabs.innerHTML = "";
-  const show = (name) => {
+  const show = async (name) => {
     tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.f === name));
+    if (name.startsWith("__ev:")) {
+      const [, kind, arg] = name.split(":");
+      $("#dBody").innerHTML = `<p class="empty">loading&hellip;</p>`;
+      try {
+        $("#dBody").innerHTML = kind === "trial" ? await trialView(taskId, arg) : await recordsView(taskId, arg);
+      } catch (e) { $("#dBody").innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
+      return;
+    }
     if (name === "__tree__") {
       $("#dBody").innerHTML = `<div class="tree">${taskId}/<br>${files.sort().map((f) => `&nbsp;&nbsp;${esc(f)} <span class="muted">${pkg.files[f].bytes} B${pkg.files[f].executable ? ", executable" : ""}</span>`).join("<br>")}</div>
         <p class="note">Scaffolded with <code>harbor task init</code>; the agent sees only <code>instruction.md</code> and the image built from <code>environment/</code>. <code>solution/</code> and <code>tests/</code> are uploaded by Harbor only to the oracle step and the separate verifier container.</p>`;
@@ -147,9 +216,16 @@ async function openTask(taskId) {
   const add = (name, label) => { const b = el("button", "", esc(label)); b.dataset.f = name; b.onclick = () => show(name); tabs.appendChild(b); };
   add("__tree__", "package");
   ordered.forEach((f) => add(f, f));
+  const runs = (S.run.harbor_runs || {})[taskId] || {};
+  if (runs.nop) add("__ev:trial:nop", "harbor NOP run");
+  if (runs.oracle) add("__ev:trial:oracle", "harbor ORACLE run");
+  if (runs["isolation-probe"]) add("__ev:trial:isolation-probe", "isolation probe");
+  add("__ev:records:mutation", "mutation testing");
+  add("__ev:records:local_validation", "local validation");
   show("__tree__");
   $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
 }
 $("#dClose").onclick = $("#scrim").onclick = () => { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); };
 
+$("#btnReport").onclick = () => openReport().catch((e) => alert(e.message));
 boot().catch((e) => { $("#targetBody").textContent = "Error: " + e.message; });
